@@ -374,6 +374,10 @@ let tmr; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('
 const SIGNALS=[
   {id:'market',  ic:'🌡️', title:'市場恐慌指標', span:'wide', url:'/api/signals/market-fear', render:renderMarket, site:'/market-dashboard'},
   {id:'swing',   ic:'🌙', title:'隔日沖候選', span:'', url:'/api/signals/swing', render:renderSwing, site:'/svc/5500/'},
+  {id:'breakout20', ic:'🚀', title:'突破20日高', span:'', url:'/api/signals/breakout20', render:renderBreakout},
+  {id:'newhigh250', ic:'🏔️', title:'52週新高', span:'', url:'/api/signals/newhigh250', render:renderNewHigh},
+  {id:'yin-after-high', ic:'🕯️', title:'新高後陰線', span:'', url:'/api/signals/yin-after-high', render:renderYin},
+  {id:'resonance', ic:'🔔', title:'策略共振', span:'wide', url:'/api/signals/resonance', render:renderResonance},
   {id:'daytrade',ic:'⚡', title:'當沖候選',   span:'', url:'/api/signals/daytrade', render:renderDaytrade, site:'/svc/5400/'},
   {id:'pullback',ic:'📈', title:'回後買候選', span:'', url:'/api/signals/pullback', render:renderPullback, site:'/svc/5960/'},
   {id:'intraday',ic:'🎯', title:'盤中主力訊號', span:'wide', url:'/api/signals/intraday', render:renderIntraday, site:'/svc/5400/', ctrl:'intraday-monitor'},
@@ -774,6 +778,74 @@ function renderFutures(d){
   box.appendChild(el('div','empty',(d&&d.ready)?'✅ 已達可判讀樣本':'樣本未達門檻，只顯示進度，不下結論'));
   return box;
 }
+/* 波段三策略（突破20日高／52週新高／新高後陰線）共用渲染 */
+function renderBand(d, emptyMsg){
+  const rs=(d&&d.results)||[];
+  const box=el('div');
+  const dateTxt=(d&&d.date)?`${d.date} 收盤`:'';
+  if(dateTxt){
+    const h=el('div','mini',dateTxt);
+    h.style.cssText='color:var(--text-dim);font-size:11px;margin-bottom:6px';
+    box.appendChild(h);
+  }
+  if(!rs.length){
+    box.appendChild(el('div','empty',emptyMsg));
+    return box;
+  }
+  const pills=el('div');
+  pills.style.cssText='display:flex;flex-wrap:wrap;gap:7px';
+  rs.forEach(r=>{
+    const b=el('span','pill');
+    const priceTxt=r.close!=null?` <span style="font-family:var(--mono);color:var(--text-dim)">${fmt(r.close)}</span>`:'';
+    const slTxt=r.stop!=null?` <span style="font-size:10.5px;color:var(--down)">損${fmt(r.stop)}</span>`:'';
+    const tpTxt=r.target!=null?` <span style="font-size:10.5px;color:var(--up)">標${fmt(r.target)}</span>`:'';
+    const riskTxt=r.risk_pct!=null?` <span style="font-size:10px;color:var(--faint)">風險${r.risk_pct}%</span>`:'';
+    b.innerHTML=tkLink(r.name||r.code, r.code, ' style="font-size:12px"')+priceTxt+slTxt+tpTxt+riskTxt;
+    pills.appendChild(b);
+  });
+  box.appendChild(pills);
+  return box;
+}
+function renderBreakout(d){ return renderBand(d,'今日無突破 20 日高標的'); }
+function renderNewHigh(d){ return renderBand(d,'今日無 52 週新高標的'); }
+function renderYin(d){ return renderBand(d,'今日無新高後陰線標的'); }
+
+const BAND_LABELS={'breakout_20':'突破','new_high_250':'新高','yin_after_high':'陰線'};
+function renderResonance(d){
+  const rs=(d&&d.results)||[];
+  const box=el('div');
+  if(!rs.length){
+    box.appendChild(el('div','empty','今日無策略共振標的'));
+    return box;
+  }
+  const groups=groupBySector(rs, r=>r.code, r=>r.sector);
+  groups.forEach((rows, sector)=>{
+    const head=el('div','mini','🏷️ '+sector);
+    head.style.cssText='margin-top:8px;color:var(--text-dim);font-size:11px';
+    box.appendChild(head);
+    const list=el('div');
+    list.style.cssText='display:flex;flex-direction:column;gap:6px';
+    rows.forEach(r=>{
+      const row=el('div');
+      row.style.cssText='border:1px solid var(--border);border-radius:8px;padding:7px 9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap';
+      const stars='★'.repeat(r.count||2);
+      const tags=(r.strategies||[]).map(s=>{
+        const lb=BAND_LABELS[s]||s;
+        return `<span class="pill" style="font-size:10.5px;padding:1px 6px">${lb}</span>`;
+      }).join(' ');
+      row.innerHTML=tkLink(r.name||r.code,r.code,' style="font-size:12.5px"')+
+        `<span style="font-family:var(--mono);color:var(--text-dim)">收${fmt(r.close)}</span>`+
+        `<span style="font-size:11px;color:var(--down)">損${fmt(r.stop)}</span>`+
+        `<span style="font-size:11px;color:var(--up)">標${fmt(r.target)}</span>`+
+        `<span style="font-size:12px;color:var(--accent-soft)">${stars}</span>`+
+        `<span style="display:inline-flex;gap:4px">${tags}</span>`;
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+  });
+  return box;
+}
+
 function renderSwing(d){
   const rs=(d&&d.results)||[];
   const box=el('div');

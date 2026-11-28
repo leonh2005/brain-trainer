@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """chip-tracker Web（port 5850）：讀 SQLite 最新資料渲染，不在請求中抓外部資料。"""
 
+import json
 import os
 import re
 import subprocess
@@ -55,6 +56,42 @@ def _current_dispositions() -> dict:
     return data
 
 
+SCREENER_OUT = '/Volumes/1TOWC/tw-stock-data/screener_output.json'
+STRAT_LABELS = {'breakout_20': '突破20日高', 'new_high_250': '52週新高',
+                'yin_after_high': '新高後陰線'}
+_SCREENER_CACHE = {'mtime': None, 'map': {}}
+
+
+def _screener_strategies() -> dict:
+    """code -> [策略標籤]。讀波段篩選輸出，mtime 變了才重讀。"""
+    try:
+        m = os.path.getmtime(SCREENER_OUT)
+    except OSError:
+        return {}
+    if _SCREENER_CACHE['mtime'] == m:
+        return _SCREENER_CACHE['map']
+    out = {}
+    try:
+        with open(SCREENER_OUT, encoding='utf-8') as f:
+            data = json.load(f)
+        for r in data:
+            code = str(r.get('code', ''))
+            label = STRAT_LABELS.get(r.get('strategy', ''))
+            if code and label and label not in out.setdefault(code, []):
+                out[code].append(label)
+    except Exception:
+        out = {}
+    _SCREENER_CACHE.update(mtime=m, map=out)
+    return out
+
+
+def _amount_yi(volume, close) -> float | None:
+    """成交額（億元）= 成交量(股) × 收盤價。"""
+    if volume is None or close is None:
+        return None
+    return round(volume * close / 1e8, 2)
+
+
 def _stock_payload(conn, s: dict, dispositions: dict) -> dict:
     code = s["code"]
     daily = db.get_daily_history(conn, code, days=30)   # date DESC
@@ -74,6 +111,10 @@ def _stock_payload(conn, s: dict, dispositions: dict) -> dict:
     price_streak_pct = db.price_streak_pct([d["change_pct"] for d in price_rows], price_streak)
     # 連買天數只看已公布法人的交易日，略過今日尚未公布的空列
     inst_days = [d for d in daily if d.get("total_net") is not None]
+    _totals = [d["total_net"] for d in inst_days]
+    inst_3d = sum(_totals[:3]) if len(_totals) >= 3 else None
+    inst_7d = sum(_totals[:7]) if len(_totals) >= 7 else None
+    inst_10d = sum(_totals[:10]) if len(_totals) >= 10 else None
     foreign_series = [d["foreign_net"] for d in inst_days]
     trust_series = [d["trust_net"] for d in inst_days]
 
@@ -120,12 +161,17 @@ def _stock_payload(conn, s: dict, dispositions: dict) -> dict:
         "price_streak": price_streak,
         "price_streak_pct": price_streak_pct,
         "patterns": stock_patterns,
+        "strategies": _screener_strategies().get(code, []),
+        "amount": _amount_yi(price_row.get("volume"), price_row.get("close")),
         "vol_score": vol,
         "inst_date": inst_row.get("date"),
         "foreign_net": inst_row.get("foreign_net"),
         "trust_net": inst_row.get("trust_net"),
         "dealer_net": inst_row.get("dealer_net"),
         "total_net": inst_row.get("total_net"),
+        "inst_3d": inst_3d,
+        "inst_7d": inst_7d,
+        "inst_10d": inst_10d,
         "foreign_streak": db.streak(foreign_series),
         "trust_streak": db.streak(trust_series),
         "margin_balance": margin_rows[0]["margin_balance"] if margin_rows else None,

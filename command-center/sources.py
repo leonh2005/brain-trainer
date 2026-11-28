@@ -303,6 +303,66 @@ def daytrade():
 
 SWING_DAILY_BUDGET = 1_000_000  # 隔日沖每日投入總額，平均分配到當天所有候選標的
 
+SCREENER_OUT = '/Volumes/1TOWC/tw-stock-data/screener_output.json'
+
+
+def _screener_group(strategy: str):
+    """讀波段篩選器輸出，取出指定策略的當日標的。"""
+    try:
+        d = _read_json(SCREENER_OUT)
+    except Exception:
+        return {'date': None, 'results': []}
+    rows = [r for r in d if r.get('strategy') == strategy] if isinstance(d, list) else []
+    for r in rows:
+        r.setdefault('name', '')
+        r['sector'] = _stock_sector(r.get('code', ''))
+    return {'date': rows[0].get('date') if rows else None, 'results': rows}
+
+
+@_wrap
+def breakout20():
+    return _screener_group('breakout_20'), _mtime(SCREENER_OUT)
+
+
+@_wrap
+def newhigh250():
+    return _screener_group('new_high_250'), _mtime(SCREENER_OUT)
+
+
+@_wrap
+def yin_after_high():
+    return _screener_group('yin_after_high'), _mtime(SCREENER_OUT)
+
+
+@_wrap
+def resonance():
+    """策略共振：同一天同時符合 2 個以上波段策略的標的。"""
+    try:
+        d = _read_json(SCREENER_OUT)
+    except Exception:
+        return {'date': None, 'results': []}, ''
+    rows = d if isinstance(d, list) else []
+    by_code = {}
+    for r in rows:
+        by_code.setdefault(r.get('code', ''), []).append(r)
+    out = []
+    for code, lst in by_code.items():
+        if len(lst) < 2:
+            continue
+        base = lst[0]
+        out.append({
+            'code': code,
+            'name': base.get('name', ''),
+            'close': base.get('close'),
+            'stop': base.get('stop'),
+            'target': base.get('target'),
+            'strategies': [x.get('strategy') for x in lst],
+            'count': len(lst),
+            'sector': _stock_sector(code),
+        })
+    out.sort(key=lambda x: (-x['count'], x['code']))
+    return {'date': rows[0].get('date') if rows else None, 'results': out}, _mtime(SCREENER_OUT)
+
 
 @_wrap
 def swing():
@@ -964,4 +1024,6 @@ SIGNALS = {
     'chips': chips, 'news': news, 'market-fear': market_fear,
     'disposition': disposition, 'pullback': pullback, 'futures': futures_shadow,
     'vshape': vshape, 'holiday-guard': holiday_guard,
+    'breakout20': breakout20, 'newhigh250': newhigh250, 'yin-after-high': yin_after_high,
+    'resonance': resonance,
 }
