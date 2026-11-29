@@ -198,6 +198,37 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         await _reply(update, body)
 
 
+HELP_TEXT = """🤖 Claude Code 遠端
+
+直接傳訊息就會執行。它看得到 ~/CCProject，能讀寫檔案、跑指令、查網路。
+對話會延續，它記得前面講過什麼。
+
+【權限確認】
+要動檔案或跑指令時會問你：
+  OK   → 這次放行
+  NO   → 拒絕
+  ALL  → 同類指令以後不再問
+（180 秒沒回自動拒絕）
+
+【指令】
+/help        這份說明
+/new         開新對話，同時清掉 ALL 記住的規則
+/status      看 session、已允許的指令、最近 5 筆請求
+/clearallow  只清 ALL 規則，保留對話
+
+【提醒】
+• ALL 的記憶粒度是「指令的第一個詞」，允許 rm 等於所有 rm 都放行
+• 覺得放太寬就 /clearallow
+• 太久沒用可以 /new 開新局"""
+
+
+async def handle_help(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    chat_id = update.effective_chat.id
+    if chat_id != ALLOWED_CHAT_ID:
+        return
+    await update.message.reply_text(HELP_TEXT)
+
+
 async def handle_new(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     chat_id = update.effective_chat.id
     if chat_id != ALLOWED_CHAT_ID:
@@ -287,6 +318,7 @@ if __name__ == "__main__":
            .post_init(_post_init)
            .post_shutdown(_post_shutdown)
            .build())
+    app.add_handler(MessageHandler(filters.Regex(r'^/(help|start)\b'), handle_help))
     app.add_handler(MessageHandler(filters.Regex(r'^/new\b'), handle_new))
     app.add_handler(MessageHandler(filters.Regex(r'^/status\b'), handle_status))
     app.add_handler(MessageHandler(filters.Regex(r'^/clearallow\b'), handle_clearallow))
