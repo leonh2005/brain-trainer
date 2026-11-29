@@ -36,6 +36,7 @@ def _result(payload: dict) -> list[TextContent]:
 async def call_tool(name: str, arguments: dict) -> list[TextContent]:
     tool_name = str(arguments.get("tool_name") or "")
     tool_input = arguments.get("input") or {}
+    payload = json.dumps(tool_input, ensure_ascii=False)
 
     # 選擇題在純文字介面問不出答案，改成請它直接描述
     if tool_name == "AskUserQuestion":
@@ -45,8 +46,11 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
                        "請直接把問題寫成一般句子，並在句子裡說明你打算做什麼。",
         })
 
-    approval_id = cc_approval.create(
-        CHAT_ID, tool_name, json.dumps(tool_input, ensure_ascii=False))
+    # 使用者先前按過 ALL 的指令類型，直接放行不再問
+    if cc_approval.find_rule(CHAT_ID, tool_name, payload):
+        return _result({"behavior": "allow"})
+
+    approval_id = cc_approval.create(CHAT_ID, tool_name, payload)
     status = await asyncio.to_thread(cc_approval.wait, approval_id, WAIT_SECONDS)
 
     if status == cc_approval.APPROVED:

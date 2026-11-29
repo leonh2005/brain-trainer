@@ -36,6 +36,7 @@ _locks: dict[int, asyncio.Lock] = {}
 _notified: set[int] = set()
 
 APPROVE_WORDS = {"ok", "okay", "y", "yes", "好", "是", "放行", "允許", "可以", "確認"}
+ALLOW_ALL_WORDS = {"all", "always", "全部", "永久", "總是", "一律", "都允許"}
 DENY_WORDS = {"no", "n", "否", "不", "拒絕", "取消", "不要", "停"}
 
 # Watchdog A：15 分鐘滾動視窗內的網路錯誤次數（稀疏失敗也要能累積）
@@ -83,7 +84,8 @@ def _format_approval(tool_name: str, tool_input_raw: str) -> str:
     else:
         body = json.dumps(data, ensure_ascii=False, indent=1)[:900]
     return (f"🔐 需要確認：{tool_name}\n\n{body}\n\n"
-            f"回 OK 放行，NO 拒絕（{int(cc_approval_wait())} 秒內沒回會自動拒絕）")
+            f"OK 放行一次　|　NO 拒絕　|　ALL 本對話不再問\n"
+            f"（{int(cc_approval_wait())} 秒內沒回會自動拒絕）")
 
 
 def cc_approval_wait() -> float:
@@ -96,21 +98,30 @@ def cc_approval_wait() -> float:
 async def _try_answer_approval(update: Update, user_text: str) -> bool:
     """這則訊息是不是在回答權限詢問？是的話處理掉並回 True。"""
     lowered = user_text.strip().lower()
-    if lowered in APPROVE_WORDS:
-        status, reply = cc_approval.APPROVED, "✅ 已放行"
+    remember = lowered in ALLOW_ALL_WORDS
+    if remember or lowered in APPROVE_WORDS:
+        status = cc_approval.APPROVED
     elif lowered in DENY_WORDS:
-        status, reply = cc_approval.DENIED, "🚫 已拒絕"
+        status = cc_approval.DENIED
     else:
         return False
 
     row = await asyncio.to_thread(cc_approval.next_pending)
     if not row:
         return False
-    aid = int(row[0])
+    aid, tool_name, tool_input = int(row[0]), row[1], row[2]
     if not await asyncio.to_thread(cc_approval.resolve, aid, status):
         return False
     _notified.discard(aid)
-    await update.message.reply_text(reply)
+
+    if remember and status == cc_approval.APPROVED:
+        rule = await asyncio.to_thread(
+            cc_approval.add_rule, update.effective_chat.id, tool_name, tool_input)
+        await update.message.reply_text(f"✅ 已放行，之後「{rule}」不再詢問")
+    elif status == cc_approval.APPROVED:
+        await update.message.reply_text("✅ 已放行")
+    else:
+        await update.message.reply_text("🚫 已拒絕")
     return True
 
 
@@ -192,7 +203,17 @@ async def handle_new(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     if chat_id != ALLOWED_CHAT_ID:
         return
     cc_session.clear_session(chat_id)
-    await update.message.reply_text("✅ 已開新對話。下一則訊息會建立全新 session。")
+    cleared = await asyncio.to_thread(cc_approval.clear_rules, chat_id)
+    note = f"（同時清掉 {cleared} 條允許規則）" if cleared else ""
+    await update.message.reply_text(f"✅ 已開新對話。下一則訊息會建立全新 session。{note}")
+
+
+async def handle_clearallow(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    chat_id = update.effective_chat.id
+    if chat_id != ALLOWED_CHAT_ID:
+        return
+    cleared = await asyncio.to_thread(cc_approval.clear_rules, chat_id)
+    await update.message.reply_text(f"✅ 已清除 {cleared} 條允許規則")
 
 
 async def handle_status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -201,6 +222,9 @@ async def handle_status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         return
     sid = cc_session.get_session(chat_id)
     lines = [f"session: {sid or '（尚未建立）'}"]
+    rules = await asyncio.to_thread(cc_approval.list_rules, chat_id)
+    if rules:
+        lines.append("已允許：" + "、".join(rules))
     history = await asyncio.to_thread(cc_approval.recent, 5)
     if history:
         lines.append("\n最近的權限請求：")
@@ -265,6 +289,7 @@ if __name__ == "__main__":
            .build())
     app.add_handler(MessageHandler(filters.Regex(r'^/new\b'), handle_new))
     app.add_handler(MessageHandler(filters.Regex(r'^/status\b'), handle_status))
+    app.add_handler(MessageHandler(filters.Regex(r'^/clearallow\b'), handle_clearallow))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
     app.add_error_handler(error_handler)
     log.info("Bot 啟動中…")
