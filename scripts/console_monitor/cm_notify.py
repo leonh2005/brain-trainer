@@ -24,6 +24,7 @@ def format_item(item: dict[str, Any]) -> tuple[str, str]:
 
     safe_name = html.escape(name, quote=True)
     safe_seller = html.escape(seller, quote=True)
+    safe_url = html.escape(url, quote=True)
     hint_line = f"提示：{html.escape(hints)}\n" if hints else ""
 
     text = (
@@ -33,7 +34,7 @@ def format_item(item: dict[str, Any]) -> tuple[str, str]:
         f"🕒 上架：{when}\n"
         f"{hint_line}"
         f"👤 賣家：{safe_seller}\n"
-        f"🔗 {url}"
+        f'🔗 <a href="{safe_url}">商品連結</a>'
     )
     plain = (
         f"{cfg['label']} 二手新刊登（{source}）\n\n"

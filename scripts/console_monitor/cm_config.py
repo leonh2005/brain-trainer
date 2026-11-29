@@ -16,7 +16,8 @@ PTT_BOARDS = ("Gamesale", "PC_Shopping")
 
 COMMON_FILTERS: dict[str, Any] = {
     "exclude": ("保護貼", "貼膜", "螢幕貼", "收納包", "背包", "皮套", "支架", "底座",
-                "散熱", "充電線", "傳輸線", "記憶卡", "遊戲片", "光碟收納", "模型", "公仔"),
+                "散熱", "充電線", "傳輸線", "記憶卡", "遊戲片", "光碟收納", "模型", "公仔",
+                "格鬥", "街機", "搖竿", "大搖"),
     "ambiguous": ("手把", "搖桿", "controller", "dualsense"),
     "safe_contexts": ("不含手把", "無手把", "未附手把", "含手把", "附手把",
                       "含原廠手把", "附原廠手把", "含搖桿", "附搖桿", "含原廠搖桿", "附原廠搖桿"),
@@ -31,7 +32,8 @@ CONSOLES: dict[str, dict[str, Any]] = {
         "biggo_query": "Xbox 主機",
         "price_min": 10000,
         "require": (r"xbox\s*series\s*x", r"(?<![A-Za-z0-9])xsx(?![A-Za-z0-9])"),
-        "forbid": (r"series\s*s", r"(?<![A-Za-z0-9])xss(?![A-Za-z0-9])", r"ps5", r"steam\s*deck", r"rog\s*ally"),
+        "forbid": (r"series\s*s", r"(?<![A-Za-z0-9])xss(?![A-Za-z0-9])", r"ps5", r"steam\s*deck",
+                   r"rog\s*(?:xbox\s*)?ally", r"(?<![A-Za-z0-9])ally\s*x(?![A-Za-z0-9])"),
         **COMMON_FILTERS,
         "hints": ("1tb", "光碟", "disc"),
     },

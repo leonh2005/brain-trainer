@@ -124,3 +124,8 @@ scripts/console_monitor.lock
 # 連假守衛：執行期快取與日誌
 data/holiday_guard_jev_cache.json
 logs/holiday_guard_web.*
+
+# tg-claude 執行期資料與備份（2026-11-29）
+tg-claude/state/
+tg-claude/bot.py.bak.*
+tg-claude/bot.log.old.*

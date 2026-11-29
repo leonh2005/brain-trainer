@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "approval": {
+      "command": "/Users/steven/CCProject/tg-claude/venv/bin/python",
+      "args": ["/Users/steven/CCProject/tg-claude/approval_server.py"],
+      "env": {
+        "TG_CHAT_ID": "7556217543",
+        "APPROVAL_TIMEOUT": "180"
+      }
+    }
+  }
+}

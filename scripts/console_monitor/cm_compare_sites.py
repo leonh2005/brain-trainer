@@ -15,11 +15,12 @@ import hashlib
 import re
 import time
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 import requests
 from bs4 import BeautifulSoup
 from cm_config import CONSOLES
+from cm_sources import matches_console
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -27,12 +28,12 @@ HEADERS = {
     "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
 }
 TIMEOUT = 25
-ACCESSORY_WORDS = ("散熱", "防塵", "收納", "手把", "搖桿", "手掣", "控制器", "擴充卡",
+ACCESSORY_WORDS = ("散熱", "防塵", "收納", "手把", "搖桿", "搖竿", "手掣", "控制器", "擴充卡",
                    "方向盤", "賽車", "貼膜", "保護貼", "殼", "套", "包", "座", "線", "卡",
                    "電池", "充電", "中控", "StrikePack", "GameSir", "良值", "八位堂",
                    "遙控", "遊戲片", "沉默之丘", "惡靈古堡", "方向盤", "耳機", "鍵盤",
                    "TCA", "CAPTAIN", "機師", "AIRBUS", "THRUSTMASTER", "圖馬斯特", "飛行",
-                   "模擬器", "方向盤", "踏板")
+                   "模擬器", "方向盤", "踏板", "格鬥", "街機", "大搖")
 
 
 def _uid(source: str, title: str) -> str:
@@ -46,6 +47,11 @@ def _price(text: str) -> int | None:
 
 def _is_accessory(title: str) -> bool:
     return any(w in title for w in ACCESSORY_WORDS)
+
+
+def _reject(title: str, key: str) -> bool:
+    """太短、配件、或不符合主機 require/forbid 規則就丟。"""
+    return len(title) < 10 or _is_accessory(title) or not matches_console(title, key)
 
 
 def _item(source: str, platform: str, title: str, price: int,
@@ -79,7 +85,7 @@ def fetch_feebee(key: str) -> list[dict[str, Any]]:
         if not a:
             continue
         title = (a.get("title") or "").strip()
-        if len(title) < 10 or _is_accessory(title):
+        if _reject(title, key):
             continue
         text = card.get_text(" ", strip=True)
         price = _price(text.replace(title, "", 1))
@@ -87,8 +93,19 @@ def fetch_feebee(key: str) -> list[dict[str, Any]]:
             continue
         platform = next((p for p in ("蝦皮", "露天", "momo", "PChome", "酷澎", "Yahoo")
                          if p in text), "")
-        out.append(_item("feebee", platform, title, price, key, url))
+        href = (a.get("href") or "").strip()
+        item_url = href if href.startswith("http") else f"https://feebee.com.tw{href}"
+        out.append(_item("feebee", platform, title, price, key, item_url or url))
     return out
+
+
+def _biggo_link(card) -> str:
+    """BigGo 走 /r/?purl=<encoded> 導購，purl 解碼後才是真實商品網址。"""
+    for a in card.select("a[href]"):
+        m = re.search(r"[?&]purl=([^&]+)", a.get("href", ""))
+        if m:
+            return unquote(m.group(1))
+    return ""
 
 
 def fetch_biggo(key: str) -> list[dict[str, Any]]:
@@ -108,18 +125,19 @@ def fetch_biggo(key: str) -> list[dict[str, Any]]:
         if not img:
             continue
         title = (img.get("alt") or "").strip()
-        if len(title) < 10 or _is_accessory(title):
+        # 第一層 img 常是廣告標籤，不是商品
+        if title in ("type tag", "") or _reject(title, key):
             continue
         price_el = card.select_one('[class*="product-price"]')
         price = _price(price_el.get_text(" ", strip=True)) if price_el else _price(title)
         if price is None or price < minimum:
             continue
-        out.append(_item("biggo", "", title, price, key, url))
+        out.append(_item("biggo", "", title, price, key, _biggo_link(card) or url))
     return out
 
 
 def fetch_yahoo(key: str) -> list[dict[str, Any]]:
-    """Yahoo 拍賣：img alt 是完整標題（常含「直購價16000」）。"""
+    """Yahoo 拍賣：img alt 含「直購價」才是商品卡，parent a 的 href 是商品頁。"""
     url = f"https://tw.bid.yahoo.com/search/auction/product?p={quote(CONSOLES[key]['ruten_query'])}"
     try:
         html = requests.get(url, headers=HEADERS, timeout=TIMEOUT).text
@@ -128,17 +146,23 @@ def fetch_yahoo(key: str) -> list[dict[str, Any]]:
     soup = BeautifulSoup(html, "html.parser")
     minimum = CONSOLES[key].get("price_min", 1000)
     out = []
-    for img in soup.select("img[alt]")[:40]:
+    for img in soup.select("img[alt]"):
         title = (img.get("alt") or "").strip()
-        if len(title) < 10 or _is_accessory(title):
-            continue
         m = re.search(r"直購價\s*(\d[\d,]{2,7})", title)
         if not m:
+            continue
+        if _reject(title, key):
             continue
         price = int(m.group(1).replace(",", ""))
         if price < minimum:
             continue
-        out.append(_item("yahoo", "Yahoo拍賣", title, price, key, url))
+        a = img.find_parent("a")
+        href = (a.get("href") or "").strip() if a else ""
+        if href.startswith("/"):
+            href = f"https://tw.bid.yahoo.com{href}"
+        out.append(_item("yahoo", "Yahoo拍賣", title, price, key, href or url))
+        if len(out) >= 40:
+            break
     return out
 
 
