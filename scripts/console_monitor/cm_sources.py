@@ -133,9 +133,7 @@ def parse_ptt_search(html: str, board: str, key: str) -> list[dict[str, Any]]:
         title = raw_title.strip()
         if not is_sell_post(title) or not matches_console(title, key) or not apply_excludes(title, key):
             continue
-        price = extract_price(title)
-        if price is None or price < minimum:
-            continue
+        price = extract_price(title)  # PTT 售文常把價格寫在內文，先收下稍後補
         match = re.search(r"M\.(\d{10})\.", href)
         posted = int(match.group(1)) if match else None
         if not is_after_cutoff(posted):
@@ -160,11 +158,11 @@ def rel_time_to_ts(text: str, now_ts: int) -> int | None:
     if not text:
         return None
     lowered = text.strip().lower()
-    if any(word in lowered for word in ("昨天", "天前", "週前", "星期前", "月前", "yesterday", "days ago", "weeks ago")):
+    if any(word in lowered for word in ("週前", "星期前", "月前", "yesterday", "weeks ago")):
         return None
     if lowered in ("今天", "today"):
         return now_ts
-    match = re.search(r"(\d+)\s*(秒|分鐘|分|小時| hours?| minutes?| seconds?)\s*(前|ago)?", lowered)
+    match = re.search(r"(\d+)\s*(秒|分鐘|分|小時|天| hours?| minutes?| seconds?| days?)\s*(前|ago)?", lowered)
     if not match or not match.group(3):
         return None
     amount = int(match.group(1))
@@ -173,6 +171,8 @@ def rel_time_to_ts(text: str, now_ts: int) -> int | None:
         seconds = 1
     elif unit in ("分鐘", "分", "minutes", "minute"):
         seconds = 60
+    elif unit in ("天", "days", "day"):
+        seconds = 86400
     else:
         seconds = 3600
     return now_ts - amount * seconds
@@ -226,14 +226,37 @@ def fetch_ruten(key: str) -> list[dict[str, Any]]:
     return items
 
 
+def fetch_ptt_price(url: str) -> int | None:
+    """PTT 售文價格在內文 ★【售 價】：12,000。"""
+    from bs4 import BeautifulSoup
+    html = requests.get(url, headers={**HEADERS, "Cookie": "over18=1"}, timeout=TIMEOUT).text
+    soup = BeautifulSoup(html, "html.parser")
+    main = soup.select_one("#main-content") or soup.body
+    text = main.get_text(" ") if main else ""
+    m = re.search(r"【售\s*價】\s*[：:]\s*([\d,]+)", text)
+    return int(m.group(1).replace(",", "")) if m else None
+
+
 def fetch_ptt(key: str) -> list[dict[str, Any]]:
-    """PTT：兩板搜尋；日期從文章代碼 M.<epoch>.A 抽。"""
+    """PTT：兩板搜尋；標題沒價格的進內文抓，抓不到或低於門檻才丟。"""
+    minimum = CONSOLES[key]["price_min"]
     out: list[dict[str, Any]] = []
     for board in PTT_BOARDS:
         for query in CONSOLES[key]["ptt_queries"]:
             url = f"https://www.ptt.cc/bbs/{board}/search?q={quote(query)}"
             html = requests.get(url, headers={**HEADERS, "Cookie": "over18=1"}, timeout=TIMEOUT).text
-            out.extend(parse_ptt_search(html, board, key))
+            for item in parse_ptt_search(html, board, key):
+                if item["price"] is None:
+                    try:
+                        item["price"] = fetch_ptt_price(item["url"])
+                    except Exception:
+                        item["price"] = None
+                    if not item["price"]:
+                        continue
+                if item["price"] < minimum:
+                    continue
+                out.append(item)
+                time.sleep(0.3)
             time.sleep(0.5)
     return out
 

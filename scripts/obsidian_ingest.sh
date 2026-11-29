@@ -1,10 +1,10 @@
 #!/bin/bash
-# 每天早上 7 點掃 Obsidian Vault 的 Raw/，把新文章 ingest 進 Wiki（Karpathy 免 RAG 筆記法）
+# 每天早上 7 點掃 Obsidian Vault 的 Raw/，把新文章 ingest 進 02_知識庫（Karpathy 免 RAG 筆記法）
 # 由 LaunchAgent 執行（每天 07:00）
 
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:$PATH"
 
-VAULT="/Volumes/1TOWC/Obsidian"
+VAULT="/Users/steven/Library/CloudStorage/GoogleDrive-leonh2005@gmail.com/我的雲端硬碟/📚 學習 & 筆記/第二大腦"
 TELEGRAM_TOKEN="$(cat "$HOME/CCProject/.secrets/telegram_token.txt")"
 TELEGRAM_CHAT_ID="7556217543"
 LOG="$HOME/CCProject/logs/obsidian_ingest.log"
@@ -23,13 +23,19 @@ if [ ! -d "$VAULT" ]; then
   exit 0
 fi
 
-raw_count=$(find "$VAULT/Raw" -maxdepth 1 -type f \( -iname "*.md" -o -iname "*.txt" \) 2>/dev/null | wc -l | tr -d ' ')
+# 先確認 Raw/ 真的讀得到；讀不到要告警，不能像 2026-08~11 那樣靜默跳過
+if ! ls "$VAULT/01_原始筆記" > /dev/null 2>&1; then
+  log "ERROR: Raw/ 無法讀取：$VAULT/01_原始筆記"
+  send_telegram "⚠️ Obsidian ingest 中止：Raw/ 無法讀取（掛載或權限問題）"
+  exit 1
+fi
+raw_count=$(find "$VAULT/01_原始筆記" -maxdepth 1 -type f \( -iname "*.md" -o -iname "*.txt" \) | wc -l | tr -d ' ')
 if [ "$raw_count" -eq 0 ]; then
   log "Raw/ 目前沒有檔案，跳過本次 ingest"
   exit 0
 fi
 
-prompt="請照這個 vault 根目錄的 claude.md 說明操作。掃描 Raw/ 資料夾，找出還沒被 Wiki/Sources/ 對應頁面記錄過的文章，照 claude.md 的流程整理進 Wiki（建/更新 Concepts、Entities、Sources 頁面），更新 Wiki/Index.md，並在 Log/ 寫今天的紀錄。
+prompt="請照這個 vault 根目錄的 claude.md 說明操作。掃描 Raw/ 資料夾，找出還沒被 Wiki/Sources/ 對應頁面記錄過的文章，照 claude.md 的流程整理進 02_知識庫（建/更新 Concepts、Entities、Sources 頁面），更新 02_知識庫/Index.md，並在 Log/ 寫今天的紀錄。
 
 【安全規則】
 - 只能讀寫這個 vault 目錄（$VAULT）底下的檔案，不要碰其他地方

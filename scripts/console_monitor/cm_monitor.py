@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PS5 Pro / Xbox Series X 二手刊登監控：三來源、每來源獨立 state、逐筆通知。"""
+"""Xbox Series X 二手刊登監控：三來源、每來源獨立 state、逐筆通知。"""
 from __future__ import annotations
 
 import argparse
@@ -13,6 +13,7 @@ from pathlib import Path
 
 from cm_config import CONSOLES, TPE, is_after_cutoff, validate_cutoff
 from cm_notify import send
+from cm_compare_sites import fetch_biggo, fetch_feebee, fetch_yahoo
 from cm_sources import fetch_carousell, fetch_ptt, fetch_ruten
 from cm_state import (
     load_state,
@@ -30,7 +31,10 @@ CURRENT_FILE = BASE / "console_monitor_current.json"
 LOCK_FILE = BASE / "console_monitor.lock"
 LOG_FILE = BASE.parent / "logs" / "console_monitor.log"
 
-SOURCES = {"ruten": fetch_ruten, "ptt": fetch_ptt, "carousell": fetch_carousell}
+SOURCES = {
+    "ruten": fetch_ruten, "ptt": fetch_ptt, "carousell": fetch_carousell,
+    "feebee": fetch_feebee, "biggo": fetch_biggo, "yahoo": fetch_yahoo,
+}
 STALE_GAP = 2 * 3600 + 600
 MAX_SEND_PER_RUN = 30
 
@@ -46,15 +50,17 @@ def state_path(source: str) -> Path:
     return STATE_DIR / f"seen_{source}.json"
 
 
-def collect_source(source: str) -> list[dict]:
-    """同一來源的兩台主机一起抓；單一主机失敗保留另一台結果。"""
+def collect_source(source: str) -> tuple[list[dict], bool]:
+    """同一來源的所有主機一起抓；回傳 (items, 是否有主機拋例外)。"""
     items: list[dict] = []
+    had_error = False
     for key in CONSOLES:
         try:
             items.extend(SOURCES[source](key))
         except Exception as exc:
             log(f"{source}/{key} 抓取失敗：{type(exc).__name__}: {exc}")
-    return items
+            had_error = True
+    return items, had_error
 
 
 def run(args: argparse.Namespace) -> None:
@@ -68,7 +74,7 @@ def run(args: argparse.Namespace) -> None:
         path = state_path(source)
         try:
             state = load_state(path)
-            items = collect_source(source)
+            items, had_error = collect_source(source)
         except Exception as exc:
             log(f"{source} 抓取失敗，state 不變：{type(exc).__name__}: {exc}")
             failed += 1
@@ -81,8 +87,11 @@ def run(args: argparse.Namespace) -> None:
                 log(f"{source} 建立空 baseline（0 筆）")
                 snapshot[source] = {"count": 0, "baseline": True}
                 continue
-            log(f"{source} 回傳 0 筆，視為抓取失敗，state 不變")
-            failed += 1
+            if had_error:
+                log(f"{source} 抓取失敗（所有主機都拋例外），state 不變")
+                failed += 1
+            else:
+                log(f"{source} 無新刊登（0 筆）")
             continue
 
         checked += len(items)

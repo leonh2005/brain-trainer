@@ -31,7 +31,7 @@ OPENAI_KEY     = open(os.path.expanduser("~/CCProject/.secrets/openai_news_key.t
 OBSIDIAN_VAULT_DIR = (
     Path.home() / "Library" / "CloudStorage"
     / "GoogleDrive-leonh2005@gmail.com" / "我的雲端硬碟"
-    / "📚 學習 & 筆記" / "from Google keep" / "Projects" / "Threads 珍藏日報"
+    / "📚 學習 & 筆記" / "第二大腦" / "03_專案" / "Threads 珍藏日報"
 )
 
 
@@ -42,6 +42,48 @@ def copy_to_obsidian(out_file: Path):
         shutil.copy2(str(out_file), str(OBSIDIAN_VAULT_DIR / out_file.name))
     except Exception as e:
         print(f"複製進 Obsidian 失敗（不影響主流程）: {e}")
+
+THREADS_INBOX = (
+    Path.home() / "Library" / "CloudStorage"
+    / "GoogleDrive-leonh2005@gmail.com" / "我的雲端硬碟"
+    / "📚 學習 & 筆記" / "第二大腦" / "00_收件匣" / "threads-saved"
+)
+
+
+def save_posts_to_obsidian(posts: list[dict], captured_at: str) -> int:
+    """每篇珍藏原文寫一篇 md 進 Obsidian Inbox（不只留摘要）。"""
+    THREADS_INBOX.mkdir(parents=True, exist_ok=True)
+    written = 0
+    for p in posts:
+        url = p.get("url", "")
+        m = re.search(r'/@([^/]+)/post/([^/?#]+)', url)
+        author = m.group(1) if m else "unknown"
+        shortcode = m.group(2) if m else post_id(p["text"])[:10]
+        path = THREADS_INBOX / f"{captured_at}-{author}-{shortcode}.md"
+        if path.exists():
+            continue
+        body = p.get("text", "").strip()
+        content = f"""---
+source: threads
+author: "@{author}"
+url: {url}
+captured_at: {captured_at}
+tags: [threads-saved]
+status: inbox
+---
+
+# @{author}
+
+{body}
+
+---
+[原始貼文]({url})
+"""
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(content)
+        written += 1
+    return written
+
 
 # ── 工具函數 ─────────────────────────────────────────────────────────────────
 def send_telegram(msg: str):
@@ -242,6 +284,12 @@ def main():
         return
 
     print(f"找到 {len(new_posts)} 篇新珍藏，開始分析...")
+
+    try:
+        n_saved = save_posts_to_obsidian(new_posts, today)
+        print(f"原文寫入 Obsidian Inbox：{n_saved} 篇")
+    except Exception as e:
+        print(f"寫入 Obsidian Inbox 失敗（不影響主流程）: {e}")
 
     try:
         analysis = analyze_with_llm(new_posts)
