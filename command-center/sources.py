@@ -304,6 +304,7 @@ def daytrade():
 SWING_DAILY_BUDGET = 1_000_000  # 隔日沖每日投入總額，平均分配到當天所有候選標的
 
 SCREENER_OUT = '/Volumes/1TOWC/tw-stock-data/screener_output.json'
+PAPER_STATE = '/Volumes/1TOWC/tw-stock-data/paper_state.json'
 
 
 def _screener_group(strategy: str):
@@ -332,6 +333,12 @@ def newhigh250():
 @_wrap
 def yin_after_high():
     return _screener_group('yin_after_high'), _mtime(SCREENER_OUT)
+
+
+@_wrap
+def paper():
+    """波段三策略模擬帳戶（paper_trade.py 寫的 state，每日 18:00 更新）。"""
+    return _read_json(PAPER_STATE), _mtime(PAPER_STATE)
 
 
 @_wrap
@@ -1025,5 +1032,5 @@ SIGNALS = {
     'disposition': disposition, 'pullback': pullback, 'futures': futures_shadow,
     'vshape': vshape, 'holiday-guard': holiday_guard,
     'breakout20': breakout20, 'newhigh250': newhigh250, 'yin-after-high': yin_after_high,
-    'resonance': resonance,
+    'paper': paper, 'resonance': resonance,
 }

@@ -377,6 +377,7 @@ const SIGNALS=[
   {id:'breakout20', ic:'🚀', title:'突破20日高', span:'', url:'/api/signals/breakout20', render:renderBreakout},
   {id:'newhigh250', ic:'🏔️', title:'52週新高', span:'', url:'/api/signals/newhigh250', render:renderNewHigh},
   {id:'yin-after-high', ic:'🕯️', title:'新高後陰線', span:'', url:'/api/signals/yin-after-high', render:renderYin},
+  {id:'paper', ic:'📄', title:'波段模擬', span:'wide', url:'/api/signals/paper', render:renderPaper},
   {id:'resonance', ic:'🔔', title:'策略共振', span:'wide', url:'/api/signals/resonance', render:renderResonance},
   {id:'daytrade',ic:'⚡', title:'當沖候選',   span:'', url:'/api/signals/daytrade', render:renderDaytrade, site:'/svc/5400/'},
   {id:'pullback',ic:'📈', title:'回後買候選', span:'', url:'/api/signals/pullback', render:renderPullback, site:'/svc/5960/'},
@@ -809,6 +810,74 @@ function renderBand(d, emptyMsg){
 function renderBreakout(d){ return renderBand(d,'今日無突破 20 日高標的'); }
 function renderNewHigh(d){ return renderBand(d,'今日無 52 週新高標的'); }
 function renderYin(d){ return renderBand(d,'今日無新高後陰線標的'); }
+function renderPaper(d){
+  const box=el('div');
+  if(!d||!d.version){
+    box.appendChild(el('div','empty','模擬帳戶尚未建立（每日 18:00 篩選後自動建立）'));
+    return box;
+  }
+  const ps=d.positions||[], pd=d.pending||[], cl=d.closed||[];
+  const ret=d.return_pct||0;
+  const head=el('div');
+  head.style.cssText='display:flex;justify-content:space-between;align-items:baseline;font-size:12px';
+  head.innerHTML=`<span>權益 <b style="font-family:var(--mono)">${Math.round(d.equity||0).toLocaleString()}</b></span>`
+    +`<span class="chg ${chgCls(ret)}">${arrow(ret)}${fmt(Math.abs(ret))}%</span>`;
+  box.appendChild(head);
+  const sub=el('div','mini',`持倉 ${ps.length} 檔｜明日待進場 ${pd.length} 檔`);
+  sub.style.cssText='color:var(--text-dim);font-size:11px;margin:4px 0 6px';
+  box.appendChild(sub);
+
+  if(ps.length){
+    const pills=el('div'); pills.style.cssText='display:flex;flex-wrap:wrap;gap:7px';
+    ps.forEach(p=>{
+      const b=el('span','pill');
+      const u=p.unrealized_pct||0;
+      b.innerHTML=tkLink(p.name||p.code,p.code,' style="font-size:12px"')
+        +` <span style="font-family:var(--mono);color:var(--text-dim)">${fmt(p.entry)}×${p.shares}股</span>`
+        +` <span style="font-size:10.5px;color:var(--down)">損${fmt(p.stop)}</span>`
+        +` <span style="font-size:10.5px;color:var(--up)">標${fmt(p.target)}</span>`
+        +` <span class="chg ${chgCls(u)}" style="font-size:11px">${arrow(u)}${fmt(Math.abs(u))}%</span>`;
+      pills.appendChild(b);
+    });
+    box.appendChild(pills);
+  }
+
+  if(pd.length){
+    const h2=el('div','mini','🌅 明日開盤進場');
+    h2.style.cssText='margin-top:8px;color:var(--text-dim);font-size:11px';
+    box.appendChild(h2);
+    const pills=el('div'); pills.style.cssText='display:flex;flex-wrap:wrap;gap:6px';
+    pd.forEach(p=>{
+      const b=el('span','pill');
+      b.style.cssText='font-size:11px';
+      b.innerHTML=tkLink(p.name||p.code,p.code);
+      pills.appendChild(b);
+    });
+    box.appendChild(pills);
+  }
+
+  if(cl.length){
+    const h3=el('div','mini','📜 最近出場');
+    h3.style.cssText='margin-top:8px;color:var(--text-dim);font-size:11px';
+    box.appendChild(h3);
+    const list=el('div'); list.style.cssText='display:flex;flex-direction:column;gap:4px';
+    const labels={stop:'停損',target:'目標',time:'到期'};
+    cl.slice(-5).reverse().forEach(t=>{
+      const row=el('div');
+      row.style.cssText='display:flex;justify-content:space-between;font-size:11.5px';
+      const pnl=t.pnl||0;
+      row.innerHTML=`<span>${tkLink(t.name||t.code,t.code)} <span style="color:var(--faint)">${labels[t.reason]||t.reason} ${t.entry_date}→${t.exit_date}</span></span>`
+        +`<span class="chg ${pnl>=0?'up':'down'}">${pnl>=0?'+':''}${Math.round(pnl).toLocaleString()}</span>`;
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+  }
+
+  const upd=el('div','mini',`更新 ${d.updated||'—'}｜本金 ${Math.round(d.capital||0).toLocaleString()}`);
+  upd.style.cssText='margin-top:8px;color:var(--faint);font-size:10.5px';
+  box.appendChild(upd);
+  return box;
+}
 
 const BAND_LABELS={'breakout_20':'突破','new_high_250':'新高','yin_after_high':'陰線'};
 function renderResonance(d){
