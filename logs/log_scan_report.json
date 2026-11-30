@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-11-30 03:00:56",
-  "since": "2026-11-29 03:00:00",
+  "scanned_at": "2026-12-01 03:00:55",
+  "since": "2026-11-30 03:00:00",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -28,15 +28,15 @@
     },
     "財經新聞分析": {
       "exists": true,
-      "errors": 13,
-      "last_error": "2026-11-29 12:15:13,543 [WARNING] fetcher.ptt_fetcher: PTT index fetch failed: HTTPSConnectionPool(host='www.ptt.cc', port=443): Read timed out. (read timeout=10)",
+      "errors": 4,
+      "last_error": "2026-11-30 04:30:13,408 [WARNING] fetcher.ptt_fetcher: PTT index fetch failed: HTTPSConnectionPool(host='www.ptt.cc', port=443): Read timed out. (read timeout=10)",
       "fix": "網路逾時 → 確認目標服務可達，或增加 timeout 設定"
     },
     "川普監測": {
       "exists": true,
-      "errors": 0,
-      "last_error": null,
-      "fix": null
+      "errors": 1,
+      "last_error": "2026-11-30 08:40:03,224 WARNING 分析失敗：White House Says It Will Tighten China Export Curb — 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "持倉新聞(台股)": {
       "exists": true,
@@ -46,9 +46,9 @@
     },
     "持倉新聞(美股)": {
       "exists": true,
-      "errors": 0,
-      "last_error": null,
-      "fix": null
+      "errors": 1,
+      "last_error": "2026-11-30 21:00:17,183 WARNING MU 分析失敗，換下一個模型：gemini-2.5-flash-lite: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently e",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "HolaQuant": {
       "exists": true,
@@ -88,9 +88,9 @@
     },
     "盤中監控": {
       "exists": true,
-      "errors": 0,
-      "last_error": null,
-      "fix": null
+      "errors": 16,
+      "last_error": "[vshape] 0050 long C 推播失敗（已暫存，下一輪補送）",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "蝦皮軟纖監測": {
       "exists": true,
