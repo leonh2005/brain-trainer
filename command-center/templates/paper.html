@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>波段模擬｜三策略紙上交易</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0d1117; color: #e6edf3;
+    font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-size: 14px; padding: 20px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  h1 .back { font-size: 12.5px; font-weight: 400; color: #58a6ff; text-decoration: none; margin-left: 10px; }
+  .sub { color: #8b949e; font-size: 12.5px; margin-bottom: 20px; }
+  .summary {
+    background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+    padding: 16px; margin-bottom: 22px; display: flex; flex-wrap: wrap; gap: 30px;
+  }
+  .summary .k { font-size: 12px; color: #8b949e; }
+  .summary .v { font-size: 21px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .summary .v small { font-size: 13px; font-weight: 600; }
+  h2.sec { font-size: 15px; margin: 30px 0 10px; }
+  h2.sec .hint { font-size: 12px; color: #8b949e; font-weight: 400; margin-left: 8px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: right; color: #8b949e; font-weight: 600; padding: 8px; border-bottom: 1px solid #30363d; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  td { padding: 9px 8px; border-bottom: 1px solid #21262d; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tfoot td { border-bottom: none; border-top: 1px solid #30363d; font-weight: 700; }
+  .pos-up { color: #f85149; }
+  .pos-down { color: #3fb950; }
+  .muted { color: #8b949e; }
+  .faint { color: #6e7681; font-size: 11.5px; }
+  .name { font-weight: 700; }
+  .code { color: #8b949e; font-size: 12px; margin-left: 5px; }
+  .strat { color: #8b949e; font-size: 11.5px; border: 1px solid #30363d; border-radius: 999px; padding: 1px 8px; }
+  .empty { color: #8b949e; text-align: center; padding: 24px 0; font-style: italic; }
+  .foot { color: #6e7681; font-size: 11.5px; margin-top: 28px; line-height: 1.7; }
+  .track { position: relative; width: 150px; height: 8px; background: #21262d; border-radius: 4px; margin: 0 auto; }
+  .track .fill { position: absolute; top: 0; height: 100%; border-radius: 4px; opacity: .85; }
+  .track .fill.up { background: #f85149; }
+  .track .fill.down { background: #3fb950; }
+  .track .entry-mark { position: absolute; top: -3px; height: 14px; width: 2px; background: #e6edf3; opacity: .55; transform: translateX(-1px); }
+  .track .last-mark { position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; transform: translate(-50%, -50%); border: 2px solid #0d1117; }
+  .track .last-mark.up { background: #f85149; }
+  .track .last-mark.down { background: #3fb950; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>波段模擬・三策略紙上交易 <a class="back" href="/">← 回指揮中心</a></h1>
+  <div class="sub">
+    最後更新 {{ updated or data.updated or '—' }}｜本金 {{ '{:,.0f}'.format(data.capital or 0) }}｜每日 18:00 由 paper_trade.py 自動結算
+  </div>
+
+  <div class="summary">
+    <div><div class="k">總權益</div><div class="v">{{ '{:,.0f}'.format(data.equity or 0) }}</div></div>
+    <div><div class="k">總報酬</div><div class="v {{ 'pos-up' if (data.return_pct or 0) >= 0 else 'pos-down' }}">{{ '%+.2f'|format(data.return_pct or 0) }}%</div></div>
+    <div><div class="k">未實現損益</div><div class="v {{ 'pos-up' if (data.unrealized_total or 0) >= 0 else 'pos-down' }}">{{ '{:+,.0f}'.format(data.unrealized_total or 0) }}</div></div>
+    <div><div class="k">已實現損益</div><div class="v {{ 'pos-up' if (data.closed_total or 0) >= 0 else 'pos-down' }}">{{ '{:+,.0f}'.format(data.closed_total or 0) }}</div></div>
+    <div><div class="k">現金</div><div class="v">{{ '{:,.0f}'.format(data.cash or 0) }}</div></div>
+    <div><div class="k">持倉</div><div class="v">{{ (data.positions or [])|length }} <small class="muted">/ 10 檔</small></div></div>
+    {% if data.float_r is not none %}
+    <div><div class="k">浮動 R（未實現 ÷ 總風險額）</div><div class="v {{ 'pos-up' if data.float_r >= 0 else 'pos-down' }}">{{ '%+.2f'|format(data.float_r) }}R</div></div>
+    {% endif %}
+  </div>
+
+  <h2 class="sec">持倉<span class="hint">未實現損益＝(現價−進場價)×股數，未扣手續費；R＝(現價−進場價)÷(進場價−停損)；停損／目標欄百分比為距現價距離；價格區間條左端為停損、右端為目標，白線為進場價</span></h2>
+  {% if data.positions %}
+  <div class="scroll">
+  <table>
+    <thead><tr>
+      <th>標的</th><th>策略</th><th>進場日</th><th>進場價</th><th>現價</th>
+      <th>股數</th><th>成本</th><th>市值</th><th>未實現損益</th><th>R</th>
+      <th>停損</th><th>目標</th><th>價格區間</th>
+    </tr></thead>
+    <tbody>
+    {% for p in data.positions %}
+      <tr>
+        <td><span class="name">{{ p.name }}</span><span class="code">{{ p.code }}</span></td>
+        <td><span class="strat">{{ p.strategy_label }}</span></td>
+        <td class="muted">{{ p.entry_date }}</td>
+        <td>{{ '%.2f'|format(p.entry or 0) }}</td>
+        <td>{{ '%.2f'|format(p.last_close) if p.last_close is not none else '—' }}</td>
+        <td>{{ '{:,}'.format(p.shares or 0) }}</td>
+        <td class="muted">{{ '{:,.0f}'.format(p.cost or 0) }}</td>
+        <td>{{ '{:,.0f}'.format(p.market_value or 0) }}</td>
+        <td class="{{ 'pos-up' if (p.upl or 0) >= 0 else 'pos-down' }}">{{ '{:+,.0f}'.format(p.upl or 0) }} <span class="faint">{{ '%+.2f'|format(p.unrealized_pct or 0) }}%</span></td>
+        <td class="{{ 'pos-up' if (p.r_multiple or 0) >= 0 else 'pos-down' }}">{{ '%+.2f'|format(p.r_multiple) if p.r_multiple is not none else '—' }}</td>
+        <td>{{ '%.2f'|format(p.stop or 0) }} <span class="faint">−{{ '%.1f'|format(p.dist_stop_pct) if p.dist_stop_pct is defined else '—' }}%</span></td>
+        <td>{{ '%.2f'|format(p.target or 0) }} <span class="faint">+{{ '%.1f'|format(p.dist_target_pct) if p.dist_target_pct is defined else '—' }}%</span></td>
+        <td>
+          {% if p.entry_pos is defined %}
+          <div class="track">
+            <div class="fill {{ 'up' if p.bar_up else 'down' }}" style="left:{{ p.bar_lo }}%;width:{{ (p.bar_hi - p.bar_lo)|round(1) }}%"></div>
+            <div class="entry-mark" style="left:{{ p.entry_pos }}%"></div>
+            <div class="last-mark {{ 'up' if p.bar_up else 'down' }}" style="left:{{ p.last_pos }}%"></div>
+          </div>
+          <div class="faint" style="text-align:center;margin-top:3px">損 ─ 標</div>
+          {% else %}—{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr>
+      <td colspan="5">合計</td>
+      <td></td>
+      <td>{{ '{:,.0f}'.format(data.positions|sum(attribute='cost')) }}</td>
+      <td>{{ '{:,.0f}'.format(data.market_value_total or 0) }}</td>
+      <td class="{{ 'pos-up' if (data.unrealized_total or 0) >= 0 else 'pos-down' }}">{{ '{:+,.0f}'.format(data.unrealized_total or 0) }}</td>
+      <td colspan="4"></td>
+    </tr></tfoot>
+  </table>
+  </div>
+  {% else %}
+  <div class="empty">目前無持倉</div>
+  {% endif %}
+
+  <h2 class="sec">明日待進場<span class="hint">訊號日之後第一個交易日開盤價進場，每檔風險上限為本金的 0.5%</span></h2>
+  {% if data.pending %}
+  <div class="scroll">
+  <table>
+    <thead><tr><th>標的</th><th>策略</th><th>訊號日</th><th>參考價（訊號日收盤）</th><th>成交金額</th></tr></thead>
+    <tbody>
+    {% for p in data.pending %}
+      <tr>
+        <td><span class="name">{{ p.name }}</span><span class="code">{{ p.code }}</span></td>
+        <td><span class="strat">{{ p.strategy_label }}</span></td>
+        <td class="muted">{{ p.signal_date }}</td>
+        <td>{{ '%.2f'|format(p.ref_close) if p.ref_close is not none else '—' }}</td>
+        <td class="muted">{{ '%.1f'|format(p.money_yi) if p.money_yi is not none else '—' }} 億</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <div class="empty">目前無待進場標的</div>
+  {% endif %}
+
+  <h2 class="sec">已出場<span class="hint">損益已含手續費（6 折）與證交稅；R＝出場價與進場價差距 ÷ 每筆風險額</span></h2>
+  {% if data.closed %}
+  <div class="scroll">
+  <table>
+    <thead><tr>
+      <th>標的</th><th>策略</th><th>進場日</th><th>出場日</th><th>進場價</th><th>出場價</th>
+      <th>股數</th><th>損益</th><th>R</th><th>出場原因</th>
+    </tr></thead>
+    <tbody>
+    {% set reason_label = {'stop': '停損', 'target': '目標', 'time': '到期'} %}
+    {% for t in data.closed|reverse %}
+      <tr>
+        <td><span class="name">{{ t.name }}</span><span class="code">{{ t.code }}</span></td>
+        <td><span class="strat">{{ t.strategy_label }}</span></td>
+        <td class="muted">{{ t.entry_date }}</td>
+        <td class="muted">{{ t.exit_date }}</td>
+        <td>{{ '%.2f'|format(t.entry or 0) }}</td>
+        <td>{{ '%.2f'|format(t.exit or 0) }}</td>
+        <td>{{ '{:,}'.format(t.shares or 0) }}</td>
+        <td class="{{ 'pos-up' if (t.pnl or 0) >= 0 else 'pos-down' }}">{{ '{:+,.0f}'.format(t.pnl or 0) }}</td>
+        <td class="{{ 'pos-up' if (t.r or 0) >= 0 else 'pos-down' }}">{{ '%+.2f'|format(t.r or 0) }}</td>
+        <td>{{ reason_label.get(t.reason, t.reason) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr>
+      <td colspan="7">已實現合計</td>
+      <td class="{{ 'pos-up' if (data.closed_total or 0) >= 0 else 'pos-down' }}">{{ '{:+,.0f}'.format(data.closed_total or 0) }}</td>
+      <td colspan="2"></td>
+    </tr></tfoot>
+  </table>
+  </div>
+  {% else %}
+  <div class="empty">尚無出場紀錄（出場條件：跌破停損／觸及目標／持有滿 20 個交易日）</div>
+  {% endif %}
+
+  <div class="foot">
+    模擬規則：本金 100 萬，最多同時持有 10 檔；每筆風險為本金 0.5%，停損＝進場價 − 2×ATR，目標＝進場價 + 4×ATR；
+    隔日開盤買進、盤中觸價出場（停損優先）、最多持有 20 個交易日。手續費 0.1425%×6 折、證交稅 0.3%。<br>
+    資料來源：<code>screener_output.json</code>（三策略每日訊號）＋ <code>paper_state.json</code>（模擬帳戶狀態）。
+  </div>
+</div>
+</body>
+</html>

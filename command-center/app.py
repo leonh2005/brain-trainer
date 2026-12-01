@@ -149,10 +149,11 @@ class BasicAuthMiddleware(BaseHTTPMiddleware):
         # 內網直連（非經 Cloudflare Tunnel 轉發）免登入，Tunnel 對外流量仍要密碼
         if 'cf-connecting-ip' not in request.headers:
             try:
-                if ipaddress.ip_address(request.client.host).is_private:
-                    return await call_next(request)
+                is_private_client = ipaddress.ip_address(request.client.host).is_private
             except ValueError:
-                pass
+                is_private_client = False
+            if is_private_client:
+                return await call_next(request)
         if _TOKEN:
             # ?k=<token> 一鍵登入：先種 cookie 再 302 導回不帶 token 的網址，
             # 避免 token 留在網址列，或經 Referer 洩漏給頁面載入的外部資源。
@@ -243,6 +244,12 @@ def health(request: Request):
 def swing_history(request: Request):
     """隔日沖候選歷史命中率複查頁。"""
     return templates.TemplateResponse(request, 'swing_history.html', sources.swing_history())
+
+
+@app.get('/paper', response_class=HTMLResponse)
+def paper_page(request: Request):
+    """波段三策略模擬帳戶詳細頁（持倉損益、停損目標區間、待進場、已出場）。"""
+    return templates.TemplateResponse(request, 'paper.html', sources.paper())
 
 
 @app.get('/daytrade-history', response_class=HTMLResponse)

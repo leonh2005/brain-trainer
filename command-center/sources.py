@@ -335,10 +335,52 @@ def yin_after_high():
     return _screener_group('yin_after_high'), _mtime(SCREENER_OUT)
 
 
+BAND_STRATEGY_LABELS = {
+    'breakout_20': '突破 20 日高',
+    'new_high_250': '52 週新高',
+    'yin_after_high': '新高後陰線',
+}
+
+
+def _paper_enrich(d: dict) -> dict:
+    """補齊詳細頁用的衍生欄位：市值、未實現損益、停損～目標進度、R 倍數。"""
+    pos = d.get('positions') or []
+    total_risk = 0.0
+    for p in pos:
+        last, entry = p.get('last_close') or 0, p.get('entry') or 0
+        stop, target = p.get('stop') or 0, p.get('target') or 0
+        shares = p.get('shares') or 0
+        p['market_value'] = round(last * shares)
+        p['upl'] = round((last - entry) * shares)
+        p['strategy_label'] = BAND_STRATEGY_LABELS.get(p.get('strategy'), p.get('strategy') or '')
+        span = target - stop
+        if span > 0:
+            ep = round((entry - stop) / span * 100, 1)
+            lp = round(min(100, max(0, (last - stop) / span * 100)), 1)
+            p['entry_pos'], p['last_pos'] = ep, lp
+            p['bar_lo'], p['bar_hi'] = min(ep, lp), max(ep, lp)
+            p['bar_up'] = last >= entry
+        if last:
+            p['dist_stop_pct'] = round((last - stop) / last * 100, 1)
+            p['dist_target_pct'] = round((target - last) / last * 100, 1)
+        risk = entry - stop
+        p['r_multiple'] = round((last - entry) / risk, 2) if risk > 0 else None
+        total_risk += risk * shares
+    for t in d.get('closed') or []:
+        t['strategy_label'] = BAND_STRATEGY_LABELS.get(t.get('strategy'), t.get('strategy') or '')
+    for p in d.get('pending') or []:
+        p['strategy_label'] = BAND_STRATEGY_LABELS.get(p.get('strategy'), p.get('strategy') or '')
+    d['unrealized_total'] = round(sum(p['upl'] for p in pos))
+    d['market_value_total'] = round(sum(p['market_value'] for p in pos))
+    d['closed_total'] = round(sum(t.get('pnl') or 0 for t in (d.get('closed') or [])))
+    d['float_r'] = round(d['unrealized_total'] / total_risk, 2) if total_risk else None
+    return d
+
+
 @_wrap
 def paper():
     """波段三策略模擬帳戶（paper_trade.py 寫的 state，每日 18:00 更新）。"""
-    return _read_json(PAPER_STATE), _mtime(PAPER_STATE)
+    return _paper_enrich(_read_json(PAPER_STATE)), _mtime(PAPER_STATE)
 
 
 @_wrap

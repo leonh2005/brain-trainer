@@ -876,7 +876,7 @@ function renderPaper(d){
     box.appendChild(list);
   }
 
-  const upd=el('div','mini',`更新 ${d.updated||'—'}｜本金 ${Math.round(d.capital||0).toLocaleString()}`);
+  const upd=el('div','mini',`<a href="/paper" style="color:var(--accent-soft);text-decoration:none">📊 完整損益表</a>｜更新 ${d.updated||'—'}｜本金 ${Math.round(d.capital||0).toLocaleString()}`);
   upd.style.cssText='margin-top:8px;color:var(--faint);font-size:10.5px';
   box.appendChild(upd);
   return box;
