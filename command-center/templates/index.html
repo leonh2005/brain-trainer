@@ -818,12 +818,14 @@ function renderPaper(d){
   }
   const ps=d.positions||[], pd=d.pending||[], cl=d.closed||[];
   const ret=d.return_pct||0;
+  const pnlOf=p=>{const u=p.unrealized_pct||0;return (p.last_close!=null&&p.entry!=null)?(p.last_close-p.entry)*(p.shares||0):(p.cost||0)*u/100;};
+  const unreal=ps.reduce((s,p)=>s+pnlOf(p),0);
   const head=el('div');
   head.style.cssText='display:flex;justify-content:space-between;align-items:baseline;font-size:12px';
   head.innerHTML=`<span>權益 <b style="font-family:var(--mono)">${Math.round(d.equity||0).toLocaleString()}</b></span>`
     +`<span class="chg ${chgCls(ret)}">${arrow(ret)}${fmt(Math.abs(ret))}%</span>`;
   box.appendChild(head);
-  const sub=el('div','mini',`持倉 ${ps.length} 檔｜明日待進場 ${pd.length} 檔`);
+  const sub=el('div','mini',`持倉 ${ps.length} 檔｜未實現 ${unreal>=0?'+':''}${Math.round(unreal).toLocaleString()}｜明日待進場 ${pd.length} 檔`);
   sub.style.cssText='color:var(--text-dim);font-size:11px;margin:4px 0 6px';
   box.appendChild(sub);
 
@@ -832,11 +834,12 @@ function renderPaper(d){
     ps.forEach(p=>{
       const b=el('span','pill');
       const u=p.unrealized_pct||0;
+      const pnl=pnlOf(p);
       b.innerHTML=tkLink(p.name||p.code,p.code,' style="font-size:12px"')
         +` <span style="font-family:var(--mono);color:var(--text-dim)">${fmt(p.entry)}×${p.shares}股</span>`
         +` <span style="font-size:10.5px;color:var(--down)">損${fmt(p.stop)}</span>`
         +` <span style="font-size:10.5px;color:var(--up)">標${fmt(p.target)}</span>`
-        +` <span class="chg ${chgCls(u)}" style="font-size:11px">${arrow(u)}${fmt(Math.abs(u))}%</span>`;
+        +` <span class="chg ${chgCls(u)}" style="font-size:11px">${pnl>=0?'+':''}${Math.round(pnl).toLocaleString()} (${arrow(u)}${fmt(Math.abs(u))}%)</span>`;
       pills.appendChild(b);
     });
     box.appendChild(pills);

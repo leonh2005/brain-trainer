@@ -1,34 +1,29 @@
 {
- "updated_at": "2026-11-30T17:00:24",
- "hits": [
-  "volume"
- ],
- "hit_count": 1,
+ "updated_at": "2026-12-01T17:00:32",
+ "hits": [],
+ "hit_count": 0,
  "results": {
   "futures": {
    "ok": false,
-   "latest_net": -109983,
-   "latest_date": "2026-11-30",
+   "latest_net": -110584,
+   "latest_date": "2026-12-01",
    "recent_changes": [
-    -566,
     -1228,
-    -2480
+    -2480,
+    -601
    ],
-   "detail": "近 3 日淨空單變化 [-566, -1228, -2480]（減碼為正）"
+   "detail": "近 3 日淨空單變化 [-1228, -2480, -601]（減碼為正）"
   },
   "volume": {
-   "ok": true,
-   "latest_date": "2026-11-30",
-   "latest_amount": 1019685062523.0,
-   "ma20": 963404963192.9,
-   "detail": "2026-11-30 成交 1.02 兆 vs 20日均量 0.96 兆"
+   "ok": false,
+   "detail": "資料不足（0 筆，需 21 筆）；抓取失敗 3 個月：2026-12 取得失敗：HTTPSConnectionPool(host='www.twse.com.tw', port=443): Max retries exceeded with；2026-11 取得失敗：HTTPSConnectionPool(host='www.twse.com.tw', port=443): Max retries exceeded with 等 3 個月"
   },
   "fx": {
    "ok": false,
-   "latest_date": "2026-11-27",
-   "latest_rate": 32.935,
-   "total_appreciation": 0.004,
-   "detail": "2026-11-24~2026-11-27 USD/NTD 32.939→32.935（台幣升值 0.004 元）"
+   "latest_date": "2026-11-30",
+   "latest_rate": 32.946,
+   "total_appreciation": 0.18,
+   "detail": "2026-11-25~2026-11-30 USD/NTD 33.126→32.946（台幣升值 0.180 元）"
   }
  }
 }
