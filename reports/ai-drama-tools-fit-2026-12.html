@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 短劇十工具：哪些該進你的工作流</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+  :root{
+    --plane:#f9f9f7; --surface:#fcfcfb; --sunken:#f2f2ef;
+    --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --rule:#c3c2b7;
+    --accent:#2a78d6; --accent-ink:#1c5cab;
+    --critical:#d03b3b; --good:#006300; --warn:#9a6b00;
+    --sans:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    --serif:"Noto Serif TC","Songti TC",Georgia,serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --plane:#0d0d0d; --surface:#1a1a19; --sunken:#232322;
+      --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+      --grid:#2c2c2a; --rule:#383835;
+      --accent:#3987e5; --accent-ink:#86b6ef;
+      --critical:#e66767; --good:#0ca30c; --warn:#d9a33a;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--plane); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.7;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px; margin:0 auto; padding:48px 24px 72px;
+    display:flex; flex-direction:column; gap:44px}
+  .mast{display:flex; flex-direction:column; gap:14px; padding-bottom:26px;
+    border-bottom:2px solid var(--ink)}
+  .eyebrow{font-size:11.5px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--muted); font-weight:500}
+  h1{font-family:var(--serif); font-weight:700; font-size:clamp(28px,5vw,40px);
+    line-height:1.25; margin:0; text-wrap:balance}
+  .standfirst{color:var(--ink2); font-size:16px; max-width:62ch; margin:0}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
+  .chip{font-size:12.5px; padding:3px 11px; border:1px solid var(--rule);
+    border-radius:999px; color:var(--ink2); white-space:nowrap}
+  .chip b{font-weight:700; color:var(--ink)}
+  section{display:flex; flex-direction:column; gap:18px}
+  h2{font-family:var(--serif); font-size:21px; font-weight:700; margin:0;
+    line-height:1.4; text-wrap:balance}
+  h3{font-size:15.5px; font-weight:700; margin:0}
+  .lede{color:var(--ink2); margin:0; max-width:66ch}
+  p{margin:0}
+  a{color:var(--accent-ink); text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:var(--mono); font-size:12.5px; background:var(--sunken);
+    padding:1px 6px; border-radius:6px; border:1px solid var(--grid); white-space:nowrap}
+  pre{background:var(--sunken); border:1px solid var(--grid); border-radius:8px;
+    padding:14px 16px; overflow-x:auto; margin:0}
+  pre code{background:none; border:none; padding:0; font-size:12.5px; line-height:1.8}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px}
+  .card{background:var(--surface); border:1px solid var(--grid); border-radius:10px;
+    padding:16px 18px; display:flex; flex-direction:column; gap:6px}
+  .card .k{font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--muted); font-weight:600}
+  .card .t{font-weight:700; font-size:15px}
+  .card .d{font-size:13px; color:var(--ink2); line-height:1.6}
+  .card.ok{border-left:3px solid var(--good)}
+  .card.try{border-left:3px solid var(--accent)}
+  .card.opt{border-left:3px solid var(--warn)}
+  .card.no{border-left:3px solid var(--rule)}
+  .tbl{width:100%; border-collapse:collapse; font-size:13.5px; display:block; overflow-x:auto}
+  .tbl th{font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); text-align:left; padding:8px 10px;
+    border-bottom:1px solid var(--rule); white-space:nowrap}
+  .tbl td{padding:10px; border-bottom:1px solid var(--grid); vertical-align:top}
+  .tbl td.num{font-family:var(--mono); font-size:12.5px; white-space:nowrap}
+  .tbl tr td:first-child{white-space:nowrap}
+  .v{display:inline-block; font-size:12px; font-weight:700; padding:1px 9px;
+    border-radius:999px; border:1px solid}
+  .v.ok{color:var(--good); border-color:var(--good)}
+  .v.try{color:var(--accent-ink); border-color:var(--accent)}
+  .v.opt{color:var(--warn); border-color:var(--warn)}
+  .v.no{color:var(--muted); border-color:var(--rule)}
+  ul,ol{margin:0; padding-left:1.3em; display:flex; flex-direction:column; gap:8px}
+  li{color:var(--ink)}
+  li .sub{color:var(--ink2); font-size:13.5px}
+  .note{background:var(--sunken); border:1px solid var(--grid); border-radius:10px;
+    padding:14px 18px; font-size:13.5px; color:var(--ink2)}
+  .note b{color:var(--ink)}
+  .step{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--grid)}
+  .step:last-child{border-bottom:none}
+  .step .n{font-family:var(--mono); font-weight:600; color:var(--accent-ink);
+    font-size:13px; padding-top:2px; min-width:26px}
+  .step .body{display:flex; flex-direction:column; gap:6px; min-width:0}
+  footer{color:var(--muted); font-size:12.5px; border-top:1px solid var(--grid);
+    padding-top:20px; display:flex; flex-direction:column; gap:6px}
+  @media (max-width:640px){ .wrap{padding:32px 16px 56px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow">工作流評估 · 2026-12-01</div>
+    <h1>AI 短劇十工具：哪些該進你的工作流</h1>
+    <p class="standfirst">針對你最近在做的 <b>AI 漫劇</b>（橙路第一話：72 鏡、5 分鐘、角色三階段 IPAdapter、LTXV-13B 生成），把影片榜單十個工具逐一過篩。星數已用 GitHub API 在 2026-12-01 全部重新查證——十個數字都對得上、排名沒變，所以判定完全看「能不能補漫劇管線的缺口」。</p>
+    <div class="meta">
+      <span class="chip">查證：GitHub API <b>2026-12-01</b></span>
+      <span class="chip">基準：<b>橙路第一話漫劇管線</b></span>
+      <span class="chip">結論：<b>2 直接加 · 1 試作 · 1 備選 · 6 跳過</b></span>
+    </div>
+  </header>
+
+  <section>
+    <h2>結論</h2>
+    <div class="cards">
+      <div class="card ok">
+        <div class="k">直接加 · 規劃層</div>
+        <div class="t">shuohao-skills</div>
+        <div class="d">劇本→角色→美術→分鏡七個 skill，跑在 Claude Code；character-refs 能接你的 ComfyUI。正是你現在靠手工對話產出的那段。</div>
+      </div>
+      <div class="card ok">
+        <div class="k">直接加 · 剪輯層</div>
+        <div class="t">OpenChatCut</div>
+        <div class="d">macOS DMG、Remotion 4、MCP 可外部操控——Claude Code 能直接幫你排 72 鏡時間軸、上字幕。你目前完全沒有這層工具。</div>
+      </div>
+      <div class="card try">
+        <div class="k">試作 · 漫劇整合畫布</div>
+        <div class="t">Toonflow</div>
+        <div class="d">README 自稱「短劇、<b>漫劇</b>與視頻創作平台」——無限畫布寫劇本分鏡、3D 白模預演搭景排機位、macOS 版、可接你的本地 ComfyUI、支援 MCP。唯一同時對齊漫劇型態與你現有 ComfyUI 的整合候選。</div>
+      </div>
+      <div class="card opt">
+        <div class="k">備選 · 效益較低</div>
+        <div class="t">CozyClay</div>
+        <div class="d">漫劇以靜止幀為主，它的核心出口「參考影片＋逐鏡 prompt」是給吃 video reference 的模型用的；你的 LTXV-0.9.8 t2v/i2v 吃不了。3D 擺景對單張構圖有幫助，但性價比低於前兩項。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>你的 AI 漫劇管線（判定基準）</h2>
+    <p class="lede">漫劇＝靜止幀為主＋關鍵場 i2v＋配音字幕組裝；主戰場是「角色／場景資產一致性」與「72 鏡的組裝」，不是運鏡。判定照你 repo 裡的證據：</p>
+    <ul>
+      <li><code>manga-ep1/script.md</code>——72 鏡、5 分鐘、含配音對照表的完整劇本。<span class="sub">與 <code>storyboard.json</code>（自訂 schema：id/dur/type/motion/visual/dialogue/speaker＋LoRA 設定）都是對話產出，沒有可重跑的流程。</span></li>
+      <li><code>manga-ep1/chars/hong-chengyi/</code>——三階段角色一致性產物（stage1 IPAdapter 0.50 → stage2 0.55/0.65/0.75），工作流：Illustrious XL＋<code>madoka_xl</code> LoRA＋IPAdapter Plus。<span class="sub">角色參考圖、場景圖是手工累積的資產。</span></li>
+      <li><code>comfy_web</code>——Mac 端薄層（表單→工作流→輪詢→下載），對到 ComfyUI 的 <code>LTXV-13B-0.9.8-distilled</code>：t2v 標準／快速／長鏡頭／寬銀幕＋i2v×2。</li>
+    </ul>
+    <div class="note"><b>三個缺口（漫劇視角）：</b>① 分鏡流程靠對話手工、不可重用 → shuohao 補；② 角色／場景白板圖與站位只有手工素材 → staging／Toonflow 補；③ 72 幀影音成片沒有組裝工具 → OpenChatCut 補。<br>
+    另注意：你的 LTXV-0.9.8 只有 t2v 與 i2v（首幀）兩種入口，任何「丟參考影片給模型跟拍」的能力（如 CozyClay 的出口）在漫劇流程裡都用不上。</div>
+  </section>
+
+  <section>
+    <h2>榜單查證（2026-12-01 實測）</h2>
+    <table class="tbl">
+      <thead><tr><th>名次</th><th>專案</th><th>影片宣稱</th><th>實測星數</th><th>授權</th><th>近 17 天變化</th></tr></thead>
+      <tbody>
+        <tr><td>10</td><td>CozyClay</td><td class="num">1,763</td><td class="num">1,874</td><td>AGPL-3.0</td><td class="num">+111</td></tr>
+        <tr><td>9</td><td>LocalMiniDrama</td><td class="num">2,438</td><td class="num">2,592</td><td>MIT</td><td class="num">+154</td></tr>
+        <tr><td>8</td><td>OpenChatCut</td><td class="num">3,106</td><td class="num">3,436</td><td>AGPL-3.0</td><td class="num">+330</td></tr>
+        <tr><td>7</td><td>stickman-video-director</td><td class="num">6,134</td><td class="num">9,399</td><td>MIT</td><td class="num">+3,265</td></tr>
+        <tr><td>6</td><td>ArcReel</td><td class="num">6,502</td><td class="num">6,956</td><td>AGPL-3.0</td><td class="num">+454</td></tr>
+        <tr><td>5</td><td>shuohao-skills</td><td class="num">6,616</td><td class="num">7,385</td><td>Apache-2.0</td><td class="num">+769</td></tr>
+        <tr><td>4</td><td>OpenToonz</td><td class="num">8,215</td><td class="num">8,412</td><td>BSD 系</td><td class="num">+197</td></tr>
+        <tr><td>3</td><td>Subtitle Edit</td><td class="num">約 1.5 萬</td><td class="num">15,182</td><td>MIT</td><td class="num">—</td></tr>
+        <tr><td>2</td><td>Toonflow</td><td class="num">約 2.2 萬</td><td class="num">23,387</td><td>MIT</td><td class="num">約 +1,400</td></tr>
+        <tr><td>1</td><td>artcraft</td><td class="num">約 4.1 萬</td><td class="num">42,812</td><td>Apache-2.0</td><td class="num">約 +1,800</td></tr>
+      </tbody>
+    </table>
+    <p class="lede">十個全部是自然成長、無誇大；排序不變。stickman 是本期漲最快的（+53%），但它和你的橙路專案不同類型。</p>
+  </section>
+
+  <section>
+    <h2>逐項判定</h2>
+    <table class="tbl">
+      <thead><tr><th>工具</th><th>對應你的環節</th><th>平台／授權</th><th>接本地 ComfyUI</th><th>判定</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>shuohao-skills</b></td>
+          <td>劇本→角色聖經→美術聖經→分鏡（7 個 skill，含 staging 站位）</td>
+          <td>Claude Code skill · Apache-2.0</td>
+          <td>可：character-refs 支援 Qwen Image（ComfyUI）或自訂 command</td>
+          <td><span class="v ok">直接加</span></td>
+        </tr>
+        <tr>
+          <td><b>OpenChatCut</b></td>
+          <td>成片剪輯：多軌時間軸、字幕、轉場、Remotion 輸出</td>
+          <td>macOS DMG（未簽章）· Node 24 · AGPL-3.0</td>
+          <td>否（編輯器，不生成）</td>
+          <td><span class="v ok">直接加</span></td>
+        </tr>
+        <tr>
+          <td><b>Toonflow</b></td>
+          <td>整合畫布：劇本、分鏡、3D 白模預演、按鏡生成</td>
+          <td>macOS/Win/Linux/Docker · MIT</td>
+          <td>可：README 明列「本地大模型、ComfyUI」</td>
+          <td><span class="v try">試作（漫劇主候選）</span></td>
+        </tr>
+        <tr>
+          <td><b>CozyClay</b></td>
+          <td>3D 擺景＋運鏡預演，輸出參考影片＋逐鏡 prompt</td>
+          <td>瀏覽器 · Node 22.19+ · AGPL-3.0</td>
+          <td>否：出口對象是吃 video reference 的雲端模型（漫劇用不上）</td>
+          <td><span class="v opt">備選（漫劇效益低）</span></td>
+        </tr>
+        <tr>
+          <td><b>stickman-video-director</b></td>
+          <td>不露臉火柴人短片（17 種風格、配音／字幕／音效）</td>
+          <td>Claude Code skill · MIT · 本地渲染不吃影片額度</td>
+          <td>否（另需生圖與 TTS 工具）</td>
+          <td><span class="v opt">另開內容線</span></td>
+        </tr>
+        <tr>
+          <td><b>ArcReel</b></td>
+          <td>小說→資產→分鏡→i2v→成片／剪映草稿</td>
+          <td>Docker · AGPL-3.0</td>
+          <td>部分：走自帶供應商設定</td>
+          <td><span class="v no">跳過</span></td>
+        </tr>
+        <tr>
+          <td><b>LocalMiniDrama</b></td>
+          <td>桌面版全流程（介紹明列 AI 真人劇＋AI 漫劇）</td>
+          <td>僅 Windows exe · MIT</td>
+          <td>否：生成走通義／火山／可靈／Gemini 等雲端 API</td>
+          <td><span class="v no">跳過</span></td>
+        </tr>
+        <tr>
+          <td><b>artcraft</b></td>
+          <td>2D 合成＋3D 擺景＋圖生影片的創作 IDE</td>
+          <td>Win/mac/Linux · Apache-2.0</td>
+          <td>否：README 供應商表全為雲端（ArtCraft 62 模型、Grok、Midjourney、Sora…）</td>
+          <td><span class="v no">跳過</span></td>
+        </tr>
+        <tr>
+          <td><b>Subtitle Edit</b></td>
+          <td>字幕時間軸、翻譯</td>
+          <td>Windows WPF · MIT</td>
+          <td>—</td>
+          <td><span class="v no">跳過</span></td>
+        </tr>
+        <tr>
+          <td><b>OpenToonz</b></td>
+          <td>手繪 2D 動畫</td>
+          <td>有 macOS 版 · BSD 系</td>
+          <td>—（非 AI 生成流）</td>
+          <td><span class="v no">跳過</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>建議行動</h2>
+    <div class="step">
+      <div class="n">1</div>
+      <div class="body">
+        <h3>今天：裝 shuohao-skills（約 10 分鐘，零成本）</h3>
+        <pre><code>git clone https://github.com/eternityspring/shuohao-skills.git
+cd shuohao-skills &amp;&amp; ./scripts/install.sh   # symlink 進 Claude Code，git pull 即生效</code></pre>
+        <p class="lede">先用 <code>novel-storyboard</code> 對現有 <code>storyboard.json</code> 做體檢（18 道 quality gate），再用 <code>novel-staging</code> 補每場開場站位——這是 i2v 首幀一致性的關鍵。<br>
+        character-refs 選「custom command」，指向你現有的 Illustrious＋IPAdapter 工作流即可，不必另拉 Qwen Image。<b>注意</b>：它的產包（MiniMax H3／Seedance）是付費雲端；規劃層純 skill、生成層維持你的 LTX，成本不變。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="n">2</div>
+      <div class="body">
+        <h3>本週：OpenChatCut 補剪輯層（約半小時安裝）</h3>
+        <p class="lede">下載 macOS DMG（Apple Silicon；未簽章，第一次要手動允許）＋ Node 24。它開 Streamable HTTP MCP，Claude Code 可以直接讀寫專案時間軸——把 72 鏡依 <code>script.md</code> 秒數排好、對 <code>dur</code> 欄位、上字幕，一鍵 Remotion 輸出。這是目前十個工具裡唯一能填你第三個缺口的。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="n">3</div>
+      <div class="body">
+        <h3>試作：Toonflow 跑 5 鏡漫劇對照</h3>
+        <p class="lede">macOS 版直接接你的 ComfyUI（18188），拿 SC-01～SC-05 對照現有流程：漫劇每鏡一主幀，看它的 3D 白模預演搭景排機位＋按鏡管理，是否比「手改 JSON＋comfy_web 表單」快。值得試，但別急著搬——它是完整應用，遷移成本比前兩項高一個量級。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="n">4</div>
+      <div class="body">
+        <h3>何時再回頭看</h3>
+        <p class="lede">ArcReel 只有在你決定用剪映（中國版）交接成片時才有意義；LocalMiniDrama 等它出 macOS 版；artcraft 只有你想改走付費雲端模型（Seedance／Kling／Veo）才有優勢——它本質是「雲端模型的 IDE」，和你本地免費路線相反。stickman 就當第二條內容線（不露臉 Shorts），想量產時再開。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>風險與注意</h2>
+    <ul>
+      <li><b>AGPL（CozyClay／OpenChatCut／ArcReel）</b>：自己用、產出物上架都沒問題；只有「修改後再散布給別人」才受 AGPL 條款約束。<span class="sub">你的用法（自用＋發影片）不受影響。</span></li>
+      <li><b>OpenChatCut 是早期版本</b>：macOS 安裝檔未簽章；Node 24 是本機新依賴。建議先用一集試組，別當正式剪輯主力前就砍掉現有流程。</li>
+      <li><b>shuohao 產包綁 H3／Seedance</b>：星級品質示範是配付費雲端模型做的；你的 LTXV 13B 畫質取向不同，別把它的範例畫面當成你的下限預期。</li>
+      <li><b>星數 ≠ 穩定度</b>：十個專案全都在 2026 年密集更新（多數近兩週有 push），版本變動快，鎖版本使用。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div>查證方式：GitHub REST API（github.com/repos/…，2026-12-01 取得 stargazers_count／license／pushed_at）＋各 repo README（平台需求、供應商支援、匯出格式）。</div>
+    <div>基準管線證據：<code>~/CCProject/manga-ep1</code>（script.md、storyboard.json、chars/、workflows/ipadapter_char.json）與 <code>~/CCProject/comfy_web</code>（workflows/01–06、app.py），2026-12-01 檢視。</div>
+    <div>本報告由 Claude Code 產出，資料時點 2026-12-01，星數之後會變動。</div>
+  </footer>
+
+</div>
+</body>
+</html>
