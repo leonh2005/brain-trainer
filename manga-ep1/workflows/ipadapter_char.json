@@ -1,0 +1,84 @@
+{
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261202,
+      "steps": 30,
+      "cfg": 6.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": ["12", 0],
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "latent_image": ["5", 0]
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": { "ckpt_name": "illustrious-xl-v1.0.safetensors" }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": { "width": 768, "height": 1024, "batch_size": 1 }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["10", 1],
+      "text": "1boy, solo, teenage boy, 15 years old, high school student, boyish face, round cheeks, youthful, soft face, short black hair, straight hair, side part, neat hair, clear glasses, transparent lenses, thin black frame glasses, gentle calm expression, white dress shirt, upper body portrait, plain white background, character design sheet, 1980s retro anime style, cel shading, clean lineart, flat colors, vintage anime, masterpiece"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["10", 1],
+      "text": "1girl, female, feminine, woman, breasts, long hair, ponytail, brown hair, auburn hair, wavy hair, curly hair, fluffy hair, messy hair, permed hair, green hair highlights, green streaks, colored highlights, sunglasses, blue lenses, tinted lenses, dark lenses, adult man, mature face, 20s, 30s, beard, stubble, mustache, muscular, sharp jawline, angular face, hollow cheeks, prominent cheekbones, realistic, photorealistic, photo, 3d render, cgi, thick outlines, heavy lineart, harsh shadows, dark skin, tan skin, orange skin, background, scenery, indoor, plant, painting, wall, door, window, dark background, shadow background, speed lines, radial lines, gradient background, bad anatomy, deformed, extra fingers, blurry, lowres"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": { "samples": ["3", 0], "vae": ["4", 2] }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": { "filename_prefix": "boy_ipad", "images": ["8", 0] }
+  },
+  "10": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "lora_name": "madoka_xl.safetensors",
+      "strength_model": 0.7,
+      "strength_clip": 0.7,
+      "model": ["4", 0],
+      "clip": ["4", 1]
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": { "image": "boy_ref_sdxl.jpg" }
+  },
+  "12": {
+    "class_type": "IPAdapterAdvanced",
+    "inputs": {
+      "weight": 0.85,
+      "weight_type": "linear",
+      "combine_embeds": "concat",
+      "start_at": 0.0,
+      "end_at": 1.0,
+      "embeds_scaling": "V only",
+      "model": ["10", 0],
+      "ipadapter": ["13", 0],
+      "image": ["11", 0],
+      "clip_vision": ["14", 0]
+    }
+  },
+  "13": {
+    "class_type": "IPAdapterModelLoader",
+    "inputs": { "ipadapter_file": "ip-adapter-plus_sdxl_vit-h.safetensors" }
+  },
+  "14": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": { "clip_name": "clip_vision_vit_h.safetensors" }
+  }
+}

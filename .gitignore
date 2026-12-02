@@ -129,3 +129,9 @@ logs/holiday_guard_web.*
 tg-claude/state/
 tg-claude/bot.py.bak.*
 tg-claude/bot.log.old.*
+
+# 漫劇資產（生成物/個人影像/驗證截圖，不入公開 repo）
+manga-ep1/out/
+manga-ep1/verify/
+manga-ep1/chars/
+manga-ep1/scenes/

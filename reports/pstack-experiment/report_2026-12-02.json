@@ -1,0 +1,315 @@
+{
+ "since": "2026-11-21",
+ "until": "2026-12-02",
+ "days": [
+  {
+   "date": "2026-11-21",
+   "sessions": 8,
+   "user_msgs": 43,
+   "tool_calls": 324,
+   "skills": 9,
+   "pstack_calls": 1,
+   "top_skills": [
+    [
+     "code-review",
+     5
+    ],
+    [
+     "superpowers:systematic-debugging",
+     1
+    ],
+    [
+     "claude-mem:mem-search",
+     1
+    ],
+    [
+     "dataviz",
+     1
+    ],
+    [
+     "pstack:poteto-mode",
+     1
+    ]
+   ],
+   "tokens_in": 6702800,
+   "tokens_out": 622343,
+   "cache_read": 155249664,
+   "cache_write": 0
+  },
+  {
+   "date": "2026-11-22",
+   "sessions": 3,
+   "user_msgs": 27,
+   "tool_calls": 382,
+   "skills": 9,
+   "pstack_calls": 0,
+   "top_skills": [
+    [
+     "choose-product",
+     3
+    ],
+    [
+     "artifact-design",
+     1
+    ],
+    [
+     "superpowers:brainstorming",
+     1
+    ],
+    [
+     "superpowers:test-driven-development",
+     1
+    ],
+    [
+     "superpowers:systematic-debugging",
+     1
+    ]
+   ],
+   "tokens_in": 21705799,
+   "tokens_out": 540563,
+   "cache_read": 352922240,
+   "cache_write": 0
+  },
+  {
+   "date": "2026-11-23",
+   "sessions": 2,
+   "user_msgs": 10,
+   "tool_calls": 74,
+   "skills": 1,
+   "pstack_calls": 0,
+   "top_skills": [
+    [
+     "code-review",
+     1
+    ]
+   ],
+   "tokens_in": 3287428,
+   "tokens_out": 146930,
+   "cache_read": 138087424,
+   "cache_write": 0
+  },
+  {
+   "date": "2026-11-24",
+   "sessions": 2,
+   "user_msgs": 7,
+   "tool_calls": 23,
+   "skills": 0,
+   "pstack_calls": 0,
+   "top_skills": [],
+   "tokens_in": 2813702,
+   "tokens_out": 28491,
+   "cache_read": 43161856,
+   "cache_write": 0
+  },
+  {
+   "date": "2026-11-25",
+   "sessions": 1,
+   "user_msgs": 3,
+   "tool_calls": 99,
+   "skills": 4,
+   "pstack_calls": 0,
+   "top_skills": [
+    [
+     "superpowers:systematic-debugging",
+     1
+    ],
+    [
+     "superpowers:test-driven-development",
+     1
+    ],
+    [
+     "code-review",
+     1
+    ],
+    [
+     "superpowers:receiving-code-review",
+     1
+    ]
+   ],
+   "tokens_in": 1735727,
+   "tokens_out": 87208,
+   "cache_read": 37943680,
+   "cache_write": 0
+  },
+  {
+   "date": "2026-11-26",
+   "sessions": 3,
+   "user_msgs": 3,
+   "tool_calls": 121,
+   "skills": 4,
+   "pstack_calls": 0,
+   "top_skills": [
+    [
+     "code-review",
+     2
+    ],
+    [
+     "superpowers:systematic-debugging",
+     1
+    ],
+    [
+     "superpowers:brainstorming",
+     1
+    ]
+   ],
+   "tokens_in": 1425524,
+   "tokens_out": 122965,
+   "cache_read": 37899264,
+   "cache_write": 0
+  },
+  {
+   "date": "2026-11-27",
+   "sessions": 4,
+   "user_msgs": 34,
+   "tool_calls": 410,
+   "skills": 2,
+   "pstack_calls": 0,
+   "top_skills": [
+    [
+     "code-review",
+     1
+    ],
+    [
+     "superpowers:systematic-debugging",
+     1
+    ]
+   ],
+   "tokens_in": 11675970,
+   "tokens_out": 579948,
+   "cache_read": 243617792,
+   "cache_write": 0
+  },
+  {
+   "date": "2026-11-28",
+   "sessions": 9,
+   "user_msgs": 80,
+   "tool_calls": 768,
+   "skills": 1,
+   "pstack_calls": 0,
+   "top_skills": [
+    [
+     "superpowers:brainstorming",
+     1
+    ]
+   ],
+   "tokens_in": 13464815,
+   "tokens_out": 1437790,
+   "cache_read": 672200704,
+   "cache_write": 600540
+  },
+  {
+   "date": "2026-11-29",
+   "sessions": 16,
+   "user_msgs": 93,
+   "tool_calls": 697,
+   "skills": 0,
+   "pstack_calls": 0,
+   "top_skills": [],
+   "tokens_in": 11295068,
+   "tokens_out": 1869807,
+   "cache_read": 958670208,
+   "cache_write": 0
+  },
+  {
+   "date": "2026-11-30",
+   "sessions": 4,
+   "user_msgs": 34,
+   "tool_calls": 450,
+   "skills": 2,
+   "pstack_calls": 1,
+   "top_skills": [
+    [
+     "superpowers:systematic-debugging",
+     1
+    ],
+    [
+     "pstack:poteto-mode",
+     1
+    ]
+   ],
+   "tokens_in": 13566674,
+   "tokens_out": 662141,
+   "cache_read": 334301184,
+   "cache_write": 0
+  },
+  {
+   "date": "2026-12-01",
+   "sessions": 3,
+   "user_msgs": 47,
+   "tool_calls": 448,
+   "skills": 0,
+   "pstack_calls": 0,
+   "top_skills": [],
+   "tokens_in": 8213607,
+   "tokens_out": 752405,
+   "cache_read": 285000448,
+   "cache_write": 0
+  },
+  {
+   "date": "2026-12-02",
+   "sessions": 4,
+   "user_msgs": 90,
+   "tool_calls": 715,
+   "skills": 0,
+   "pstack_calls": 0,
+   "top_skills": [],
+   "tokens_in": 9515170,
+   "tokens_out": 1243639,
+   "cache_read": 674909568,
+   "cache_write": 0
+  }
+ ],
+ "totals": {
+  "sessions": 59,
+  "user_msgs": 471,
+  "tool_calls": 4511,
+  "skills": 32,
+  "pstack_calls": 2,
+  "tokens_in": 105402284,
+  "tokens_out": 8094230,
+  "cache_read": 3933964032,
+  "cache_write": 600540
+ },
+ "skill_families": [
+  [
+   "superpowers",
+   12
+  ],
+  [
+   "claude-builtin",
+   12
+  ],
+  [
+   "choose-product",
+   3
+  ],
+  [
+   "pstack",
+   2
+  ],
+  [
+   "claude-mem",
+   1
+  ],
+  [
+   "dataviz",
+   1
+  ],
+  [
+   "artifact-design",
+   1
+  ]
+ ],
+ "pstack_events": [
+  [
+   "2026-11-21",
+   "76d58309",
+   "pstack:poteto-mode"
+  ],
+  [
+   "2026-11-30",
+   "703133c4",
+   "pstack:poteto-mode"
+  ]
+ ]
+}
