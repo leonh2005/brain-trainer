@@ -1,7 +1,8 @@
 # 橙路 EP1 整合工作流（2026-12-02 建立）
 
-> 兩條路線合併結果：**主線＝本機 M4（快）、備援＝雲端 GPU／Toonflow（真動態與試鏡）**。
+> 雙引擎（本機 M4 全跑）：**引擎 A＝Wan 2.2 i2v（AI 生成）**、**引擎 B＝Blender 程序化 3D（精確控制）**。
 > 規劃層（劇本、角色、分鏡）沿用既有資產＋ shuohao-skills，不重做。
+> 2026-12-02：Colab / Kaggle 已剔除（Colab HF 下載卡死＋notebook 存不住；Kaggle 排隊 4 小時未執行）。
 
 ## 主線（本機 M4 16GB，一支 4 秒鏡頭全流程約 3–5 分鐘）
 
@@ -12,15 +13,24 @@
 | 3. 生圖 | diffusers SDXL+LoRA on MPS | skill `manga-stills` → `~/.venvs/studio/bin/python scripts/gen_stills.py` | `out/stills/{SC-xx}_{n}.png` |
 | 4. 挑圖 | Claude 看圖 | skill `manga-qc` | `out/picks/{SC-xx}.png` |
 | 5. 配音 | mlx-audio（Kokoro zh） | skill `manga-voice` → `~/.venvs/audio/bin/python scripts/gen_voice.py` | `out/voice/*.wav`＋`manifest.json` |
-| 6. 真動態（可選） | Wan 2.2 i2v @ Colab/Kaggle T4 | `out/i2v/colab_batch_cell.py`（貼進 Colab） | `out/i2v/clips/{SC-xx}.mp4` |
+| 6. 真動態（**主幹**） | 本機 ComfyUI 8188 + **Wan 2.2 5B GGUF Q6**（MPS） | `run_wan_local.py`（ComfyUI-GGUF；832×480×49 帧 ≈ 18 分鐘/支） | `out/i2v/clips/{SC-xx}.mp4` |
 | 7. 組裝 | ffmpeg（**有 i2v 片用片、沒有退回靜圖運鏡**） | skill `manga-assemble` → `/usr/bin/python3 scripts/assemble.py` | `out/final/ep01_*.mp4` |
 
 - 比例預設 1024×576（與既有場景卡一致）；要 4:3 復古電視比例：`gen_stills.py --size 1024x768`。
 - 場景卡 `scenes/*.png`、角色參考 `chars/hong-chengyi/` 是 QC 與生圖的一致性基準。
 
-## 備援／互補（真動態與試鏡）
+## 引擎 B：Blender 程序化 3D（2026-12-02 建立）
 
-- **關鍵鏡頭 i2v**：Kaggle T4 跑 Wan 2.2（`wan_i2v_colab.ipynb`，GPU 免費額度）。
+精確可控的第二條產出引擎，與 Wan 2.2（AI 生成）互補：
+
+- **適用**：硬表面（機械、道具、場景）、精確動作（轉頭、揮手、走路循環）、可參數化重複的鏡頭
+- **不適用**：有機角色演技、需要 AI 質感的畫面（交給引擎 A）
+- **範例**：`robot_anim.py`（約 200 行程序化建模＋keyframe 動畫；6 秒 144 帧、1280×720、Cycles Metal 48spp，渲染約 6 分鐘）
+- **支援 skills**：`scenario-blender-expert`（入口協議）、`-animation`、`-lighting-rendering`、`-hard-surface`、`-hair`、`-previs-storyboard`
+- **環境**：Blender 5.1.2（`/Applications/Blender.app`）＋ Python 3.11
+
+## 備援／互補
+
 - **Toonflow 試鏡台**：`~/CCProject/toonflow-manga-ep1`（畫布1，SC-01～05 節點，供應商 `comfyui` v2.0.2 接本機 VM ComfyUI 18188）。LTX 在 4 核 CPU 上只適合低解析度草稿，正式版不上這條。
 
 ## 環境
@@ -29,6 +39,8 @@
 |---|---|
 | 生圖 | `~/.venvs/studio`（torch 2.11 MPS、diffusers 0.43、peft 已裝） |
 | 配音 | `~/.venvs/audio`（mlx-audio 0.6.9＋misaki[zh]） |
+| i2v | `/Volumes/1TOWC/ComfyUI`（0.46.4 + ComfyUI-GGUF；`models/diffusion_models/Wan2.2-TI2V-5B-Q6_K.gguf` 4.2GB；encoder `umt5_xxl_fp8_e4m3fn_scaled`；VAE `wan2.2_vae`） |
+| 3D 引擎 | Blender 5.1.2（`/Applications/Blender.app`）＋ Python 3.11；程序化腳本 `robot_anim.py` |
 | 模型 | `/Volumes/1TOWC/ComfyUI/models/`：`illustrious-xl-v1.0.safetensors`、`madoka_xl.safetensors` |
 | 驗證截圖 | `verify/YYYY-MM-DD_描述.png`（Claude 產生，不放桌面） |
 
