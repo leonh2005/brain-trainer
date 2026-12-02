@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-02 03:00:55",
-  "since": "2026-12-01 03:00:00",
+  "scanned_at": "2026-12-03 03:00:56",
+  "since": "2026-12-02 03:00:00",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -34,9 +34,9 @@
     },
     "川普監測": {
       "exists": true,
-      "errors": 13,
-      "last_error": "2026-12-01 13:15:04,055 WARNING 分析失敗：Malaysia rejects blanket US chip export restrictio — 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/",
-      "fix": "尚無對應建議，需人工判斷"
+      "errors": 0,
+      "last_error": null,
+      "fix": null
     },
     "持倉新聞(台股)": {
       "exists": true,
@@ -46,9 +46,9 @@
     },
     "持倉新聞(美股)": {
       "exists": true,
-      "errors": 0,
-      "last_error": null,
-      "fix": null
+      "errors": 1,
+      "last_error": "2026-12-02 21:00:30,315 WARNING AIPO 分析失敗，換下一個模型：gemini-2.5-flash-lite: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "HolaQuant": {
       "exists": true,
@@ -76,9 +76,9 @@
     },
     "當沖推播": {
       "exists": true,
-      "errors": 1,
-      "last_error": "[AI] 2337 gemini-2.5-flash-lite 失敗 429: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current",
-      "fix": "尚無對應建議，需人工判斷"
+      "errors": 0,
+      "last_error": null,
+      "fix": null
     },
     "隔日沖推播": {
       "exists": true,
@@ -88,8 +88,8 @@
     },
     "盤中監控": {
       "exists": true,
-      "errors": 5,
-      "last_error": "[avg5] 1815 第1次失敗: HTTPConnectionPool(host='localhost', port=5455): Read timed out. (read timeout=15)",
+      "errors": 1,
+      "last_error": "[ticks] 輪詢失敗: HTTPConnectionPool(host='localhost', port=5455): Read timed out. (read timeout=8)",
       "fix": "網路逾時 → 確認目標服務可達，或增加 timeout 設定"
     },
     "蝦皮軟纖監測": {
