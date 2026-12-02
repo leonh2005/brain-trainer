@@ -204,7 +204,7 @@ def get_calendar(days: int = 30) -> tuple[list[dict], str]:
     today = date.today()
     end = today + timedelta(days=days)
     out = []
-    for ev in payload.get("events", []):
+    for ev in (payload.get("events") or []):
         try:
             ev_date = date.fromisoformat(str(ev.get("date", ""))[:10])
         except ValueError:

@@ -94,27 +94,50 @@ def _fed_rate():
     return {"upper": up[-1][1], "lower": lo[-1][1], "date": up[-1][0], "trend": trend}
 
 
+_EARN_CACHE = {"data": None, "ts": 0.0}
+_EARN_TTL = 6 * 3600
+
+
 def _earnings(frm, to):
-    """台美龍頭法說會,資料來自 Finnhub 財報行事曆。"""
+    """台美龍頭法說會,資料來自 Finnhub 財報行事曆。
+
+    快取 6 小時、失敗回空：外部 API 掛掉不能讓整個 events 變 None
+    （2026-12-02 就是這樣讓 5991 連假守衛噴 500）。
+    """
+    now = time.time()
+    if _EARN_CACHE["data"] is not None and now - _EARN_CACHE["ts"] < _EARN_TTL:
+        return _EARN_CACHE["data"]
     watch = {
         "TSM": "台積電 ADR", "NVDA": "輝達", "AAPL": "蘋果", "MSFT": "微軟",
         "GOOGL": "Google", "AMZN": "亞馬遜", "META": "Meta", "AVGO": "博通",
     }
-    url = (f"https://finnhub.io/api/v1/calendar/earnings?from={frm}&to={to}"
-           f"&token={_finnhub_key()}")
-    cal = json.loads(_get(url)).get("earningsCalendar", [])
-    return [{"date": e["date"], "category": "法說會",
-              "title": f'{watch[e["symbol"]]}（{e["symbol"]}）法說會'}
-             for e in cal if e.get("symbol") in watch and e.get("date")]
+    try:
+        url = (f"https://finnhub.io/api/v1/calendar/earnings?from={frm}&to={to}"
+               f"&token={_finnhub_key()}")
+        cal = json.loads(_get(url)).get("earningsCalendar", [])
+    except Exception:
+        return []
+    out = [{"date": e["date"], "category": "法說會",
+            "title": f'{watch[e["symbol"]]}（{e["symbol"]}）法說會'}
+           for e in cal if e.get("symbol") in watch and e.get("date")]
+    _EARN_CACHE.update(data=out, ts=now)
+    return out
 
 
 _TW_LEADERS = {"2330": "台積電", "2454": "聯發科", "2308": "台達電",
                "2317": "鴻海", "3711": "日月光", "2382": "廣達"}
 
 
+_TW_EARN_CACHE = {"data": None, "ts": 0.0}
+
+
 def _tw_earnings():
     """台股龍頭法說會,資料來自公開資訊觀測站(MOPS)法人說明會一覽表。
-    公司通常僅提前 1–2 週公告,故月份越遠越可能查無資料(屬正常現象,非錯誤)。"""
+    公司通常僅提前 1–2 週公告,故月份越遠越可能查無資料(屬正常現象,非錯誤)。
+    快取 6 小時：MOPS 一次查多個月很慢，是 events 超時的主因。"""
+    now = time.time()
+    if _TW_EARN_CACHE["data"] is not None and now - _TW_EARN_CACHE["ts"] < _EARN_TTL:
+        return _TW_EARN_CACHE["data"]
     today = date.today()
     months = []
     y, m = today.year, today.month
@@ -140,6 +163,7 @@ def _tw_earnings():
                 ry, rm, rd = roc_date.split("/")
                 out.append({"date": f"{int(ry) + 1911}-{rm}-{rd}", "category": "法說會",
                             "title": f"{_TW_LEADERS[code]}（{code}）法說會"})
+    _TW_EARN_CACHE.update(data=out, ts=now)
     return out
 
 
@@ -316,7 +340,7 @@ def _build():
         future_map = {ex.submit(fn): key for key, fn in tasks.items()}
         for fut, key in future_map.items():
             try:
-                data[key] = fut.result(timeout=20)
+                data[key] = fut.result(timeout=30)
             except Exception as e:
                 data[key] = None
                 data.setdefault("errors", {})[key] = str(e)

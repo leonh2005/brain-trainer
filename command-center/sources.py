@@ -304,7 +304,13 @@ def daytrade():
 SWING_DAILY_BUDGET = 1_000_000  # 隔日沖每日投入總額，平均分配到當天所有候選標的
 
 SCREENER_OUT = '/Volumes/1TOWC/tw-stock-data/screener_output.json'
-PAPER_STATE = '/Volumes/1TOWC/tw-stock-data/paper_state.json'
+PAPER_STATE_FMT = '/Volumes/1TOWC/tw-stock-data/paper_state_{}.json'
+PAPER_BOOKS = {
+    'breakout_20': '突破 20 日高',
+    'new_high_250': '52 週新高',
+    'yin_after_high': '新高後陰線',
+    'resonance': '策略共振',
+}
 
 
 def _screener_group(strategy: str):
@@ -339,6 +345,7 @@ BAND_STRATEGY_LABELS = {
     'breakout_20': '突破 20 日高',
     'new_high_250': '52 週新高',
     'yin_after_high': '新高後陰線',
+    'resonance': '策略共振',
 }
 
 
@@ -378,32 +385,57 @@ def _paper_enrich(d: dict) -> dict:
     return d
 
 
+def _paper_stats(d: dict) -> dict:
+    """已出場交易統計：勝率、平均 R、累計損益（驗證策略有用與否的核心指標）。"""
+    closed = d.get('closed') or []
+    wins = [t for t in closed if (t.get('pnl') or 0) > 0]
+    return {
+        'closed': len(closed),
+        'win_rate': round(len(wins) / len(closed) * 100, 1) if closed else None,
+        'avg_r': round(sum(t.get('r') or 0 for t in closed) / len(closed), 2) if closed else None,
+        'pnl_total': round(sum(t.get('pnl') or 0 for t in closed)),
+    }
+
+
+def _paper_book(book: str, d: dict) -> dict:
+    d = _paper_enrich(d)
+    d['book'] = book
+    d['label'] = PAPER_BOOKS[book]
+    d['stats'] = _paper_stats(d)
+    return d
+
+
 @_wrap
 def paper():
-    """波段三策略模擬帳戶（paper_trade.py 寫的 state，每日 18:00 更新）。"""
-    return _paper_enrich(_read_json(PAPER_STATE)), _mtime(PAPER_STATE)
+    """四本獨立模擬帳（paper_trade.py 寫的 state，每日 14:31 更新）。"""
+    books = [_paper_book(b, _read_json(PAPER_STATE_FMT.format(b))) for b in PAPER_BOOKS]
+    updated = max((b.get('updated') or '') for b in books) or None
+    return {'books': books, 'updated': updated}, _mtime(PAPER_STATE_FMT.format('breakout_20'))
 
 
 @_wrap
 def paper_live():
-    """即時報價版 paper 帳戶：用 Shioaji snapshot 當下價重算未實現損益，不寫回 state。"""
-    d = _read_json(PAPER_STATE)
-    positions = d.get('positions') or []
-    if not positions:
-        return _paper_enrich(d), datetime.now().strftime('%H:%M:%S')
-    codes = ','.join(p['code'] for p in positions)
-    resp = _proxy(f'http://localhost:5455/snapshot?codes={codes}', ttl=0)
-    if not resp.get('ok'):
-        raise RuntimeError(resp.get('error', 'gateway error'))
-    quotes = resp.get('data') or {}
-    for p in positions:
-        px = (quotes.get(p['code']) or {}).get('close')
-        if px and px > 0:
-            p['last_close'] = px
-    d = _paper_enrich(d)
-    d['equity'] = round((d.get('cash') or 0) + d['market_value_total'])
-    d['return_pct'] = round((d['equity'] / (d.get('capital') or 1) - 1) * 100, 2)
-    return d, datetime.now().strftime('%H:%M:%S')
+    """即時報價版四本帳：用 Shioaji snapshot 當下價重算未實現損益，不寫回 state。"""
+    raw = {b: _read_json(PAPER_STATE_FMT.format(b)) for b in PAPER_BOOKS}
+    codes = sorted({p['code'] for d in raw.values() for p in (d.get('positions') or [])})
+    if codes:
+        resp = _proxy(f'http://localhost:5455/snapshot?codes={",".join(codes)}', ttl=0)
+        if not resp.get('ok'):
+            raise RuntimeError(resp.get('error', 'gateway error'))
+        quotes = resp.get('data') or {}
+        for d in raw.values():
+            for p in d.get('positions') or []:
+                px = (quotes.get(p['code']) or {}).get('close')
+                if px and px > 0:
+                    p['last_close'] = px
+    books = []
+    for b, d in raw.items():
+        d = _paper_book(b, d)
+        d['equity'] = round((d.get('cash') or 0) + d['market_value_total'])
+        d['return_pct'] = round((d['equity'] / (d.get('capital') or 1) - 1) * 100, 2)
+        books.append(d)
+    now = datetime.now().strftime('%H:%M:%S')
+    return {'books': books, 'updated': now}, now
 
 
 @_wrap

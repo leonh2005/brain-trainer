@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>波段模擬｜三策略紙上交易</title>
+<title>波段模擬｜四本獨立帳</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -17,13 +17,15 @@
   .sub { color: #8b949e; font-size: 12.5px; margin-bottom: 20px; }
   .summary {
     background: #161b22; border: 1px solid #30363d; border-radius: 10px;
-    padding: 16px; margin-bottom: 22px; display: flex; flex-wrap: wrap; gap: 30px;
+    padding: 16px; margin-bottom: 22px; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px;
   }
   .summary .k { font-size: 12px; color: #8b949e; }
-  .summary .v { font-size: 21px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .summary .v { font-size: 19px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .summary .v small { font-size: 13px; font-weight: 600; }
-  h2.sec { font-size: 15px; margin: 30px 0 10px; }
+  h2.sec { font-size: 15.5px; margin: 34px 0 6px; padding-top: 14px; border-top: 1px solid #21262d; }
   h2.sec .hint { font-size: 12px; color: #8b949e; font-weight: 400; margin-left: 8px; }
+  h3.subsec { font-size: 13px; margin: 16px 0 6px; color: #c9d1d9; }
   .scroll { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th { text-align: right; color: #8b949e; font-weight: 600; padding: 8px; border-bottom: 1px solid #30363d; white-space: nowrap; }
@@ -40,8 +42,23 @@
   .name { font-weight: 700; }
   .code { color: #8b949e; font-size: 12px; margin-left: 5px; }
   .strat { color: #8b949e; font-size: 11.5px; border: 1px solid #30363d; border-radius: 999px; padding: 1px 8px; }
-  .empty { color: #8b949e; text-align: center; padding: 24px 0; font-style: italic; }
+  .empty { color: #8b949e; text-align: center; padding: 18px 0; font-style: italic; }
   .foot { color: #6e7681; font-size: 11.5px; margin-top: 28px; line-height: 1.7; }
+  .layout { display: flex; gap: 20px; align-items: flex-start; margin-top: 6px; }
+  .tabs { position: sticky; top: 20px; width: 210px; flex: 0 0 210px; display: flex; flex-direction: column; gap: 8px; }
+  .tab { text-align: left; background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 12px 14px; color: #e6edf3; cursor: pointer; font: inherit; }
+  .tab:hover { border-color: #8b949e; }
+  .tab.active { border-color: #1f6feb; background: #1f6feb22; }
+  .tab b { display: block; font-size: 13.5px; }
+  .tab span { display: block; font-size: 11px; color: #8b949e; margin-top: 3px; }
+  .tab-content { flex: 1; min-width: 0; }
+  .book-section { display: none; }
+  .book-section.active { display: block; }
+  @media (max-width: 760px) {
+    .layout { flex-direction: column; }
+    .tabs { position: static; width: 100%; flex: 0 0 auto; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+    .tab { flex: 1 0 auto; }
+  }
   #live-btn {
     font-size: 12.5px; padding: 4px 12px; margin-left: 10px; cursor: pointer;
     background: #1f6feb; color: #fff; border: none; border-radius: 7px; font-weight: 600;
@@ -60,39 +77,53 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>波段模擬・三策略紙上交易 <a class="back" href="/">← 回指揮中心</a>
+  <h1>波段模擬・四本獨立帳 <a class="back" href="/">← 回指揮中心</a>
     <button id="live-btn">🔄 即時報價</button><span id="live-status" class="faint"></span>
   </h1>
   <div class="sub">
-    最後更新 {{ updated or data.updated or '—' }}｜本金 {{ '{:,.0f}'.format(data.capital or 0) }}｜每日 18:00 由 paper_trade.py 自動結算
+    最後更新 {{ updated or data.updated or '—' }}｜每本本金 {{ '{:,.0f}'.format((data.books[0].capital if data.books else 0) or 0) }}｜每日 14:31 由 paper_trade.py 自動結算
   </div>
 
   <div class="summary">
-    <div><div class="k">總權益</div><div class="v" id="sum-equity">{{ '{:,.0f}'.format(data.equity or 0) }}</div></div>
-    <div><div class="k">總報酬</div><div class="v {{ 'pos-up' if (data.return_pct or 0) >= 0 else 'pos-down' }}" id="sum-return">{{ '%+.2f'|format(data.return_pct or 0) }}%</div></div>
-    <div><div class="k">未實現損益</div><div class="v {{ 'pos-up' if (data.unrealized_total or 0) >= 0 else 'pos-down' }}" id="sum-unreal">{{ '{:+,.0f}'.format(data.unrealized_total or 0) }}</div></div>
-    <div><div class="k">已實現損益</div><div class="v {{ 'pos-up' if (data.closed_total or 0) >= 0 else 'pos-down' }}">{{ '{:+,.0f}'.format(data.closed_total or 0) }}</div></div>
-    <div><div class="k">現金</div><div class="v">{{ '{:,.0f}'.format(data.cash or 0) }}</div></div>
-    <div><div class="k">持倉</div><div class="v">{{ (data.positions or [])|length }} <small class="muted">/ 10 檔</small></div></div>
-    {% if data.float_r is not none %}
-    <div><div class="k">浮動 R（未實現 ÷ 總風險額）</div><div class="v {{ 'pos-up' if data.float_r >= 0 else 'pos-down' }}" id="sum-floatr">{{ '%+.2f'|format(data.float_r) }}R</div></div>
-    {% endif %}
+    {% for b in data.books %}
+    <div>
+      <div class="k">{{ b.label }}</div>
+      <div class="v {{ 'pos-up' if (b.return_pct or 0) >= 0 else 'pos-down' }}" data-book="{{ b.book }}" data-ret="{{ b.return_pct or 0 }}">{{ '{:,.0f}'.format(b.equity or 0) }} <small>{{ '%+.2f'|format(b.return_pct or 0) }}%</small></div>
+      <div class="k">持倉 {{ (b.positions or [])|length }}｜待進 {{ (b.pending or [])|length }}｜已出場 {{ b.stats.closed }}｜勝率 {{ b.stats.win_rate if b.stats.win_rate is not none else '—' }}%｜均 {{ b.stats.avg_r if b.stats.avg_r is not none else '—' }}R</div>
+    </div>
+    {% endfor %}
   </div>
 
-  <h2 class="sec">持倉<span class="hint">未實現損益＝(現價−進場價)×股數，未扣手續費；R＝(現價−進場價)÷(進場價−停損)；停損／目標欄百分比為距現價距離；價格區間條左端為停損、右端為目標，白線為進場價</span></h2>
-  {% if data.positions %}
+  <div class="layout">
+    <nav class="tabs">
+      {% for b in data.books %}
+      <button class="tab" data-tab="{{ b.book }}">
+        <b>{{ b.label }}</b>
+        <span>持倉 {{ (b.positions or [])|length }}｜待進 {{ (b.pending or [])|length }}｜{{ '%+.2f'|format(b.return_pct or 0) }}%</span>
+      </button>
+      {% endfor %}
+    </nav>
+    <main class="tab-content">
+
+  {% for b in data.books %}
+  <section class="book-section" data-book="{{ b.book }}">
+  <h2 class="sec">{{ b.label }}
+    <span class="hint">持倉 {{ (b.positions or [])|length }}｜待進 {{ (b.pending or [])|length }}｜已實現 {{ '{:+,.0f}'.format(b.closed_total or 0) }}{% if b.stats.closed %}｜勝率 {{ b.stats.win_rate }}%｜平均 {{ b.stats.avg_r }}R{% endif %}</span>
+  </h2>
+
+  <h3 class="subsec">持倉</h3>
+  {% if b.positions %}
   <div class="scroll">
   <table>
     <thead><tr>
-      <th>標的</th><th>策略</th><th>進場日</th><th>進場價</th><th>現價</th>
+      <th>標的</th><th>進場日</th><th>進場價</th><th>現價</th>
       <th>股數</th><th>成本</th><th>市值</th><th class="sortable" data-sort="upl">未實現損益<span class="arrow"></span></th><th class="sortable" data-sort="r">R<span class="arrow"></span></th>
       <th>停損</th><th>目標</th><th>價格區間</th>
     </tr></thead>
     <tbody>
-    {% for p in data.positions %}
-      <tr data-code="{{ p.code }}" data-upl="{{ p.upl or 0 }}" data-r="{{ p.r_multiple if p.r_multiple is not none else -99999 }}">
-        <td><span class="name">{{ p.name }}</span><span class="code">{{ p.code }}</span></td>
-        <td><span class="strat">{{ p.strategy_label }}</span></td>
+    {% for p in b.positions %}
+      <tr data-book="{{ b.book }}" data-code="{{ p.code }}" data-upl="{{ p.upl or 0 }}" data-r="{{ p.r_multiple if p.r_multiple is not none else -99999 }}">
+        <td><span class="name">{{ p.name }}</span><span class="code">{{ p.code }}</span>{% if p.legacy %} <span class="strat" title="2026-12-02 前的舊單帳部位（本金 100 萬、每筆風險 5,000）">遺留</span>{% endif %}</td>
         <td class="muted">{{ p.entry_date }}</td>
         <td>{{ '%.2f'|format(p.entry or 0) }}</td>
         <td>{{ '%.2f'|format(p.last_close) if p.last_close is not none else '—' }}</td>
@@ -117,11 +148,11 @@
     {% endfor %}
     </tbody>
     <tfoot><tr>
-      <td colspan="5">合計</td>
+      <td colspan="4">合計</td>
       <td></td>
-      <td>{{ '{:,.0f}'.format(data.positions|sum(attribute='cost')) }}</td>
-      <td id="sum-mv">{{ '{:,.0f}'.format(data.market_value_total or 0) }}</td>
-      <td class="{{ 'pos-up' if (data.unrealized_total or 0) >= 0 else 'pos-down' }}" id="sum-upl-foot">{{ '{:+,.0f}'.format(data.unrealized_total or 0) }}</td>
+      <td>{{ '{:,.0f}'.format(b.positions|sum(attribute='cost')) }}</td>
+      <td>{{ '{:,.0f}'.format(b.market_value_total or 0) }}</td>
+      <td class="{{ 'pos-up' if (b.unrealized_total or 0) >= 0 else 'pos-down' }}">{{ '{:+,.0f}'.format(b.unrealized_total or 0) }}</td>
       <td colspan="4"></td>
     </tr></tfoot>
   </table>
@@ -130,16 +161,15 @@
   <div class="empty">目前無持倉</div>
   {% endif %}
 
-  <h2 class="sec">明日待進場<span class="hint">訊號日之後第一個交易日開盤價進場，每檔風險上限為本金的 0.5%</span></h2>
-  {% if data.pending %}
+  <h3 class="subsec">待進場</h3>
+  {% if b.pending %}
   <div class="scroll">
   <table>
-    <thead><tr><th>標的</th><th>策略</th><th>訊號日</th><th>參考價（訊號日收盤）</th><th>成交金額</th></tr></thead>
+    <thead><tr><th>標的</th><th>訊號日</th><th>參考價（訊號日收盤）</th><th>成交金額</th></tr></thead>
     <tbody>
-    {% for p in data.pending %}
+    {% for p in b.pending %}
       <tr>
         <td><span class="name">{{ p.name }}</span><span class="code">{{ p.code }}</span></td>
-        <td><span class="strat">{{ p.strategy_label }}</span></td>
         <td class="muted">{{ p.signal_date }}</td>
         <td>{{ '%.2f'|format(p.ref_close) if p.ref_close is not none else '—' }}</td>
         <td class="muted">{{ '%.1f'|format(p.money_yi) if p.money_yi is not none else '—' }} 億</td>
@@ -152,20 +182,19 @@
   <div class="empty">目前無待進場標的</div>
   {% endif %}
 
-  <h2 class="sec">已出場<span class="hint">損益已含手續費（6 折）與證交稅；R＝出場價與進場價差距 ÷ 每筆風險額</span></h2>
-  {% if data.closed %}
+  <h3 class="subsec">已出場</h3>
+  {% if b.closed %}
   <div class="scroll">
   <table>
     <thead><tr>
-      <th>標的</th><th>策略</th><th>進場日</th><th>出場日</th><th>進場價</th><th>出場價</th>
+      <th>標的</th><th>進場日</th><th>出場日</th><th>進場價</th><th>出場價</th>
       <th>股數</th><th>損益</th><th>R</th><th>出場原因</th>
     </tr></thead>
     <tbody>
     {% set reason_label = {'stop': '停損', 'target': '目標', 'time': '到期'} %}
-    {% for t in data.closed|reverse %}
+    {% for t in b.closed|reverse %}
       <tr>
         <td><span class="name">{{ t.name }}</span><span class="code">{{ t.code }}</span></td>
-        <td><span class="strat">{{ t.strategy_label }}</span></td>
         <td class="muted">{{ t.entry_date }}</td>
         <td class="muted">{{ t.exit_date }}</td>
         <td>{{ '%.2f'|format(t.entry or 0) }}</td>
@@ -178,8 +207,8 @@
     {% endfor %}
     </tbody>
     <tfoot><tr>
-      <td colspan="7">已實現合計</td>
-      <td class="{{ 'pos-up' if (data.closed_total or 0) >= 0 else 'pos-down' }}">{{ '{:+,.0f}'.format(data.closed_total or 0) }}</td>
+      <td colspan="6">已實現合計</td>
+      <td class="{{ 'pos-up' if (b.closed_total or 0) >= 0 else 'pos-down' }}">{{ '{:+,.0f}'.format(b.closed_total or 0) }}</td>
       <td colspan="2"></td>
     </tr></tfoot>
   </table>
@@ -187,11 +216,17 @@
   {% else %}
   <div class="empty">尚無出場紀錄（出場條件：跌破停損／觸及目標／持有滿 20 個交易日）</div>
   {% endif %}
+  </section>
+  {% endfor %}
+
+    </main>
+  </div>
 
   <div class="foot">
-    模擬規則：本金 100 萬，最多同時持有 10 檔；每筆風險為本金 0.5%，停損＝進場價 − 2×ATR，目標＝進場價 + 4×ATR；
+    四本獨立帳（突破 20 日高／52 週新高／新高後陰線／策略共振），每本本金 200 萬、各自結算，同一檔可能同時出現在多本帳。<br>
+    模擬規則：不限持倉檔數、不檢查現金（觀察策略全收的表現）；每筆風險為本金 0.5%，停損＝進場價 − 2×ATR，目標＝進場價 + 4×ATR；
     隔日開盤買進、盤中觸價出場（停損優先）、最多持有 20 個交易日。手續費 0.1425%×6 折、證交稅 0.3%。<br>
-    資料來源：<code>screener_output.json</code>（三策略每日訊號）＋ <code>paper_state.json</code>（模擬帳戶狀態）。
+    資料來源：<code>screener_output.json</code>（三策略每日訊號）＋ <code>paper_state_&lt;book&gt;.json</code>（四本帳狀態）。
   </div>
 </div>
 <script>
@@ -201,12 +236,14 @@ const sg = n => (n >= 0 ? '+' : '');
 let sortKey = null, sortDir = -1;  // -1 = 大→小
 function applySort() {
   if (!sortKey) return;
-  const tbody = document.querySelector('table tbody');
-  if (!tbody) return;
-  const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : -99999; };
-  [...tbody.querySelectorAll('tr[data-code]')]
-    .sort((a, b) => (num(a.dataset[sortKey]) - num(b.dataset[sortKey])) * sortDir)
-    .forEach(r => tbody.appendChild(r));
+  document.querySelectorAll('table').forEach(table => {
+    const tbody = table.querySelector('tbody');
+    if (!tbody) return;
+    const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : -99999; };
+    [...tbody.querySelectorAll('tr[data-code]')]
+      .sort((a, b) => (num(a.dataset[sortKey]) - num(b.dataset[sortKey])) * sortDir)
+      .forEach(r => tbody.appendChild(r));
+  });
   document.querySelectorAll('th.sortable').forEach(th => {
     th.querySelector('.arrow').textContent =
       th.dataset.sort === sortKey ? (sortDir === -1 ? '▼' : '▲') : '';
@@ -230,47 +267,39 @@ async function refreshLive() {
     const res = await (await fetch('/api/paper/live')).json();
     if (!res.ok) throw new Error(res.error || '讀取失敗');
     const d = res.data;
-    document.getElementById('sum-equity').textContent = fmt0(d.equity);
-    const ret = document.getElementById('sum-return');
-    ret.textContent = sg(d.return_pct) + d.return_pct.toFixed(2) + '%';
-    setSignClass(ret, d.return_pct, 'v');
-    const un = document.getElementById('sum-unreal');
-    un.textContent = sg(d.unrealized_total) + fmt0(d.unrealized_total);
-    setSignClass(un, d.unrealized_total, 'v');
-    const fr = document.getElementById('sum-floatr');
-    if (fr && d.float_r !== null) {
-      fr.textContent = sg(d.float_r) + d.float_r.toFixed(2) + 'R';
-      setSignClass(fr, d.float_r, 'v');
-    }
-    document.getElementById('sum-mv').textContent = fmt0(d.market_value_total);
-    const foot = document.getElementById('sum-upl-foot');
-    foot.textContent = sg(d.unrealized_total) + fmt0(d.unrealized_total);
-    setSignClass(foot, d.unrealized_total, '');
-    for (const p of (d.positions || [])) {
-      const tr = document.querySelector(`tr[data-code="${p.code}"]`);
-      if (!tr) continue;
-      tr.dataset.upl = p.upl;
-      tr.dataset.r = p.r_multiple == null ? -99999 : p.r_multiple;
-      const td = tr.children;
-      td[4].textContent = p.last_close.toFixed(2);
-      td[7].textContent = fmt0(p.market_value);
-      td[8].innerHTML = `${sg(p.upl)}${fmt0(p.upl)} <span class="faint">${sg(p.unrealized_pct)}${p.unrealized_pct.toFixed(2)}%</span>`;
-      setSignClass(td[8], p.upl, '');
-      td[9].textContent = p.r_multiple == null ? '—' : sg(p.r_multiple) + p.r_multiple.toFixed(2);
-      setSignClass(td[9], p.r_multiple || 0, '');
-      if (p.dist_stop_pct !== undefined) {
-        td[10].innerHTML = `${p.stop.toFixed(2)} <span class="faint">−${p.dist_stop_pct.toFixed(1)}%</span>`;
-        td[11].innerHTML = `${p.target.toFixed(2)} <span class="faint">+${p.dist_target_pct.toFixed(1)}%</span>`;
+    for (const b of (d.books || [])) {
+      const cell = document.querySelector(`[data-book="${b.book}"]`);
+      if (cell) {
+        cell.innerHTML = fmt0(b.equity) + ' <small>' + sg(b.return_pct) + b.return_pct.toFixed(2) + '%</small>';
+        setSignClass(cell, b.return_pct, 'v');
+        cell.dataset.book = b.book;
       }
-      const track = td[12].querySelector('.track');
-      if (track) {
-        const fill = track.querySelector('.fill');
-        const lm = track.querySelector('.last-mark');
-        fill.style.left = p.bar_lo + '%';
-        fill.style.width = (p.bar_hi - p.bar_lo) + '%';
-        fill.className = 'fill ' + (p.bar_up ? 'up' : 'down');
-        lm.style.left = p.last_pos + '%';
-        lm.className = 'last-mark ' + (p.bar_up ? 'up' : 'down');
+      for (const p of (b.positions || [])) {
+        const tr = document.querySelector(`tr[data-book="${b.book}"][data-code="${p.code}"]`);
+        if (!tr) continue;
+        tr.dataset.upl = p.upl;
+        tr.dataset.r = p.r_multiple == null ? -99999 : p.r_multiple;
+        const td = tr.children;
+        td[3].textContent = p.last_close.toFixed(2);
+        td[6].textContent = fmt0(p.market_value);
+        td[7].innerHTML = `${sg(p.upl)}${fmt0(p.upl)} <span class="faint">${sg(p.unrealized_pct)}${p.unrealized_pct.toFixed(2)}%</span>`;
+        setSignClass(td[7], p.upl, '');
+        td[8].textContent = p.r_multiple == null ? '—' : sg(p.r_multiple) + p.r_multiple.toFixed(2);
+        setSignClass(td[8], p.r_multiple || 0, '');
+        if (p.dist_stop_pct !== undefined) {
+          td[9].innerHTML = `${p.stop.toFixed(2)} <span class="faint">−${p.dist_stop_pct.toFixed(1)}%</span>`;
+          td[10].innerHTML = `${p.target.toFixed(2)} <span class="faint">+${p.dist_target_pct.toFixed(1)}%</span>`;
+        }
+        const track = td[11].querySelector('.track');
+        if (track) {
+          const fill = track.querySelector('.fill');
+          const lm = track.querySelector('.last-mark');
+          fill.style.left = p.bar_lo + '%';
+          fill.style.width = (p.bar_hi - p.bar_lo) + '%';
+          fill.className = 'fill ' + (p.bar_up ? 'up' : 'down');
+          lm.style.left = p.last_pos + '%';
+          lm.className = 'last-mark ' + (p.bar_up ? 'up' : 'down');
+        }
       }
     }
     applySort();
@@ -281,6 +310,21 @@ async function refreshLive() {
     btn.disabled = false;
   }
 }
+// 四本帳 tab：左側切換，記住上次選的帳
+const bookTabs = document.querySelectorAll('.tab');
+const bookSections = document.querySelectorAll('.book-section');
+function selectBook(book) {
+  bookTabs.forEach(t => t.classList.toggle('active', t.dataset.tab === book));
+  bookSections.forEach(s => s.classList.toggle('active', s.dataset.book === book));
+  try { localStorage.setItem('paper-tab', book); } catch (e) {}
+}
+bookTabs.forEach(t => { t.onclick = () => selectBook(t.dataset.tab); });
+(function initTab() {
+  let saved = null;
+  try { saved = localStorage.getItem('paper-tab'); } catch (e) {}
+  const valid = saved && [...bookSections].some(s => s.dataset.book === saved);
+  selectBook(valid ? saved : (bookSections[0] && bookSections[0].dataset.book));
+})();
 document.getElementById('live-btn').onclick = refreshLive;
 </script>
 </body>

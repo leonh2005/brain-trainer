@@ -24,6 +24,18 @@ COMMON_FILTERS: dict[str, Any] = {
 }
 
 CONSOLES: dict[str, dict[str, Any]] = {
+    "ps5_pro": {
+        "label": "PS5 Pro",
+        "ruten_query": "PS5 Pro",
+        "ptt_queries": ("PS5 Pro",),
+        "carousell_query": "PS5 Pro",
+        "price_min": 18000,
+        "require": (r"ps5\s*pro",),
+        "forbid": (r"series\s*s", r"(?<![A-Za-z0-9])xss(?![A-Za-z0-9])", r"xbox", r"steam\s*deck",
+                   r"rog\s*(?:xbox\s*)?ally", r"(?<![A-Za-z0-9])ally\s*x(?![A-Za-z0-9])"),
+        **COMMON_FILTERS,
+        "hints": (),
+    },
     "xsx": {
         "label": "Xbox Series X",
         "ruten_query": "Xbox Series X",
