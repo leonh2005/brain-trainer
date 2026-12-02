@@ -60,11 +60,8 @@ def test_lists():
         db.delete_list(conn, holding_id)  # 預設清單不可刪
 
     db.add_stock(conn, "2330", "台積電", new_id)
-    with pytest.raises(ValueError):
-        db.delete_list(conn, new_id)  # 清單內尚有股票
-
-    db.remove_stock(conn, "2330")
-    db.delete_list(conn, new_id)  # 淨空後可刪
+    db.delete_list(conn, new_id)  # 清單內有股票：連同股票一併刪除
+    assert db.list_stocks(conn) == []
     assert {l["name"] for l in db.list_lists(conn)} == {"庫存", "觀察"}
 
 

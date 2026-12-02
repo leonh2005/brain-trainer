@@ -557,7 +557,7 @@ const saveCollapsed = () => localStorage.setItem("chipTrackerCollapsed", JSON.st
 
 document.getElementById("sections").addEventListener("click", (e) => {
   const delBtn = e.target.closest(".del-list");
-  if (delBtn) { removeList(Number(delBtn.dataset.listId), delBtn.dataset.listName); return; }
+  if (delBtn) { removeList(Number(delBtn.dataset.listId), delBtn.dataset.listName, Number(delBtn.dataset.stockCount)); return; }
   const label = e.target.closest(".section-label");
   if (label) {
     const id = Number(label.dataset.listId);
@@ -611,7 +611,7 @@ function renderSections(data) {
   const sections = document.getElementById("sections");
   sections.innerHTML = data.lists.map(l => {
     const delBtn = (l.name === "庫存" || l.name === "觀察")
-      ? "" : `<button class="del-list" title="刪除清單" data-list-id="${l.id}" data-list-name="${esc(l.name)}">🗑</button>`;
+      ? "" : `<button class="del-list" title="刪除清單" data-list-id="${l.id}" data-list-name="${esc(l.name)}" data-stock-count="${l.stocks.length}">🗑</button>`;
     const label = (l.name === "庫存" || l.name === "觀察") ? `${l.name}清單` : l.name;
     const stocks = sorter ? [...l.stocks].sort(sorter) : l.stocks;
     const collapsed = collapsedListIds.has(l.id);
@@ -721,8 +721,9 @@ async function removeStock(code) {
   load();
 }
 
-async function removeList(id, name) {
-  if (!confirm(`刪除清單「${name}」？（清單內需先淨空才能刪除）`)) return;
+async function removeList(id, name, count) {
+  const extra = count ? `清單內 ${count} 檔股票也會一併移除。` : "";
+  if (!confirm(`刪除清單「${name}」？${extra}`)) return;
   const msg = document.getElementById("msg");
   try {
     const r = await fetch(`/api/lists/${id}`, { method: "DELETE" });

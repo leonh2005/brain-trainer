@@ -695,7 +695,9 @@ def stock_search():
 
 @app.get("/kbars")
 def kbars():
-    """回傳 Shioaji **分K** 的 Close 序列（不是日K）。需要日K請用 /daily_ohlcv。"""
+    """回傳 Shioaji **分K**（不是日K）。需要日K請用 /daily_ohlcv。
+    GET /kbars?code=IX0001&days=10 -> {ok, closes:[...], bars:[{ts,close,volume,amount}, ...]}
+    closes 保留給舊呼叫端；bars 供需要量能分布的場合使用。"""
     code = request.args.get("code", "")
     days = int(request.args.get("days", "30"))
     if not code:
@@ -711,8 +713,11 @@ def kbars():
                 end=end.strftime("%Y-%m-%d"),
                 timeout=_sdk_timeout_ms(KBARS_TIMEOUT_MS),
             )
-            return [float(c) for c in kb.Close if c]
-        return jsonify({"ok": True, "closes": _run(
+            amounts = kb.Amount if hasattr(kb, "Amount") else [0] * len(kb.ts)
+            bars = [{"ts": int(t), "close": float(c), "volume": int(v), "amount": int(a)}
+                    for t, c, v, a in zip(kb.ts, kb.Close, kb.Volume, amounts) if c is not None]
+            return {"closes": [b["close"] for b in bars], "bars": bars}
+        return jsonify({"ok": True, **_run(
             work, op="kbars", budget_s=12, mark_down_on_timeout=False)})
     except Exception as e:
         return jsonify({"ok": False, "error": redact(e)})

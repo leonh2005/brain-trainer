@@ -189,9 +189,7 @@ def delete_list(conn, list_id: int) -> None:
         raise ValueError("清單不存在")
     if row["name"] in ("庫存", "觀察"):
         raise ValueError("預設清單無法刪除")
-    count = conn.execute("SELECT COUNT(*) AS n FROM stocks WHERE list_id = ?", (list_id,)).fetchone()["n"]
-    if count > 0:
-        raise ValueError("清單內尚有股票，請先移除")
+    conn.execute("DELETE FROM stocks WHERE list_id = ?", (list_id,))
     conn.execute("DELETE FROM lists WHERE id = ?", (list_id,))
     conn.commit()
 

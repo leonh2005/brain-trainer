@@ -281,29 +281,117 @@ def _recent_closed_days_avg(n=5):
     return round(sum(values) / len(values), 1)
 
 
-def _fetch_volume_stats(today_amount=None, force=False):
+HOLIDAYS_JSON = "/Users/steven/CCProject/data/tw_market_holidays.json"
+TRADING_OPEN_MIN = 9 * 60          # 09:00 開盤
+TRADING_CLOSE_MIN = 13 * 60 + 30   # 13:30 收盤
+TRADING_MINUTES = TRADING_CLOSE_MIN - TRADING_OPEN_MIN  # 270
+
+
+def _market_clock(now=None):
+    """回傳 (今天是否台股交易日, 現在的分鐘數)。假日檔缺漏只想成資料過期，不擋顯示。"""
+    now = now or datetime.now()
+    try:
+        with open(HOLIDAYS_JSON, encoding="utf-8") as f:
+            raw = json.load(f)
+        holidays = {d for year in raw.values() for d in year.get("days", [])}
+    except (OSError, ValueError):
+        holidays = set()
+    return now.weekday() < 5 and now.date().isoformat() not in holidays, now.hour * 60 + now.minute
+
+
+_volume_profile_cache = {"data": None, "ts": 0}
+VOLUME_PROFILE_TTL = 3600
+
+
+def _volume_profile():
+    """近 5 個完整交易日的「分鐘累計成交金額佔全日比例」曲線（index 0 = 開盤第 1 分鐘）。
+
+    線性外推會高估早盤：成交量是 U 型分布，開盤 3 分鐘就常佔全日 5%，
+    照 3/270 外推會放大十幾倍（2026-12-02 事故：09:03 估出 8.6 兆、量比 8.85x）。
+    改用歷史實際分布當分母。資料抓不到回 None，呼叫端退回線性外推。
+    """
+    now = time.time()
+    if _volume_profile_cache["data"] is not None and now - _volume_profile_cache["ts"] < VOLUME_PROFILE_TTL:
+        return _volume_profile_cache["data"]
+    try:
+        import urllib.request
+        with urllib.request.urlopen(f"{SHIOAJI_GATEWAY}/kbars?code=IX0001&days=12", timeout=20) as r:
+            payload = json.loads(r.read())
+        by_day = {}
+        for b in payload.get("bars") or []:
+            day = datetime.fromtimestamp(b["ts"] / 1e9).date().isoformat()
+            by_day.setdefault(day, []).append((b["ts"], b["amount"]))
+        today = datetime.now().date().isoformat()
+        curves = []
+        for day in [d for d in sorted(by_day) if d != today][-5:]:
+            day_bars = sorted(by_day[day])
+            total = sum(a for _, a in day_bars)
+            if total <= 0 or len(day_bars) < 200:  # 排除半日市或資料缺漏
+                continue
+            cum = 0
+            curve = []
+            for _, amount in day_bars:
+                cum += amount
+                curve.append(cum / total)
+            curves.append(curve)
+        if len(curves) < 3:
+            return None
+        n = min(len(c) for c in curves)
+        profile = [round(sum(c[i] for c in curves) / len(curves), 5) for i in range(n)]
+        _volume_profile_cache["data"] = profile
+        _volume_profile_cache["ts"] = now
+        return profile
+    except Exception:
+        return None
+
+
+def _fetch_volume_stats(today_amount=None, force=False, now_dt=None):
     """大盤量能：用當下即時累計成交金額（Shioaji total_amount，交易時間內持續更新）
     依「已過交易時間比例」外推估算全日成交金額，跟近5個交易日均量比較，判斷量增/量縮。
 
     today_amount: 今日截至目前累計成交金額（元），由呼叫端從即時報價（Shioaji）帶入。
     這是估算值，非官方公布的全日數字——收盤前的估算會隨時間推移持續修正。
+
+    時段限制：Shioaji 的 total_amount 在盤前仍是「上一交易日全日累計」，若拿來
+    按已過時間外推會放大 270 倍（2026-12-02 事故：盤前顯示量增 +27990%）。
+    因此只在交易日 09:00–13:30 外推；13:30 後直接用實際值；盤前／休市回 error。
     """
     now = time.time()
     if not force and _volume_cache["data"] is not None and now - _volume_cache["ts"] < VOLUME_CACHE_TTL:
         return _volume_cache["data"]
 
     result = {"est_full_day_100m": None, "avg5_100m": None, "vol_ratio": None,
-              "vol_diff_100m": None, "vol_diff_pct": None, "as_of": None, "error": None}
+              "vol_diff_100m": None, "vol_diff_pct": None, "as_of": None,
+              "is_estimate": None, "error": None}
+    if not today_amount:
+        result["error"] = "今日尚無成交資料（開盤前或即時來源不可用）"
+        return result  # 時段原因不進快取，開盤後 15 秒內即可反映
+
+    is_trading_day, now_min = _market_clock(now_dt)
+    if not is_trading_day:
+        result["error"] = "今日休市，無當日成交量"
+        return result
+    if now_min < TRADING_OPEN_MIN:
+        result["error"] = "開盤前，今日尚無成交資料"
+        return result
+
+    acc_value_100m = float(today_amount) / 1e8  # 元 -> 億元
     try:
-        if today_amount:
-            acc_value_100m = float(today_amount) / 1e8  # 元 -> 億元
-            now_local = time.localtime()
-            elapsed_min = (now_local.tm_hour * 60 + now_local.tm_min) - 9 * 60  # 09:00 開盤
-            elapsed_min = max(1, min(elapsed_min, 270))  # 09:00–13:30 共 270 分鐘
-            result["est_full_day_100m"] = round(acc_value_100m / elapsed_min * 270, 1)
-            result["as_of"] = time.strftime("%H:%M")
+        if now_min < TRADING_CLOSE_MIN:
+            elapsed_min = max(1, now_min - TRADING_OPEN_MIN)
+            profile = _volume_profile()
+            if profile and elapsed_min <= len(profile):
+                est_full_day = acc_value_100m / profile[elapsed_min - 1]
+            else:
+                est_full_day = acc_value_100m / elapsed_min * TRADING_MINUTES
+            result["est_full_day_100m"] = round(est_full_day, 1)
+            result["as_of"] = (now_dt or datetime.now()).strftime("%H:%M")
+            result["is_estimate"] = True
+            result["label_ready"] = elapsed_min >= 30  # 開盤 30 分鐘內樣本太少，不給四象限結論
         else:
-            result["error"] = "今日尚無成交資料（開盤前或即時來源不可用）"
+            result["est_full_day_100m"] = round(acc_value_100m, 1)
+            result["as_of"] = "收盤"
+            result["is_estimate"] = False
 
         result["avg5_100m"] = _recent_closed_days_avg(5)
 
@@ -371,7 +459,8 @@ def _fetch_live(force=False):
         vol_stats = _fetch_volume_stats(today_amount=today_amount)
         result["index"]["volume"] = vol_stats
         result["index"]["volume_label"] = _price_volume_label(
-            result["index"].get("change_pct"), vol_stats.get("vol_ratio"))
+            result["index"].get("change_pct"), vol_stats.get("vol_ratio")
+        ) if vol_stats.get("label_ready", True) else None
     except Exception:
         result["index"]["volume"] = None
         result["index"]["volume_label"] = None
