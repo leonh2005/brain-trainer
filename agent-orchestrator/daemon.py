@@ -1,6 +1,7 @@
 """常駐排程：收割逾時任務、認領可跑的任務、交給 worker。"""
 import os
 import shutil
+import subprocess
 import sys
 import threading
 import time
@@ -180,6 +181,23 @@ def start_ready(conn, db_path, claude_bin=CLAUDE_BIN, timeout=3600, parallel=MAX
     return started
 
 
+def _is_our_daemon(pid):
+    """pid 存活不代表就是我們的 daemon —— pid 會被系統重用。
+
+    2026-12-02 實際踩到：鎖檔記著 pid 729，但那時 729 已被 controller_media.py 佔用，
+    os.kill(729, 0) 成功 → 誤判「已有 daemon」→ LaunchAgent 每分鐘失敗一次。
+    改為比對 cmdline 是否為本專案的 daemon.py。
+    """
+    try:
+        out = subprocess.run(
+            ["ps", "-p", str(pid), "-o", "command="],
+            capture_output=True, text=True, timeout=5,
+        ).stdout
+    except Exception:
+        return False
+    return "daemon.py" in out and "agent-orchestrator" in out
+
+
 def _acquire_singleton(db_path):
     """確保同一個佇列只有一支 daemon —— 否則兩支各自數 running，實際並行會翻倍。"""
     lock = db_path + ".daemon.lock"
@@ -188,15 +206,9 @@ def _acquire_singleton(db_path):
             pid = int(open(lock).read().strip())
         except (OSError, ValueError):
             pid = None
-        if pid:
-            try:
-                os.kill(pid, 0)  # 還活著
-            except ProcessLookupError:
-                pass  # 舊的、已死 → 接手
-            except OSError:
-                pass
-            else:
-                raise RuntimeError(f"已有 daemon 在跑（pid {pid}）")
+        if pid and _is_our_daemon(pid):
+            raise RuntimeError(f"已有 daemon 在跑（pid {pid}）")
+        # pid 不存在、或那個 pid 已被別的程式重用 → 接手
     with open(lock, "w") as fh:
         fh.write(str(os.getpid()))
 

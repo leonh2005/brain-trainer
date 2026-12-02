@@ -252,6 +252,12 @@ def paper_page(request: Request):
     return templates.TemplateResponse(request, 'paper.html', sources.paper())
 
 
+@app.get('/api/paper/live')
+def paper_live():
+    """即時報價重算未實現損益（Shioaji snapshot，不寫回 paper_state）。"""
+    return sources.paper_live()
+
+
 @app.get('/daytrade-history', response_class=HTMLResponse)
 def daytrade_history(request: Request):
     """當沖候選歷史命中率複查頁。"""

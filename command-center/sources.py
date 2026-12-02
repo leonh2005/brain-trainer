@@ -352,6 +352,7 @@ def _paper_enrich(d: dict) -> dict:
         shares = p.get('shares') or 0
         p['market_value'] = round(last * shares)
         p['upl'] = round((last - entry) * shares)
+        p['unrealized_pct'] = round((last - entry) / entry * 100, 2) if entry else 0.0
         p['strategy_label'] = BAND_STRATEGY_LABELS.get(p.get('strategy'), p.get('strategy') or '')
         span = target - stop
         if span > 0:
@@ -381,6 +382,28 @@ def _paper_enrich(d: dict) -> dict:
 def paper():
     """波段三策略模擬帳戶（paper_trade.py 寫的 state，每日 18:00 更新）。"""
     return _paper_enrich(_read_json(PAPER_STATE)), _mtime(PAPER_STATE)
+
+
+@_wrap
+def paper_live():
+    """即時報價版 paper 帳戶：用 Shioaji snapshot 當下價重算未實現損益，不寫回 state。"""
+    d = _read_json(PAPER_STATE)
+    positions = d.get('positions') or []
+    if not positions:
+        return _paper_enrich(d), datetime.now().strftime('%H:%M:%S')
+    codes = ','.join(p['code'] for p in positions)
+    resp = _proxy(f'http://localhost:5455/snapshot?codes={codes}', ttl=0)
+    if not resp.get('ok'):
+        raise RuntimeError(resp.get('error', 'gateway error'))
+    quotes = resp.get('data') or {}
+    for p in positions:
+        px = (quotes.get(p['code']) or {}).get('close')
+        if px and px > 0:
+            p['last_close'] = px
+    d = _paper_enrich(d)
+    d['equity'] = round((d.get('cash') or 0) + d['market_value_total'])
+    d['return_pct'] = round((d['equity'] / (d.get('capital') or 1) - 1) * 100, 2)
+    return d, datetime.now().strftime('%H:%M:%S')
 
 
 @_wrap
