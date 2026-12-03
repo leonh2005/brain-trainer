@@ -13,7 +13,7 @@
 | 3. 生圖 | diffusers SDXL+LoRA on MPS | skill `manga-stills` → `~/.venvs/studio/bin/python scripts/gen_stills.py` | `out/stills/{SC-xx}_{n}.png` |
 | 4. 挑圖 | Claude 看圖 | skill `manga-qc` | `out/picks/{SC-xx}.png` |
 | 5. 配音 | mlx-audio（Kokoro zh） | skill `manga-voice` → `~/.venvs/audio/bin/python scripts/gen_voice.py` | `out/voice/*.wav`＋`manifest.json` |
-| 6. 真動態（**主幹**） | 本機 ComfyUI 8188 + **Wan 2.2 5B GGUF Q6**（MPS） | `run_wan_local.py`（ComfyUI-GGUF；832×480×49 帧 ≈ 18 分鐘/支） | `out/i2v/clips/{SC-xx}.mp4` |
+| 6. 真動態（**主幹**） | 本機 ComfyUI 8188 + **Wan 2.2 5B GGUF Q6**（MPS） | skill `manga-i2v`：`build_prompts.py --root <本目錄>` → `run_wan.py --root <本目錄> --shot SC-xx`（832×480×49 帧 ≈ 18 分鐘/支） | `out/i2v/clips/{SC-xx}.mp4` |
 | 7. 組裝 | ffmpeg（**有 i2v 片用片、沒有退回靜圖運鏡**） | skill `manga-assemble` → `/usr/bin/python3 scripts/assemble.py` | `out/final/ep01_*.mp4` |
 
 - 比例預設 1024×576（與既有場景卡一致）；要 4:3 復古電視比例：`gen_stills.py --size 1024x768`。
@@ -29,7 +29,28 @@
 - **支援 skills**：`scenario-blender-expert`（入口協議）、`-animation`、`-lighting-rendering`、`-hard-surface`、`-hair`、`-previs-storyboard`
 - **環境**：Blender 5.1.2（`/Applications/Blender.app`）＋ Python 3.11
 
+## 提示詞層（2026-12-03 建立，跨專案通用）
+
+- `storyboard.json` 的 `assets` registry：角色 `圖N`、場景 `@場景N`、道具 `@道具N`，跨鏡跨集複用同一編號；每鏡用 `scene`／`chars`／`props` 引用。
+- i2v 提示詞六維（資產錨點 → 場景 → 進行式動作 → 重力回饋 → 生理應激 → 光影 → 相機 → 風格）與動作—反應切鏡規則，見 skill `manga-i2v` 的 `references/prompt-template.md`。
+- 產物：`prompts/shots/SC-xx.txt`（自動組裝；動作／特效鏡需人工補細節）。
+
+## 引擎 C（評估中，未採用）：h3-ncnn-vulkan
+
+2026-12-03 實測 probe（`nihui/h3-ncnn-vulkan` 20261201，1573★）：
+
+| 項目 | 結果 |
+|---|---|
+| macOS binary | ✅ universal（arm64 原生），MoltenVK 1.4.2 內嵌，M4 GPU 辨識成功 |
+| bf16 storage | ⚠️ M4 不支援（`bf16-p/s=1/0`），模型是 BF16 → 執行時轉換，速度風險 |
+| 模型體積 | 135GB（T2VA 128GB ＋ FL2VA 2.9GB 起）；外接碟剩 152GB，下載後剩約 17GB |
+| 速度（桌機獨顯參考） | RX9060XT T2VA 51s/it、FL2VA 25.5s/it（rough-mode 3 快 24%）；M4 估 2-3 倍慢 |
+| 獨有能力 | 立體聲同步生成、FL2VA 首尾幀控制、Ref2VA 多模態參考、LoRA |
+
+**結論**：不換主幹（碟空間與 bf16 風險）。列為「關鍵鏡備選」——需要音效或首尾幀連續時再評估；試跑前先清碟。
+
 ## 備援／互補
+
 
 - **Toonflow 試鏡台**：`~/CCProject/toonflow-manga-ep1`（畫布1，SC-01～05 節點，供應商 `comfyui` v2.0.2 接本機 VM ComfyUI 18188）。LTX 在 4 核 CPU 上只適合低解析度草稿，正式版不上這條。
 

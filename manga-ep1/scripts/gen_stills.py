@@ -31,12 +31,32 @@ NEG = ("modern anime, digital painting, 3d, photorealistic, realistic, photo, "
        "multiple panels, collage, overexposed, dull colors")
 
 
-def build_prompt(shot: dict, style: str) -> str:
-    parts = [shot.get("visual", "")]
+def build_prompt(shot: dict, style: str, assets: dict | None = None) -> str:
+    parts = []
+    # 資產錨點前置（鎖角色外觀，見 prompts 六維規則）
+    for c in shot.get("chars", []):
+        a = (assets or {}).get("characters", {}).get(c)
+        if a:
+            parts.append(a["anchor"])
+    parts.append(shot.get("visual", ""))
     if style:
         parts.append(style)
     parts.append(STYLE_SUFFIX)
     return ", ".join(p for p in parts if p)
+
+
+def build_neg(shot: dict) -> str:
+    """動態負面詞：鎖髮色／性別／帽子配戴，壓制已觀測到的漂移。"""
+    neg = NEG
+    chars = shot.get("chars", [])
+    if "圖2" in chars:          # 周慧青：黑長髮綠眼，實測會漂成金/綠髮
+        neg += ", blonde hair, green hair, orange hair, short hair"
+    if "圖1" in chars:          # 洪成益：男生，實測會畫成女性感
+        neg += ", female, woman, feminine face, makeup"
+    v = (shot.get("visual") or "").lower()
+    if "straw hat" in v and "wearing" not in v:
+        neg += ", wearing hat, hat on head"
+    return neg
 
 
 def main() -> int:
@@ -98,9 +118,11 @@ def main() -> int:
     pipe.to("mps")
 
     total = len(shots) * args.candidates
+    assets = sb.get("assets", {})
     done = 0
     for shot in shots:
-        prompt = build_prompt(shot, style)
+        prompt = build_prompt(shot, style, assets)
+        neg = build_neg(shot)
         for n in range(1, args.candidates + 1):
             dst = out_dir / f"{shot['id']}_{n}.png"
             done += 1
@@ -108,7 +130,7 @@ def main() -> int:
                 print(f"[{done}/{total}] {dst.name} 已存在，跳過")
                 continue
             gen = torch.Generator("cpu").manual_seed(args.seed + n)
-            img = pipe(prompt=prompt, negative_prompt=NEG, width=width, height=height,
+            img = pipe(prompt=prompt, negative_prompt=neg, width=width, height=height,
                        num_inference_steps=args.steps, guidance_scale=args.cfg,
                        generator=gen).images[0]
             img.save(dst)
