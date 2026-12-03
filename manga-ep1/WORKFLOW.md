@@ -47,7 +47,16 @@
 | 速度（桌機獨顯參考） | RX9060XT T2VA 51s/it、FL2VA 25.5s/it（rough-mode 3 快 24%）；M4 估 2-3 倍慢 |
 | 獨有能力 | 立體聲同步生成、FL2VA 首尾幀控制、Ref2VA 多模態參考、LoRA |
 
-**結論**：不換主幹（碟空間與 bf16 風險）。列為「關鍵鏡備選」——需要音效或首尾幀連續時再評估；試跑前先清碟。
+**結論**：**M4 16GB 實測跑不動（2026-12-04）**。四次參數組合全部失敗：
+
+| 嘗試 | 參數 | 結果 |
+|---|---|---|
+| 1 | 832×480, vram 9000 | Text encoder 需 8.4GB，binary 算的可用只有 7.15GB（free + inactive/2）|
+| 2 | 640×384, vram 5000 | Text encoder 過，DiT core 記憶體不足 |
+| 3 | + `H3_WEIGHT_TMPDIR` 外接碟 | Text encoder 載入成功，仍卡 DiT |
+| 4 | vram 3500 / kv-cache 1024 | Text encoder 最低需求（945 MiB）分配不足 |
+
+根因：統一記憶體下 binary 檢查 `ram_available >= plan.ram + plan.vram`，兩個 46GB/38GB 模型分階段載入仍需各 ~5GB，16GB Mac 扣掉系統常駐到不了。**要有 ≥24GB RAM 的機器才可行**。130GB 模型暫留外接碟。
 
 ## 備援／互補
 

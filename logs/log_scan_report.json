@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-03 03:00:56",
-  "since": "2026-12-02 03:00:00",
+  "scanned_at": "2026-12-04 03:00:54",
+  "since": "2026-12-03 03:00:01",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -28,9 +28,9 @@
     },
     "財經新聞分析": {
       "exists": true,
-      "errors": 0,
-      "last_error": null,
-      "fix": null
+      "errors": 2,
+      "last_error": "2026-12-04 01:15:45,372 [WARNING] fetcher.ptt_fetcher: PTT article fetch failed https://www.ptt.cc/bbs/Stock/M.1768934799.A.0E1.html: HTTPSConnectionPool(host='www.ptt.cc', port=443): Read timed out. (read timeout=10)",
+      "fix": "網路逾時 → 確認目標服務可達，或增加 timeout 設定"
     },
     "川普監測": {
       "exists": true,
@@ -47,7 +47,7 @@
     "持倉新聞(美股)": {
       "exists": true,
       "errors": 1,
-      "last_error": "2026-12-02 21:00:30,315 WARNING AIPO 分析失敗，換下一個模型：gemini-2.5-flash-lite: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current",
+      "last_error": "2026-12-03 21:00:35,156 ERROR Telegram 推播失敗：('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))",
       "fix": "尚無對應建議，需人工判斷"
     },
     "HolaQuant": {
@@ -88,7 +88,7 @@
     },
     "盤中監控": {
       "exists": true,
-      "errors": 1,
+      "errors": 2,
       "last_error": "[ticks] 輪詢失敗: HTTPConnectionPool(host='localhost', port=5455): Read timed out. (read timeout=8)",
       "fix": "網路逾時 → 確認目標服務可達，或增加 timeout 設定"
     },
