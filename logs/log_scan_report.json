@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-04 03:00:54",
-  "since": "2026-12-03 03:00:01",
+  "scanned_at": "2026-12-05 03:00:34",
+  "since": "2026-12-04 03:00:00",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -28,8 +28,8 @@
     },
     "財經新聞分析": {
       "exists": true,
-      "errors": 2,
-      "last_error": "2026-12-04 01:15:45,372 [WARNING] fetcher.ptt_fetcher: PTT article fetch failed https://www.ptt.cc/bbs/Stock/M.1768934799.A.0E1.html: HTTPSConnectionPool(host='www.ptt.cc', port=443): Read timed out. (read timeout=10)",
+      "errors": 9,
+      "last_error": "2026-12-04 04:30:14,576 [WARNING] fetcher.ptt_fetcher: PTT index fetch failed: HTTPSConnectionPool(host='www.ptt.cc', port=443): Read timed out. (read timeout=10)",
       "fix": "網路逾時 → 確認目標服務可達，或增加 timeout 設定"
     },
     "川普監測": {
@@ -46,9 +46,9 @@
     },
     "持倉新聞(美股)": {
       "exists": true,
-      "errors": 1,
-      "last_error": "2026-12-03 21:00:35,156 ERROR Telegram 推播失敗：('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))",
-      "fix": "尚無對應建議，需人工判斷"
+      "errors": 0,
+      "last_error": null,
+      "fix": null
     },
     "HolaQuant": {
       "exists": true,
@@ -88,9 +88,9 @@
     },
     "盤中監控": {
       "exists": true,
-      "errors": 2,
-      "last_error": "[ticks] 輪詢失敗: HTTPConnectionPool(host='localhost', port=5455): Read timed out. (read timeout=8)",
-      "fix": "網路逾時 → 確認目標服務可達，或增加 timeout 設定"
+      "errors": 0,
+      "last_error": null,
+      "fix": null
     },
     "蝦皮軟纖監測": {
       "exists": true,
