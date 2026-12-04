@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 07:00",
+  "generated_at": "2026-12-04 14:00",
   "count": 2,
   "threshold": 6,
   "cells": [
@@ -11,7 +11,7 @@
     {
       "name": "F&G",
       "triggered": false,
-      "detail": "47.2（<45 恐慌）"
+      "detail": "47.1（<45 恐慌）"
     },
     {
       "name": "CAPE",
@@ -26,7 +26,7 @@
     {
       "name": "台股 vs 200MA",
       "triggered": false,
-      "detail": "+0.38%（不納入警示）"
+      "detail": "-2.29%（不納入警示）"
     },
     {
       "name": "M1B比",
@@ -36,7 +36,7 @@
     {
       "name": "融資市值比",
       "triggered": false,
-      "detail": "0.319%（>0.35%）"
+      "detail": "0.310%（>0.35%）"
     },
     {
       "name": "美銀牛熊",

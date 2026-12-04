@@ -110,7 +110,7 @@ vm_content=$(ssh -i "$SSH_KEY" -o ConnectTimeout=10 "$VM_HOST" "
     for f in /home/ubuntu/telebot/logs/tele-bot.log /home/ubuntu/stock-screener/shioaji.log; do
         [ -f \"\$f\" ] || continue
         label=\$(basename \$f .log)
-        hits=\$(awk -v d=\"\$(date -d '24 hours ago' '+%Y-%m-%d %H:%M' 2>/dev/null || date -v-24H '+%Y-%m-%d %H:%M')\" '\$0 >= d' \"\$f\" 2>/dev/null | grep -iE 'ERROR|CRITICAL|Traceback|Exception|failed|timed out' | tail -3)
+        hits=\$(awk -v d=\"\$(date -d '24 hours ago' '+%Y-%m-%d %H:%M' 2>/dev/null || date -v-24H '+%Y-%m-%d %H:%M')\" '{ if (match(\$0, /20[0-9][0-9]-[0-9][0-9]-[0-9][0-9] [0-9][0-9]:[0-9][0-9]/)) { ts=substr(\$0,RSTART,16); if (ts >= d) print } }' \"\$f\" 2>/dev/null | grep -iE 'ERROR|CRITICAL|Traceback|Exception|failed|timed out' | tail -3)
         [ -n \"\$hits\" ] && echo \"VM:\$label\" && echo \"\$hits\"
     done
 " 2>/dev/null)

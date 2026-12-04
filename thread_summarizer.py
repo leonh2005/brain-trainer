@@ -12,9 +12,10 @@ from google import genai
 
 GEMINI_API_KEY = open(os.path.expanduser("~/CCProject/.secrets/gemini_key.txt")).read().strip()
 VAULT_PATH = Path("/Users/steven/Library/CloudStorage/GoogleDrive-leonh2005@gmail.com/我的雲端硬碟/📚 學習 & 筆記/第二大腦")
-THREAD_DIR = VAULT_PATH / "thread"
+THREAD_DIR = VAULT_PATH / "10_雜項" / "thread"
 SUMMARY_DIR = THREAD_DIR / "摘要"
-MARKER_FILE = THREAD_DIR / ".last_summarized"
+# marker 放本機：Google Drive 對 dotfile 的讀取會 timeout（實測 .last_summarized 連續三次 Errno 60）
+MARKER_FILE = Path(os.path.expanduser("~/.local/state/thread_summarizer_last.txt"))
 
 
 def get_notes_to_summarize() -> list[Path]:

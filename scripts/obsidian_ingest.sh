@@ -24,7 +24,13 @@ if [ ! -d "$VAULT" ]; then
 fi
 
 # 先確認 Raw/ 真的讀得到；讀不到要告警，不能像 2026-08~11 那樣靜默跳過
-if ! ls "$VAULT/01_原始筆記" > /dev/null 2>&1; then
+# 07:00 常遇到 Google Drive 剛喚醒還在串流，等最多 5 分鐘再判定失敗
+readable=0
+for _ in $(seq 1 30); do
+  if ls "$VAULT/01_原始筆記" > /dev/null 2>&1; then readable=1; break; fi
+  sleep 10
+done
+if [ "$readable" -ne 1 ]; then
   log "ERROR: Raw/ 無法讀取：$VAULT/01_原始筆記"
   send_telegram "⚠️ Obsidian ingest 中止：Raw/ 無法讀取（掛載或權限問題）"
   exit 1
