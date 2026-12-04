@@ -34,7 +34,7 @@ if cd /Users/steven/CCProject 2>/dev/null; then
 fi
 
 # 3. rsync youtube-monitor 腳本到 VM telebot
-rsync -avz -e "ssh -i /Users/steven/.ssh/oracle_line_bot -o ConnectTimeout=20 -o StrictHostKeyChecking=no" \
+rsync -avz -e "ssh -i /Users/steven/.ssh/oracle_line_bot -p 4546 -o ConnectTimeout=20 -o StrictHostKeyChecking=no" \
   /Users/steven/youtube-monitor/youtube_monitor.py \
   /Users/steven/youtube-monitor/douyin_monitor.py \
   /Users/steven/youtube-monitor/bd_monitor.py \

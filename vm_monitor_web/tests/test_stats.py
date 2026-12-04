@@ -119,6 +119,7 @@ def test_collect_builds_expected_ssh_command(monkeypatch):
     argv = captured["argv"]
     assert argv[0] == "ssh"
     assert "-i" in argv
+    assert "-p" in argv and "4546" in argv
     assert "BatchMode=yes" in argv
     assert "ConnectTimeout=3" in argv
     assert "ubuntu@161.33.42.181" in argv

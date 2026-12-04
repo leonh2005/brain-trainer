@@ -2,7 +2,7 @@
 set -euo pipefail
 VM="ubuntu@161.33.42.181"
 KEY="$HOME/.ssh/oracle_line_bot"
-SSH=(ssh -i "$KEY" -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 "$VM")
+SSH=(ssh -p 4546 -i "$KEY" -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 "$VM")
 START_TS="${1:-$(date +%s)}"
 TOKEN_FILE="$HOME/CCProject/.secrets/telegram_token.txt"
 STATUS_FILE="$HOME/CCProject/logs/oracle_pipeline_done.status"

@@ -77,7 +77,7 @@ def rsync_vm() -> str:
     try:
         r = subprocess.run([
             'rsync', '-az', '--delete',
-            '-e', f'ssh -i {VM_KEY} -o StrictHostKeyChecking=no',
+            '-e', f'ssh -i {VM_KEY} -o StrictHostKeyChecking=no -p 4546',
             os.path.expanduser('~/youtube-monitor/summaries/'),
             f'{VM_USER}@{VM_HOST}:/home/ubuntu/summaries/'
         ], capture_output=True, timeout=60)

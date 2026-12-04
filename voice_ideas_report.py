@@ -24,7 +24,7 @@ CLAUDE_BIN = "/Users/steven/.local/bin/claude"
 
 def ssh_run(cmd):
     result = subprocess.run(
-        ["ssh", "-i", SSH_KEY, f"{VM_USER}@{VM_HOST}", cmd],
+        ["ssh", "-i", SSH_KEY, "-p", "4546", f"{VM_USER}@{VM_HOST}", cmd],
         capture_output=True, text=True, timeout=30
     )
     return result.stdout.strip()

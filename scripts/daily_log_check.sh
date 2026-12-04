@@ -106,7 +106,7 @@ for entry in "${LOCAL_LOGS[@]}"; do
 done
 
 # 掃 VM log
-vm_content=$(ssh -i "$SSH_KEY" -o ConnectTimeout=10 "$VM_HOST" "
+vm_content=$(ssh -i "$SSH_KEY" -p 4546 -o ConnectTimeout=10 "$VM_HOST" "
     for f in /home/ubuntu/telebot/logs/tele-bot.log /home/ubuntu/stock-screener/shioaji.log; do
         [ -f \"\$f\" ] || continue
         label=\$(basename \$f .log)

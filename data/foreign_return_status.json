@@ -1,32 +1,32 @@
 {
- "updated_at": "2026-12-03T17:00:25",
+ "updated_at": "2026-12-04T17:00:24",
  "hits": [],
  "hit_count": 0,
  "results": {
   "futures": {
    "ok": false,
-   "latest_net": -106688,
-   "latest_date": "2026-12-03",
+   "latest_net": -103586,
+   "latest_date": "2026-12-04",
    "recent_changes": [
-    -601,
     2509,
-    1387
+    1387,
+    3102
    ],
-   "detail": "近 3 日淨空單變化 [-601, 2509, 1387]（減碼為正）"
+   "detail": "近 3 日淨空單變化 [2509, 1387, 3102]（減碼為正）"
   },
   "volume": {
    "ok": false,
-   "latest_date": "2026-12-03",
-   "latest_amount": 779894794786.0,
-   "ma20": 969958214065.3,
-   "detail": "2026-12-03 成交 0.78 兆 vs 20日均量 0.97 兆"
+   "latest_date": "2026-12-04",
+   "latest_amount": 879564388512.0,
+   "ma20": 959773881422.9,
+   "detail": "2026-12-04 成交 0.88 兆 vs 20日均量 0.96 兆"
   },
   "fx": {
    "ok": false,
-   "latest_date": "2026-12-02",
-   "latest_rate": 32.991,
-   "total_appreciation": -0.056,
-   "detail": "2026-11-27~2026-12-02 USD/NTD 32.935→32.991（台幣貶值 0.056 元）"
+   "latest_date": "2026-12-03",
+   "latest_rate": 32.946,
+   "total_appreciation": 0.0,
+   "detail": "2026-11-30~2026-12-03 USD/NTD 32.946→32.946（台幣貶值 0.000 元）"
   }
  }
 }

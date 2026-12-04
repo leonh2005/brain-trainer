@@ -2,7 +2,7 @@
 # 半夜服務狀態檢查 — 純 bash，只在發現問題時才呼叫 claude
 
 CHAT_ID="7556217543"
-SSH="ssh -i ~/.ssh/oracle_line_bot -o ConnectTimeout=10 -o BatchMode=yes ubuntu@161.33.6.190"
+SSH="ssh -p 4546 -i ~/.ssh/oracle_line_bot -o ConnectTimeout=10 -o BatchMode=yes ubuntu@161.33.6.190"
 CLAUDE=/Users/steven/.local/bin/claude
 LOG_DIR=~/CCProject/logs
 BOT_TOKEN="$(cat "$HOME/CCProject/.secrets/telegram_token.txt")"

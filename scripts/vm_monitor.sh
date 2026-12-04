@@ -19,7 +19,7 @@ tg() {
 }
 
 # SSH 連線測試（timeout 10 秒）
-if ssh -i "$SSH_KEY" -o ConnectTimeout=10 -o StrictHostKeyChecking=no \
+if ssh -i "$SSH_KEY" -p 4546 -o ConnectTimeout=10 -o StrictHostKeyChecking=no \
      -o BatchMode=yes "$VM_HOST" "echo ok" &>/dev/null; then
   log "OK"
   rm -f "$LOCK"

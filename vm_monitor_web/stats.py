@@ -27,6 +27,8 @@ def collect() -> dict:
     """執行遠端收集指令；失敗直接拋例外，由 route 轉成 ok:false。"""
     argv = [
         "ssh",
+        "-p",
+        "4546",
         "-i",
         SSH_KEY,
         "-o",
