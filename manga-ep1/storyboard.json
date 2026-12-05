@@ -1,1056 +1,1056 @@
 {
-  "title": "橙路 第一話：轉學生",
-  "source": "きまぐれオレンジ☆ロード 第1話",
-  "duration_total": 300,
-  "style": "1980s retro anime, cel shading, film grain",
-  "lora": {
-    "model": "lora_2855081.safetensors",
-    "weight": 0.7,
-    "base_model": "candied_anime_illustriousxl_f16.ckpt"
+ "title": "橙路 第一話：轉學生",
+ "source": "きまぐれオレンジ☆ロード 第1話",
+ "duration_total": 300,
+ "style": "1980s retro anime, cel shading, film grain",
+ "lora": {
+  "model": "lora_2855081.safetensors",
+  "weight": 0.7,
+  "base_model": "candied_anime_illustriousxl_f16.ckpt"
+ },
+ "characters": {
+  "洪成益": {
+   "lora_tag": "1boy, short black hair, school uniform",
+   "desc": "15歲轉學生，溫和但會為人出頭"
   },
-  "characters": {
-    "洪成益": {
-      "lora_tag": "1boy, short black hair, school uniform",
-      "desc": "15歲轉學生，溫和但會為人出頭"
-    },
-    "周慧青": {
-      "lora_tag": "Madoka_Ayukawa, 1girl, solo, black hair, straight hair, bangs, long hair, green eyes",
-      "desc": "15歲，校內被貼不良標籤，綠水手服+橘領結"
-    },
-    "林意芳": {
-      "lora_tag": "1girl, brown hair, twin tails, school uniform",
-      "desc": "15歲，活潑開朗，周慧青唯一的朋友"
-    },
-    "洪棠": {
-      "lora_tag": "1girl, child, short black hair, school uniform",
-      "desc": "10歲，洪成益的妹妹"
-    }
+  "周慧青": {
+   "lora_tag": "Madoka_Ayukawa, 1girl, solo, black hair, straight hair, bangs, long hair, green eyes",
+   "desc": "15歲，校內被貼不良標籤，綠水手服+橘領結"
   },
-  "shots": [
-    {
-      "id": "SC-01",
-      "dur": 4,
-      "type": "wide",
-      "motion": "zoom_in_slow",
-      "visual": "long stone staircase winding upward, afternoon sunlight through tree leaves, cicada summer atmosphere, 1980s anime background art",
-      "dialogue": null,
-      "scene": "@場景1",
-      "chars": []
-    },
-    {
-      "id": "SC-02",
-      "dur": 3,
-      "type": "medium",
-      "motion": "pan_right",
-      "visual": "1boy, short black hair, school uniform untucked shirt, walking up stone stairs with school bag, seen from behind, afternoon light",
-      "dialogue": null,
-      "scene": "@場景1",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-03",
-      "dur": 2,
-      "type": "close",
-      "motion": "static",
-      "visual": "tree leaves rustling in wind, sunlight flickering through",
-      "dialogue": null,
-      "scene": "@場景1",
-      "chars": []
-    },
-    {
-      "id": "SC-04",
-      "dur": 3,
-      "type": "medium",
-      "motion": "tilt_down",
-      "visual": "red straw hat flying through air above stone stairs, motion blur, summer light",
-      "dialogue": null,
-      "scene": "@場景1",
-      "chars": [],
-      "props": [
-        "@道具1"
-      ]
-    },
-    {
-      "id": "SC-05",
-      "dur": 3,
-      "type": "close",
-      "motion": "zoom_in_fast",
-      "visual": "red straw hat frozen mid-air, floating gently, mysterious light glow, hand reaching toward it",
-      "dialogue": "——",
-      "speaker": "洪成益",
-      "scene": "@場景1",
-      "chars": [
-        "圖1"
-      ],
-      "props": [
-        "@道具1"
-      ]
-    },
-    {
-      "id": "SC-06",
-      "dur": 4,
-      "type": "wide_low",
-      "motion": "static",
-      "visual": "Madoka_Ayukawa, 1girl, solo, black hair, straight hair, bangs, long hair, green eyes, standing at top of stone staircase, backlit by sunset, silhouette with orange rim light, green sailor uniform",
-      "dialogue": "那是我的。",
-      "speaker": "周慧青",
-      "scene": "@場景1",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-07",
-      "dur": 3,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1boy looking up at stone stairs, surprised expression, holding red straw hat",
-      "dialogue": "從上面掉下來的？",
-      "speaker": "洪成益",
-      "scene": "@場景1",
-      "chars": [
-        "圖1"
-      ],
-      "props": [
-        "@道具1"
-      ]
-    },
-    {
-      "id": "SC-08",
-      "dur": 4,
-      "type": "close",
-      "motion": "zoom_in_slow",
-      "visual": "Madoka_Ayukawa face close-up, deep green eyes, calm expression, black bangs, sunset light on face, 1980s anime style",
-      "dialogue": "風吹的。你接住了。",
-      "speaker": "周慧青",
-      "scene": "@場景1",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-09",
-      "dur": 3,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1boy tilting head slightly, curious expression, stone stairs background",
-      "dialogue": "幾階？",
-      "speaker": "洪成益",
-      "scene": "@場景1",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-10",
-      "dur": 2,
-      "type": "medium",
-      "motion": "static",
-      "visual": "Madoka_Ayukawa tilting head slightly, puzzled expression",
-      "dialogue": "什麼？",
-      "speaker": "周慧青",
-      "scene": "@場景1",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-11",
-      "dur": 4,
-      "type": "medium",
-      "motion": "pan_up",
-      "visual": "1boy pointing upward at stone staircase, serious expression",
-      "dialogue": "從妳站的地方，到這裡，幾階？",
-      "speaker": "洪成益",
-      "scene": "@場景1",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-12",
-      "dur": 3,
-      "type": "close",
-      "motion": "static",
-      "visual": "Madoka_Ayukawa close-up, pausing, slightly guarded expression, green eyes looking down",
-      "dialogue": "……五十七。",
-      "speaker": "周慧青",
-      "scene": "@場景1",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-13",
-      "dur": 2,
-      "type": "close",
-      "motion": "static",
-      "visual": "1boy slight smile, gentle eyes, warm afternoon light",
-      "dialogue": "五十九。",
-      "speaker": "洪成益",
-      "scene": "@場景1",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-14",
-      "dur": 4,
-      "type": "medium",
-      "motion": "track_down",
-      "visual": "Madoka_Ayukawa walking down stone stairs toward camera, green sailor uniform, long black hair flowing",
-      "dialogue": null,
-      "scene": "@場景1",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-15",
-      "dur": 3,
-      "type": "close",
-      "motion": "static",
-      "visual": "hands holding red straw hat, passing it to another pair of hands, warm sunset light",
-      "dialogue": "算了。給你吧。",
-      "speaker": "周慧青",
-      "scene": "@場景1",
-      "chars": [
-        "圖2"
-      ],
-      "props": [
-        "@道具1"
-      ]
-    },
-    {
-      "id": "SC-16",
-      "dur": 3,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1boy, short black hair, school uniform, surprised expression, holding a red straw hat with both hands at chest level, upper body shot, sunset light",
-      "dialogue": "欸？",
-      "speaker": "洪成益",
-      "scene": "@場景1",
-      "chars": [
-        "圖1"
-      ],
-      "props": [
-        "@道具1"
-      ]
-    },
-    {
-      "id": "SC-17",
-      "dur": 4,
-      "type": "wide",
-      "motion": "static",
-      "visual": "Madoka_Ayukawa walking away down stone stairs, back view, long black hair, sunset silhouette",
-      "dialogue": "當作見面禮。",
-      "speaker": "周慧青",
-      "scene": "@場景1",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-18",
-      "dur": 4,
-      "type": "close",
-      "motion": "zoom_in_slow",
-      "visual": "red straw hat held in hands, sunset light glowing on the brim, shallow depth of field",
-      "dialogue": "那是我第一次見到她。",
-      "speaker": "洪成益",
-      "narration": true,
-      "scene": "@場景1",
-      "chars": [
-        "圖1"
-      ],
-      "props": [
-        "@道具1"
-      ]
-    },
-    {
-      "id": "SC-19",
-      "dur": 3,
-      "type": "wide",
-      "motion": "static",
-      "visual": "japanese high school classroom morning, chalk dust floating in light beams, empty desks, 1980s anime background",
-      "dialogue": null,
-      "scene": "@場景2",
-      "chars": []
-    },
-    {
-      "id": "SC-20",
-      "dur": 3,
-      "type": "medium",
-      "motion": "track_right",
-      "visual": "1boy, short black hair, school uniform, walking into classroom, students glancing up",
-      "dialogue": null,
-      "scene": "@場景2",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-21",
-      "dur": 3,
-      "type": "close",
-      "motion": "static",
-      "visual": "empty desk by the window, third row, morning light on wooden surface, faint burn mark",
-      "dialogue": null,
-      "scene": "@場景2",
-      "chars": []
-    },
-    {
-      "id": "SC-22",
-      "dur": 3,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1boy placing school bag on empty desk, morning light",
-      "dialogue": null,
-      "scene": "@場景2",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-23",
-      "dur": 4,
-      "type": "medium",
-      "motion": "static",
-      "visual": "two schoolboys sitting at a wooden desk, one leaning over and whispering to the other, concerned expression, japanese classroom background, morning light",
-      "dialogue": "喂，那是周慧青的位子。",
-      "speaker": "同學",
-      "scene": "@場景2",
-      "chars": [
-        "圖5"
-      ]
-    },
-    {
-      "id": "SC-24",
-      "dur": 3,
-      "type": "close",
-      "motion": "static",
-      "visual": "1boy turning head, puzzled expression",
-      "dialogue": "周慧青？",
-      "speaker": "洪成益",
-      "scene": "@場景2",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-25",
-      "dur": 4,
-      "type": "medium",
-      "motion": "static",
-      "visual": "classmate looking around nervously then leaning closer, gossip expression",
-      "dialogue": "你不認識？這學校最凶的那個。大家都在傳她跟外面的人混。",
-      "speaker": "同學",
-      "scene": "@場景2",
-      "chars": [
-        "圖5"
-      ]
-    },
-    {
-      "id": "SC-26",
-      "dur": 4,
-      "type": "close",
-      "motion": "zoom_in_slow",
-      "visual": "extreme close-up of an empty wooden desk surface, faint cigarette burn mark, dust particles floating in a morning light beam, no people",
-      "dialogue": "不碰她比較好。",
-      "speaker": "同學",
-      "scene": "@場景2",
-      "chars": [
-        "圖5"
-      ],
-      "props": [
-        "@道具2"
-      ]
-    },
-    {
-      "id": "SC-27",
-      "dur": 3,
-      "type": "wide",
-      "motion": "static",
-      "visual": "school back area, iron fence, bushes, dim afternoon light, shadowed corner, 1980s anime background",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": []
-    },
-    {
-      "id": "SC-28",
-      "dur": 4,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1girl, child, short black hair, school uniform, cornered against wall by three older girls, frightened expression",
-      "dialogue": "妳哥轉來我們班，很囂張嘛。",
-      "speaker": "女同學",
-      "scene": "@場景3",
-      "chars": [
-        "圖4",
-        "圖6"
-      ]
-    },
-    {
-      "id": "SC-29",
-      "dur": 3,
-      "type": "close",
-      "motion": "static",
-      "visual": "young girl looking down, teary eyes, biting lip",
-      "dialogue": "他沒有……",
-      "speaker": "洪棠",
-      "scene": "@場景3",
-      "chars": [
-        "圖4"
-      ]
-    },
-    {
-      "id": "SC-30",
-      "dur": 2,
-      "type": "medium",
-      "motion": "pan_fast",
-      "visual": "1boy running around corner, urgent expression, motion blur",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-31",
-      "dur": 3,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1boy stopping abruptly, wide eyes, school back area background",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-32",
-      "dur": 4,
-      "type": "wide",
-      "motion": "static",
-      "visual": "two girls leaning against wall in distance, both holding cigarettes, smoke rising, dim light",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": [
-        "圖2",
-        "圖3"
-      ],
-      "props": [
-        "@道具2"
-      ]
-    },
-    {
-      "id": "SC-33",
-      "dur": 3,
-      "type": "close",
-      "motion": "zoom_in_fast",
-      "visual": "Madoka_Ayukawa leaning against wall, cigarette in hand, green eyes looking sideways, green sailor uniform",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": [
-        "圖2"
-      ],
-      "props": [
-        "@道具2"
-      ]
-    },
-    {
-      "id": "SC-34",
-      "dur": 4,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1boy walking toward two girls, tense expression",
-      "dialogue": "……昨天那個。",
-      "speaker": "洪成益",
-      "scene": "@場景3",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-35",
-      "dur": 4,
-      "type": "close",
-      "motion": "static",
-      "visual": "Madoka_Ayukawa exhaling cigarette smoke, expressionless, green eyes cold",
-      "dialogue": "不認識。",
-      "speaker": "周慧青",
-      "scene": "@場景3",
-      "chars": [
-        "圖2"
-      ],
-      "props": [
-        "@道具2"
-      ]
-    },
-    {
-      "id": "SC-36",
-      "dur": 3,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1girl, brown hair, twin tails, school uniform, tilting head curiously",
-      "dialogue": "慧青？你們認識？",
-      "speaker": "林意芳",
-      "scene": "@場景3",
-      "chars": [
-        "圖3"
-      ]
-    },
-    {
-      "id": "SC-37",
-      "dur": 3,
-      "type": "close",
-      "motion": "static",
-      "visual": "Madoka_Ayukawa bringing cigarette to lips, eyes looking away, cold expression",
-      "dialogue": "不認識。",
-      "speaker": "周慧青",
-      "scene": "@場景3",
-      "chars": [
-        "圖2"
-      ],
-      "props": [
-        "@道具2"
-      ]
-    },
-    {
-      "id": "SC-38",
-      "dur": 4,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1boy stepping forward, determined expression, clenching fist",
-      "dialogue": "昨天。石階上。紅草帽。",
-      "speaker": "洪成益",
-      "scene": "@場景3",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-39",
-      "dur": 3,
-      "type": "close",
-      "motion": "static",
-      "visual": "Madoka_Ayukawa's hand holding cigarette, fingers pausing slightly, subtle tremor",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": [
-        "圖2"
-      ],
-      "props": [
-        "@道具2"
-      ]
-    },
-    {
-      "id": "SC-40",
-      "dur": 4,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1girl, brown hair, twin tails, eyes lighting up with excitement, mouth opening",
-      "dialogue": "草帽！所以你就是那個——",
-      "speaker": "林意芳",
-      "scene": "@場景3",
-      "chars": [
-        "圖3"
-      ]
-    },
-    {
-      "id": "SC-41",
-      "dur": 3,
-      "type": "close",
-      "motion": "zoom_in_fast",
-      "visual": "1boy eyes narrowing, serious expression, shadow across face",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-42",
-      "dur": 3,
-      "type": "close",
-      "motion": "static",
-      "visual": "extreme close-up of two cigarette butts on the ground, glowing ember tips, thin smoke trails rising, dark background, no people",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": [],
-      "props": [
-        "@道具2"
-      ]
-    },
-    {
-      "id": "SC-43",
-      "dur": 4,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1girl, brown hair, twin tails, startled, dropping cigarette, hands up",
-      "dialogue": "學校裡不能抽菸。",
-      "speaker": "洪成益",
-      "scene": "@場景3",
-      "chars": [
-        "圖3"
-      ],
-      "props": [
-        "@道具2"
-      ]
-    },
-    {
-      "id": "SC-44",
-      "dur": 3,
-      "type": "medium",
-      "motion": "static",
-      "visual": "three characters standing still, silence, dim school back area",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": [
-        "圖1",
-        "圖2",
-        "圖3"
-      ]
-    },
-    {
-      "id": "SC-45",
-      "dur": 3,
-      "type": "close",
-      "motion": "zoom_in_slow",
-      "visual": "Madoka_Ayukawa raising her hand slowly, expression hardening",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-46",
-      "dur": 2,
-      "type": "close",
-      "motion": "static",
-      "visual": "open palm slap impact, motion blur, dramatic angle",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-47",
-      "dur": 4,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1boy head snapped to side, hair flying, red mark forming on cheek",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-48",
-      "dur": 4,
-      "type": "close",
-      "motion": "zoom_in_slow",
-      "visual": "Madoka_Ayukawa close-up, eyes showing emotion for first time, offended not angry, green eyes intense",
-      "dialogue": "你以為你是誰。",
-      "speaker": "周慧青",
-      "scene": "@場景3",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-49",
-      "dur": 4,
-      "type": "wide",
-      "motion": "pan_right",
-      "visual": "Madoka_Ayukawa walking away, long black hair, back view, another girl chasing after her",
-      "dialogue": "慧青！等等——",
-      "speaker": "林意芳",
-      "scene": "@場景3",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-50",
-      "dur": 3,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1girl, brown hair, twin tails, looking back over shoulder, conflicted expression",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": [
-        "圖3"
-      ]
-    },
-    {
-      "id": "SC-51",
-      "dur": 4,
-      "type": "close",
-      "motion": "zoom_in_slow",
-      "visual": "1boy holding his cheek, looking down at extinguished cigarette butts on ground, shadow on face",
-      "dialogue": null,
-      "scene": "@場景3",
-      "chars": [
-        "圖1"
-      ],
-      "props": [
-        "@道具2"
-      ]
-    },
-    {
-      "id": "SC-52",
-      "dur": 4,
-      "type": "wide",
-      "motion": "static",
-      "visual": "outdoor basketball court at sunset, concrete painted orange by golden hour, long shadows, 1980s anime background",
-      "dialogue": null,
-      "scene": "@場景4",
-      "chars": [],
-      "props": [
-        "@道具3"
-      ]
-    },
-    {
-      "id": "SC-53",
-      "dur": 3,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1boy standing alone at court edge, uniform jacket over shoulder, sunset backlight",
-      "dialogue": null,
-      "scene": "@場景4",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-54",
-      "dur": 3,
-      "type": "close",
-      "motion": "zoom_in_slow",
-      "visual": "1boy looking at his own palm, confused expression, orange sunset light",
-      "dialogue": "為什麼要打我一巴掌。",
-      "speaker": "洪成益",
-      "narration": true,
-      "scene": "@場景4",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-55",
-      "dur": 4,
-      "type": "wide",
-      "motion": "static",
-      "visual": "basketball hoop far away in distance, nearly half court, sunset sky",
-      "dialogue": null,
-      "scene": "@場景4",
-      "chars": [],
-      "props": [
-        "@道具3"
-      ]
-    },
-    {
-      "id": "SC-56",
-      "dur": 3,
-      "type": "medium",
-      "motion": "tilt_down",
-      "visual": "1boy picking up basketball from ground, sunset lighting",
-      "dialogue": null,
-      "scene": "@場景4",
-      "chars": [
-        "圖1"
-      ],
-      "props": [
-        "@道具3"
-      ]
-    },
-    {
-      "id": "SC-57",
-      "dur": 3,
-      "type": "close",
-      "motion": "static",
-      "visual": "hand dribbling basketball, rhythmic motion, dust rising from concrete",
-      "dialogue": "明明只是想把菸熄掉。",
-      "speaker": "洪成益",
-      "narration": true,
-      "scene": "@場景4",
-      "chars": [
-        "圖1"
-      ],
-      "props": [
-        "@道具3"
-      ]
-    },
-    {
-      "id": "SC-58",
-      "dur": 3,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1boy stopping, looking up at distant hoop, silhouette against sunset",
-      "dialogue": null,
-      "scene": "@場景4",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-59",
-      "dur": 3,
-      "type": "close",
-      "motion": "zoom_in_slow",
-      "visual": "close-up of a single hand raising a basketball balanced on fingertips, orange sunset sky behind, warm backlight, no face visible",
-      "dialogue": null,
-      "scene": "@場景4",
-      "chars": [],
-      "props": [
-        "@道具3"
-      ]
-    },
-    {
-      "id": "SC-60",
-      "dur": 2,
-      "type": "wide",
-      "motion": "static",
-      "visual": "1boy jumping, full body, sunset sky background, dramatic silhouette",
-      "dialogue": null,
-      "scene": "@場景4",
-      "chars": [
-        "圖1"
-      ]
-    },
-    {
-      "id": "SC-61",
-      "dur": 4,
-      "type": "medium_slowmo",
-      "motion": "track_ball",
-      "visual": "basketball leaving hand in slow motion, long arc across half court, sunset sky, lens flare",
-      "dialogue": null,
-      "scene": "@場景4",
-      "chars": [],
-      "props": [
-        "@道具3"
-      ]
-    },
-    {
-      "id": "SC-62",
-      "dur": 2,
-      "type": "close",
-      "motion": "static",
-      "visual": "basketball net, extreme close-up, ball entering frame",
-      "dialogue": null,
-      "scene": "@場景4",
-      "chars": [],
-      "props": [
-        "@道具3"
-      ]
-    },
-    {
-      "id": "SC-63",
-      "dur": 4,
-      "type": "medium",
-      "motion": "static",
-      "visual": "basketball passing cleanly through a white net, swish, viewed from below the hoop, sunset sky, dust particles",
-      "dialogue": null,
-      "scene": "@場景4",
-      "chars": [],
-      "props": [
-        "@道具3"
-      ]
-    },
-    {
-      "id": "SC-64",
-      "dur": 4,
-      "type": "wide",
-      "motion": "static",
-      "visual": "1girl, brown hair, twin tails, school uniform, standing frozen at a gym back door, shocked expression, sunset light behind her",
-      "dialogue": null,
-      "scene": "@場景4",
-      "chars": [
-        "圖3"
-      ]
-    },
-    {
-      "id": "SC-65",
-      "dur": 3,
-      "type": "close",
-      "motion": "zoom_in_slow",
-      "visual": "1girl, brown hair, twin tails, mouth slightly open, eyes wide, amazed expression",
-      "dialogue": "好厲害……",
-      "speaker": "林意芳",
-      "scene": "@場景4",
-      "chars": [
-        "圖3"
-      ]
-    },
-    {
-      "id": "SC-66",
-      "dur": 4,
-      "type": "medium",
-      "motion": "static",
-      "visual": "1girl, brown hair, twin tails, stepping forward then stopping, hand on chest, blushing slightly",
-      "dialogue": "那個人……是誰？",
-      "speaker": "林意芳",
-      "narration": true,
-      "scene": "@場景4",
-      "chars": [
-        "圖3"
-      ]
-    },
-    {
-      "id": "SC-67",
-      "dur": 4,
-      "type": "wide",
-      "motion": "static",
-      "visual": "school gate at night, street lamps turning on one by one, empty sidewalk, 1980s anime night scene",
-      "dialogue": null,
-      "scene": "@場景5",
-      "chars": []
-    },
-    {
-      "id": "SC-68",
-      "dur": 4,
-      "type": "medium",
-      "motion": "track_right",
-      "visual": "Madoka_Ayukawa walking alone on sidewalk, hands in skirt pockets, long black hair, night street lamps",
-      "dialogue": null,
-      "scene": "@場景5",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-69",
-      "dur": 3,
-      "type": "close",
-      "motion": "zoom_in_slow",
-      "visual": "Madoka_Ayukawa looking up at street lamp, light halo blooming in lens, green eyes reflecting light",
-      "dialogue": "紅草帽……",
-      "speaker": "周慧青",
-      "narration": true,
-      "scene": "@場景5",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-70",
-      "dur": 4,
-      "type": "close",
-      "motion": "static",
-      "visual": "Madoka_Ayukawa close-up, expression softening slightly, almost imperceptible smile, night light",
-      "dialogue": "……還留著嗎。",
-      "speaker": "周慧青",
-      "narration": true,
-      "scene": "@場景5",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-71",
-      "dur": 5,
-      "type": "wide",
-      "motion": "track_back",
-      "visual": "Madoka_Ayukawa walking away down street, passing under street lamps, alternating light and shadow, night",
-      "dialogue": null,
-      "scene": "@場景5",
-      "chars": [
-        "圖2"
-      ]
-    },
-    {
-      "id": "SC-72",
-      "dur": 3,
-      "type": "black",
-      "motion": "fade_in",
-      "visual": null,
-      "dialogue": null,
-      "text_overlay": "第一話　轉學生",
-      "scene": "@場景5",
-      "chars": []
-    }
-  ],
-  "assets": {
-    "characters": {
-      "圖1": {
-        "name": "洪成益",
-        "anchor": "1boy, short black hair, school uniform untucked shirt"
-      },
-      "圖2": {
-        "name": "周慧青",
-        "anchor": "Madoka_Ayukawa, 1girl, solo, black hair, straight hair, bangs, long hair, green eyes"
-      },
-      "圖3": {
-        "name": "林意芳",
-        "anchor": "1girl, brown hair, twin tails, school uniform"
-      },
-      "圖4": {
-        "name": "洪棠",
-        "anchor": "1girl, child, short black hair, school uniform"
-      },
-      "圖5": {
-        "name": "男同學",
-        "anchor": "1boy, school uniform, background character"
-      },
-      "圖6": {
-        "name": "學姊三人",
-        "anchor": "three older girls, school uniform, background characters"
-      }
-    },
-    "scenes": {
-      "@場景1": {
-        "name": "石階梯",
-        "shots": "SC-01~SC-18",
-        "ref": "scenes/01_stairs.png",
-        "en": "stone staircase, afternoon sunlight through tree leaves"
-      },
-      "@場景2": {
-        "name": "教室",
-        "shots": "SC-19~SC-26",
-        "ref": "scenes/19_classroom.png",
-        "en": "japanese high school classroom, morning light beams"
-      },
-      "@場景3": {
-        "name": "學校後方",
-        "shots": "SC-27~SC-51",
-        "ref": "scenes/27_schoolback.png",
-        "en": "school back area, iron fence, dim shadowed corner"
-      },
-      "@場景4": {
-        "name": "黃昏籃球場",
-        "shots": "SC-52~SC-66",
-        "ref": "scenes/52_court.png",
-        "en": "outdoor basketball court at sunset, long shadows"
-      },
-      "@場景5": {
-        "name": "夜間街道",
-        "shots": "SC-67~SC-72",
-        "ref": "scenes/67_nightstreet.png",
-        "en": "night street, street lamps"
-      }
-    },
-    "props": {
-      "@道具1": {
-        "name": "紅色草帽",
-        "shots": "SC-04~SC-18",
-        "anchor": "red straw hat, woven texture"
-      },
-      "@道具2": {
-        "name": "香菸",
-        "shots": "SC-32~SC-51",
-        "anchor": "cigarette, thin smoke"
-      },
-      "@道具3": {
-        "name": "籃球",
-        "shots": "SC-56~SC-63",
-        "anchor": "basketball, orange, worn"
-      }
-    }
+  "林意芳": {
+   "lora_tag": "1girl, brown hair, twin tails, school uniform",
+   "desc": "15歲，活潑開朗，周慧青唯一的朋友"
+  },
+  "洪棠": {
+   "lora_tag": "1girl, child, short black hair, school uniform",
+   "desc": "10歲，洪成益的妹妹"
   }
+ },
+ "shots": [
+  {
+   "id": "SC-01",
+   "dur": 4,
+   "type": "wide",
+   "motion": "zoom_in_slow",
+   "visual": "long stone staircase winding upward, afternoon sunlight through tree leaves, summer heat shimmer in the air, empty scene, 1980s anime background art",
+   "dialogue": null,
+   "scene": "@場景1",
+   "chars": []
+  },
+  {
+   "id": "SC-02",
+   "dur": 3,
+   "type": "medium",
+   "motion": "pan_right",
+   "visual": "1boy, short black hair, school uniform untucked shirt, walking up stone stairs with school bag, seen from behind, afternoon light",
+   "dialogue": null,
+   "scene": "@場景1",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-03",
+   "dur": 2,
+   "type": "close",
+   "motion": "static",
+   "visual": "tree leaves rustling in wind, sunlight flickering through",
+   "dialogue": null,
+   "scene": "@場景1",
+   "chars": []
+  },
+  {
+   "id": "SC-04",
+   "dur": 3,
+   "type": "medium",
+   "motion": "tilt_down",
+   "visual": "red straw hat flying through air above stone stairs, motion blur, summer light",
+   "dialogue": null,
+   "scene": "@場景1",
+   "chars": [],
+   "props": [
+    "@道具1"
+   ]
+  },
+  {
+   "id": "SC-05",
+   "dur": 3,
+   "type": "close",
+   "motion": "zoom_in_fast",
+   "visual": "red straw hat frozen mid-air, floating gently, mysterious light glow, hand reaching toward it",
+   "dialogue": "——",
+   "speaker": "洪成益",
+   "scene": "@場景1",
+   "chars": [
+    "圖1"
+   ],
+   "props": [
+    "@道具1"
+   ]
+  },
+  {
+   "id": "SC-06",
+   "dur": 4,
+   "type": "wide_low",
+   "motion": "static",
+   "visual": "Madoka_Ayukawa, 1girl, solo, black hair, straight hair, bangs, long hair, green eyes, standing at top of stone staircase, backlit by sunset, silhouette with orange rim light, green sailor uniform",
+   "dialogue": "那是我的。",
+   "speaker": "周慧青",
+   "scene": "@場景1",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-07",
+   "dur": 3,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1boy looking up at stone stairs, surprised expression, holding red straw hat",
+   "dialogue": "從上面掉下來的？",
+   "speaker": "洪成益",
+   "scene": "@場景1",
+   "chars": [
+    "圖1"
+   ],
+   "props": [
+    "@道具1"
+   ]
+  },
+  {
+   "id": "SC-08",
+   "dur": 4,
+   "type": "close",
+   "motion": "zoom_in_slow",
+   "visual": "Madoka_Ayukawa face close-up, deep green eyes, calm expression, black bangs, sunset light on face, 1980s anime style",
+   "dialogue": "風吹的。你接住了。",
+   "speaker": "周慧青",
+   "scene": "@場景1",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-09",
+   "dur": 3,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1boy tilting head slightly, curious expression, stone stairs background",
+   "dialogue": "幾階？",
+   "speaker": "洪成益",
+   "scene": "@場景1",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-10",
+   "dur": 2,
+   "type": "medium",
+   "motion": "static",
+   "visual": "Madoka_Ayukawa tilting head slightly, puzzled expression",
+   "dialogue": "什麼？",
+   "speaker": "周慧青",
+   "scene": "@場景1",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-11",
+   "dur": 4,
+   "type": "medium",
+   "motion": "pan_up",
+   "visual": "1boy pointing upward at stone staircase, serious expression",
+   "dialogue": "從妳站的地方，到這裡，幾階？",
+   "speaker": "洪成益",
+   "scene": "@場景1",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-12",
+   "dur": 3,
+   "type": "close",
+   "motion": "static",
+   "visual": "Madoka_Ayukawa close-up, pausing, slightly guarded expression, green eyes looking down",
+   "dialogue": "……五十七。",
+   "speaker": "周慧青",
+   "scene": "@場景1",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-13",
+   "dur": 2,
+   "type": "close",
+   "motion": "static",
+   "visual": "1boy slight smile, gentle eyes, warm afternoon light",
+   "dialogue": "五十九。",
+   "speaker": "洪成益",
+   "scene": "@場景1",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-14",
+   "dur": 4,
+   "type": "medium",
+   "motion": "track_down",
+   "visual": "Madoka_Ayukawa walking down stone stairs toward camera, green sailor uniform, long black hair flowing",
+   "dialogue": null,
+   "scene": "@場景1",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-15",
+   "dur": 3,
+   "type": "close",
+   "motion": "static",
+   "visual": "hands holding red straw hat, passing it to another pair of hands, warm sunset light",
+   "dialogue": "算了。給你吧。",
+   "speaker": "周慧青",
+   "scene": "@場景1",
+   "chars": [
+    "圖2"
+   ],
+   "props": [
+    "@道具1"
+   ]
+  },
+  {
+   "id": "SC-16",
+   "dur": 3,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1boy, short black hair, school uniform, surprised expression, holding a red straw hat with both hands at chest level, upper body shot, sunset light",
+   "dialogue": "欸？",
+   "speaker": "洪成益",
+   "scene": "@場景1",
+   "chars": [
+    "圖1"
+   ],
+   "props": [
+    "@道具1"
+   ]
+  },
+  {
+   "id": "SC-17",
+   "dur": 4,
+   "type": "wide",
+   "motion": "static",
+   "visual": "Madoka_Ayukawa walking away down stone stairs, back view, long black hair, sunset silhouette",
+   "dialogue": "當作見面禮。",
+   "speaker": "周慧青",
+   "scene": "@場景1",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-18",
+   "dur": 4,
+   "type": "close",
+   "motion": "zoom_in_slow",
+   "visual": "red straw hat held in hands, sunset light glowing on the brim, shallow depth of field",
+   "dialogue": "那是我第一次見到她。",
+   "speaker": "洪成益",
+   "narration": true,
+   "scene": "@場景1",
+   "chars": [
+    "圖1"
+   ],
+   "props": [
+    "@道具1"
+   ]
+  },
+  {
+   "id": "SC-19",
+   "dur": 3,
+   "type": "wide",
+   "motion": "static",
+   "visual": "japanese high school classroom morning, chalk dust floating in light beams, empty desks, 1980s anime background",
+   "dialogue": null,
+   "scene": "@場景2",
+   "chars": []
+  },
+  {
+   "id": "SC-20",
+   "dur": 3,
+   "type": "medium",
+   "motion": "track_right",
+   "visual": "1boy, short black hair, school uniform, walking into classroom, students glancing up",
+   "dialogue": null,
+   "scene": "@場景2",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-21",
+   "dur": 3,
+   "type": "close",
+   "motion": "static",
+   "visual": "empty desk by the window, third row, morning light on wooden surface, faint burn mark",
+   "dialogue": null,
+   "scene": "@場景2",
+   "chars": []
+  },
+  {
+   "id": "SC-22",
+   "dur": 3,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1boy placing school bag on empty desk, morning light",
+   "dialogue": null,
+   "scene": "@場景2",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-23",
+   "dur": 4,
+   "type": "medium",
+   "motion": "static",
+   "visual": "two schoolboys sitting at a wooden desk, one leaning over and whispering to the other, concerned expression, japanese classroom background, morning light",
+   "dialogue": "喂，那是周慧青的位子。",
+   "speaker": "同學",
+   "scene": "@場景2",
+   "chars": [
+    "圖5"
+   ]
+  },
+  {
+   "id": "SC-24",
+   "dur": 3,
+   "type": "close",
+   "motion": "static",
+   "visual": "1boy turning head, puzzled expression",
+   "dialogue": "周慧青？",
+   "speaker": "洪成益",
+   "scene": "@場景2",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-25",
+   "dur": 4,
+   "type": "medium",
+   "motion": "static",
+   "visual": "classmate looking around nervously then leaning closer, gossip expression",
+   "dialogue": "你不認識？這學校最凶的那個。大家都在傳她跟外面的人混。",
+   "speaker": "同學",
+   "scene": "@場景2",
+   "chars": [
+    "圖5"
+   ]
+  },
+  {
+   "id": "SC-26",
+   "dur": 4,
+   "type": "close",
+   "motion": "zoom_in_slow",
+   "visual": "extreme close-up of an empty wooden desk surface, faint cigarette burn mark, dust particles floating in a morning light beam, no people",
+   "dialogue": "不碰她比較好。",
+   "speaker": "同學",
+   "scene": "@場景2",
+   "chars": [
+    "圖5"
+   ],
+   "props": [
+    "@道具2"
+   ]
+  },
+  {
+   "id": "SC-27",
+   "dur": 3,
+   "type": "wide",
+   "motion": "static",
+   "visual": "school back area, iron fence, bushes, dim afternoon light, shadowed corner, 1980s anime background",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": []
+  },
+  {
+   "id": "SC-28",
+   "dur": 4,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1girl, child, short black hair, school uniform, cornered against wall by three older girls, frightened expression",
+   "dialogue": "妳哥轉來我們班，很囂張嘛。",
+   "speaker": "女同學",
+   "scene": "@場景3",
+   "chars": [
+    "圖4",
+    "圖6"
+   ]
+  },
+  {
+   "id": "SC-29",
+   "dur": 3,
+   "type": "close",
+   "motion": "static",
+   "visual": "young girl looking down, teary eyes, biting lip",
+   "dialogue": "他沒有……",
+   "speaker": "洪棠",
+   "scene": "@場景3",
+   "chars": [
+    "圖4"
+   ]
+  },
+  {
+   "id": "SC-30",
+   "dur": 2,
+   "type": "medium",
+   "motion": "pan_fast",
+   "visual": "1boy running around corner, urgent expression, motion blur",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-31",
+   "dur": 3,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1boy stopping abruptly, wide eyes, school back area background",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-32",
+   "dur": 4,
+   "type": "wide",
+   "motion": "static",
+   "visual": "two girls leaning against wall in distance, both holding cigarettes, smoke rising, dim light",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": [
+    "圖2",
+    "圖3"
+   ],
+   "props": [
+    "@道具2"
+   ]
+  },
+  {
+   "id": "SC-33",
+   "dur": 3,
+   "type": "close",
+   "motion": "zoom_in_fast",
+   "visual": "Madoka_Ayukawa leaning against wall, cigarette in hand, green eyes looking sideways, green sailor uniform",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": [
+    "圖2"
+   ],
+   "props": [
+    "@道具2"
+   ]
+  },
+  {
+   "id": "SC-34",
+   "dur": 4,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1boy walking toward two girls, tense expression",
+   "dialogue": "……昨天那個。",
+   "speaker": "洪成益",
+   "scene": "@場景3",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-35",
+   "dur": 4,
+   "type": "close",
+   "motion": "static",
+   "visual": "Madoka_Ayukawa exhaling cigarette smoke, expressionless, green eyes cold",
+   "dialogue": "不認識。",
+   "speaker": "周慧青",
+   "scene": "@場景3",
+   "chars": [
+    "圖2"
+   ],
+   "props": [
+    "@道具2"
+   ]
+  },
+  {
+   "id": "SC-36",
+   "dur": 3,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1girl, brown hair, twin tails, school uniform, tilting head curiously",
+   "dialogue": "慧青？你們認識？",
+   "speaker": "林意芳",
+   "scene": "@場景3",
+   "chars": [
+    "圖3"
+   ]
+  },
+  {
+   "id": "SC-37",
+   "dur": 3,
+   "type": "close",
+   "motion": "static",
+   "visual": "Madoka_Ayukawa bringing cigarette to lips, eyes looking away, cold expression",
+   "dialogue": "不認識。",
+   "speaker": "周慧青",
+   "scene": "@場景3",
+   "chars": [
+    "圖2"
+   ],
+   "props": [
+    "@道具2"
+   ]
+  },
+  {
+   "id": "SC-38",
+   "dur": 4,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1boy stepping forward, determined expression, clenching fist",
+   "dialogue": "昨天。石階上。紅草帽。",
+   "speaker": "洪成益",
+   "scene": "@場景3",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-39",
+   "dur": 3,
+   "type": "close",
+   "motion": "static",
+   "visual": "Madoka_Ayukawa's hand holding cigarette, fingers pausing slightly, subtle tremor",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": [
+    "圖2"
+   ],
+   "props": [
+    "@道具2"
+   ]
+  },
+  {
+   "id": "SC-40",
+   "dur": 4,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1girl, brown hair, twin tails, eyes lighting up with excitement, mouth opening",
+   "dialogue": "草帽！所以你就是那個——",
+   "speaker": "林意芳",
+   "scene": "@場景3",
+   "chars": [
+    "圖3"
+   ]
+  },
+  {
+   "id": "SC-41",
+   "dur": 3,
+   "type": "close",
+   "motion": "zoom_in_fast",
+   "visual": "1boy eyes narrowing, serious expression, shadow across face",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-42",
+   "dur": 3,
+   "type": "close",
+   "motion": "static",
+   "visual": "extreme close-up of two cigarette butts on the ground, glowing ember tips, thin smoke trails rising, dark background, no people",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": [],
+   "props": [
+    "@道具2"
+   ]
+  },
+  {
+   "id": "SC-43",
+   "dur": 4,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1girl, brown hair, twin tails, startled, dropping cigarette, hands up",
+   "dialogue": "學校裡不能抽菸。",
+   "speaker": "洪成益",
+   "scene": "@場景3",
+   "chars": [
+    "圖3"
+   ],
+   "props": [
+    "@道具2"
+   ]
+  },
+  {
+   "id": "SC-44",
+   "dur": 3,
+   "type": "medium",
+   "motion": "static",
+   "visual": "three characters standing still, silence, dim school back area",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": [
+    "圖1",
+    "圖2",
+    "圖3"
+   ]
+  },
+  {
+   "id": "SC-45",
+   "dur": 3,
+   "type": "close",
+   "motion": "zoom_in_slow",
+   "visual": "Madoka_Ayukawa raising her hand slowly, expression hardening",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-46",
+   "dur": 2,
+   "type": "close",
+   "motion": "static",
+   "visual": "open palm slap impact, motion blur, dramatic angle",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-47",
+   "dur": 4,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1boy head snapped to side, hair flying, red mark forming on cheek",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-48",
+   "dur": 4,
+   "type": "close",
+   "motion": "zoom_in_slow",
+   "visual": "Madoka_Ayukawa close-up, eyes showing emotion for first time, offended not angry, green eyes intense",
+   "dialogue": "你以為你是誰。",
+   "speaker": "周慧青",
+   "scene": "@場景3",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-49",
+   "dur": 4,
+   "type": "wide",
+   "motion": "pan_right",
+   "visual": "Madoka_Ayukawa walking away, long black hair, back view, another girl chasing after her",
+   "dialogue": "慧青！等等——",
+   "speaker": "林意芳",
+   "scene": "@場景3",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-50",
+   "dur": 3,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1girl, brown hair, twin tails, looking back over shoulder, conflicted expression",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": [
+    "圖3"
+   ]
+  },
+  {
+   "id": "SC-51",
+   "dur": 4,
+   "type": "close",
+   "motion": "zoom_in_slow",
+   "visual": "1boy holding his cheek, looking down at extinguished cigarette butts on ground, shadow on face",
+   "dialogue": null,
+   "scene": "@場景3",
+   "chars": [
+    "圖1"
+   ],
+   "props": [
+    "@道具2"
+   ]
+  },
+  {
+   "id": "SC-52",
+   "dur": 4,
+   "type": "wide",
+   "motion": "static",
+   "visual": "outdoor basketball court at sunset, concrete painted orange by golden hour, long shadows, 1980s anime background",
+   "dialogue": null,
+   "scene": "@場景4",
+   "chars": [],
+   "props": [
+    "@道具3"
+   ]
+  },
+  {
+   "id": "SC-53",
+   "dur": 3,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1boy standing alone at court edge, uniform jacket over shoulder, sunset backlight",
+   "dialogue": null,
+   "scene": "@場景4",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-54",
+   "dur": 3,
+   "type": "close",
+   "motion": "zoom_in_slow",
+   "visual": "1boy looking at his own palm, confused expression, orange sunset light",
+   "dialogue": "為什麼要打我一巴掌。",
+   "speaker": "洪成益",
+   "narration": true,
+   "scene": "@場景4",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-55",
+   "dur": 4,
+   "type": "wide",
+   "motion": "static",
+   "visual": "basketball hoop far away in distance, nearly half court, sunset sky",
+   "dialogue": null,
+   "scene": "@場景4",
+   "chars": [],
+   "props": [
+    "@道具3"
+   ]
+  },
+  {
+   "id": "SC-56",
+   "dur": 3,
+   "type": "medium",
+   "motion": "tilt_down",
+   "visual": "1boy picking up basketball from ground, sunset lighting",
+   "dialogue": null,
+   "scene": "@場景4",
+   "chars": [
+    "圖1"
+   ],
+   "props": [
+    "@道具3"
+   ]
+  },
+  {
+   "id": "SC-57",
+   "dur": 3,
+   "type": "close",
+   "motion": "static",
+   "visual": "hand dribbling basketball, rhythmic motion, dust rising from concrete",
+   "dialogue": "明明只是想把菸熄掉。",
+   "speaker": "洪成益",
+   "narration": true,
+   "scene": "@場景4",
+   "chars": [
+    "圖1"
+   ],
+   "props": [
+    "@道具3"
+   ]
+  },
+  {
+   "id": "SC-58",
+   "dur": 3,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1boy stopping, looking up at distant hoop, silhouette against sunset",
+   "dialogue": null,
+   "scene": "@場景4",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-59",
+   "dur": 3,
+   "type": "close",
+   "motion": "zoom_in_slow",
+   "visual": "close-up of a single hand raising a basketball balanced on fingertips, orange sunset sky behind, warm backlight, no face visible",
+   "dialogue": null,
+   "scene": "@場景4",
+   "chars": [],
+   "props": [
+    "@道具3"
+   ]
+  },
+  {
+   "id": "SC-60",
+   "dur": 2,
+   "type": "wide",
+   "motion": "static",
+   "visual": "1boy jumping, full body, sunset sky background, dramatic silhouette",
+   "dialogue": null,
+   "scene": "@場景4",
+   "chars": [
+    "圖1"
+   ]
+  },
+  {
+   "id": "SC-61",
+   "dur": 4,
+   "type": "medium_slowmo",
+   "motion": "track_ball",
+   "visual": "basketball leaving hand in slow motion, long arc across half court, sunset sky, lens flare",
+   "dialogue": null,
+   "scene": "@場景4",
+   "chars": [],
+   "props": [
+    "@道具3"
+   ]
+  },
+  {
+   "id": "SC-62",
+   "dur": 2,
+   "type": "close",
+   "motion": "static",
+   "visual": "basketball net, extreme close-up, ball entering frame",
+   "dialogue": null,
+   "scene": "@場景4",
+   "chars": [],
+   "props": [
+    "@道具3"
+   ]
+  },
+  {
+   "id": "SC-63",
+   "dur": 4,
+   "type": "medium",
+   "motion": "static",
+   "visual": "basketball passing cleanly through a white net, swish, viewed from below the hoop, sunset sky, dust particles",
+   "dialogue": null,
+   "scene": "@場景4",
+   "chars": [],
+   "props": [
+    "@道具3"
+   ]
+  },
+  {
+   "id": "SC-64",
+   "dur": 4,
+   "type": "wide",
+   "motion": "static",
+   "visual": "1girl, brown hair, twin tails, school uniform, standing frozen at a gym back door, shocked expression, sunset light behind her",
+   "dialogue": null,
+   "scene": "@場景4",
+   "chars": [
+    "圖3"
+   ]
+  },
+  {
+   "id": "SC-65",
+   "dur": 3,
+   "type": "close",
+   "motion": "zoom_in_slow",
+   "visual": "1girl, brown hair, twin tails, mouth slightly open, eyes wide, amazed expression",
+   "dialogue": "好厲害……",
+   "speaker": "林意芳",
+   "scene": "@場景4",
+   "chars": [
+    "圖3"
+   ]
+  },
+  {
+   "id": "SC-66",
+   "dur": 4,
+   "type": "medium",
+   "motion": "static",
+   "visual": "1girl, brown hair, twin tails, stepping forward then stopping, hand on chest, blushing slightly",
+   "dialogue": "那個人……是誰？",
+   "speaker": "林意芳",
+   "narration": true,
+   "scene": "@場景4",
+   "chars": [
+    "圖3"
+   ]
+  },
+  {
+   "id": "SC-67",
+   "dur": 4,
+   "type": "wide",
+   "motion": "static",
+   "visual": "school gate at night, street lamps turning on one by one, empty sidewalk, 1980s anime night scene",
+   "dialogue": null,
+   "scene": "@場景5",
+   "chars": []
+  },
+  {
+   "id": "SC-68",
+   "dur": 4,
+   "type": "medium",
+   "motion": "track_right",
+   "visual": "Madoka_Ayukawa walking alone on sidewalk, hands in skirt pockets, long black hair, night street lamps",
+   "dialogue": null,
+   "scene": "@場景5",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-69",
+   "dur": 3,
+   "type": "close",
+   "motion": "zoom_in_slow",
+   "visual": "Madoka_Ayukawa looking up at street lamp, light halo blooming in lens, green eyes reflecting light",
+   "dialogue": "紅草帽……",
+   "speaker": "周慧青",
+   "narration": true,
+   "scene": "@場景5",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-70",
+   "dur": 4,
+   "type": "close",
+   "motion": "static",
+   "visual": "Madoka_Ayukawa close-up, expression softening slightly, almost imperceptible smile, night light",
+   "dialogue": "……還留著嗎。",
+   "speaker": "周慧青",
+   "narration": true,
+   "scene": "@場景5",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-71",
+   "dur": 5,
+   "type": "wide",
+   "motion": "track_back",
+   "visual": "Madoka_Ayukawa walking away down street, passing under street lamps, alternating light and shadow, night",
+   "dialogue": null,
+   "scene": "@場景5",
+   "chars": [
+    "圖2"
+   ]
+  },
+  {
+   "id": "SC-72",
+   "dur": 3,
+   "type": "black",
+   "motion": "fade_in",
+   "visual": null,
+   "dialogue": null,
+   "text_overlay": "第一話　轉學生",
+   "scene": "@場景5",
+   "chars": []
+  }
+ ],
+ "assets": {
+  "characters": {
+   "圖1": {
+    "name": "洪成益",
+    "anchor": "1boy, short black hair, school uniform untucked shirt"
+   },
+   "圖2": {
+    "name": "周慧青",
+    "anchor": "Madoka_Ayukawa, 1girl, solo, black hair, straight hair, bangs, long hair, green eyes"
+   },
+   "圖3": {
+    "name": "林意芳",
+    "anchor": "1girl, brown hair, twin tails, school uniform"
+   },
+   "圖4": {
+    "name": "洪棠",
+    "anchor": "1girl, child, short black hair, school uniform"
+   },
+   "圖5": {
+    "name": "男同學",
+    "anchor": "1boy, school uniform, background character"
+   },
+   "圖6": {
+    "name": "學姊三人",
+    "anchor": "three older girls, school uniform, background characters"
+   }
+  },
+  "scenes": {
+   "@場景1": {
+    "name": "石階梯",
+    "shots": "SC-01~SC-18",
+    "ref": "scenes/01_stairs.png",
+    "en": "stone staircase, afternoon sunlight through tree leaves"
+   },
+   "@場景2": {
+    "name": "教室",
+    "shots": "SC-19~SC-26",
+    "ref": "scenes/19_classroom.png",
+    "en": "japanese high school classroom, morning light beams"
+   },
+   "@場景3": {
+    "name": "學校後方",
+    "shots": "SC-27~SC-51",
+    "ref": "scenes/27_schoolback.png",
+    "en": "school back area, iron fence, dim shadowed corner"
+   },
+   "@場景4": {
+    "name": "黃昏籃球場",
+    "shots": "SC-52~SC-66",
+    "ref": "scenes/52_court.png",
+    "en": "outdoor basketball court at sunset, long shadows"
+   },
+   "@場景5": {
+    "name": "夜間街道",
+    "shots": "SC-67~SC-72",
+    "ref": "scenes/67_nightstreet.png",
+    "en": "night street, street lamps"
+   }
+  },
+  "props": {
+   "@道具1": {
+    "name": "紅色草帽",
+    "shots": "SC-04~SC-18",
+    "anchor": "red straw hat, woven texture"
+   },
+   "@道具2": {
+    "name": "香菸",
+    "shots": "SC-32~SC-51",
+    "anchor": "cigarette, thin smoke"
+   },
+   "@道具3": {
+    "name": "籃球",
+    "shots": "SC-56~SC-63",
+    "anchor": "basketball, orange, worn"
+   }
+  }
+ }
 }

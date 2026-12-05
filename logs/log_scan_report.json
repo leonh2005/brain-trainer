@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-05 03:00:34",
-  "since": "2026-12-04 03:00:00",
+  "scanned_at": "2026-12-06 03:00:31",
+  "since": "2026-12-05 03:00:00",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -28,9 +28,9 @@
     },
     "財經新聞分析": {
       "exists": true,
-      "errors": 9,
-      "last_error": "2026-12-04 04:30:14,576 [WARNING] fetcher.ptt_fetcher: PTT index fetch failed: HTTPSConnectionPool(host='www.ptt.cc', port=443): Read timed out. (read timeout=10)",
-      "fix": "網路逾時 → 確認目標服務可達，或增加 timeout 設定"
+      "errors": 7,
+      "last_error": "Traceback (most recent call last):",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "川普監測": {
       "exists": true,
