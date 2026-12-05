@@ -28,7 +28,23 @@ STYLE_SUFFIX = ("1980s retro anime, vintage anime, cel shading, flat colors, "
 NEG = ("modern anime, digital painting, 3d, photorealistic, realistic, photo, "
        "blurry, lowres, text, watermark, signature, extra fingers, bad anatomy, "
        "deformed, split screen, two panels, diptych, triptych, character sheet, "
-       "multiple panels, collage, overexposed, dull colors")
+       "multiple panels, collage, overexposed, dull colors, "
+       "lying down, lying on ground, prone, cropped face, chin only, extreme close-up")
+
+
+SHOT_TYPE = {
+    "wide": "wide shot, full body, environment visible",
+    "wide_low": "wide shot, low angle, full body",
+    "medium": "medium shot, standing upright, upper body",
+    "close": "close-up, face fully in frame, both eyes visible",
+}
+# 無角色的物件鏡：不套人物景別，避免「站立的草帽」
+SHOT_TYPE_OBJ = {
+    "wide": "wide shot, environment visible",
+    "wide_low": "wide shot, low angle",
+    "medium": "medium shot, object focus",
+    "close": "close-up detail shot",
+}
 
 
 def build_prompt(shot: dict, style: str, assets: dict | None = None) -> str:
@@ -43,6 +59,11 @@ def build_prompt(shot: dict, style: str, assets: dict | None = None) -> str:
     if sc:
         parts.append(sc.get("en") or sc.get("name", ""))
     parts.append(shot.get("visual", ""))
+    # 景別與姿態（壓制實測到的躺著／只剩下巴等構圖漂移）
+    tbl = SHOT_TYPE if shot.get("chars") else SHOT_TYPE_OBJ
+    st = tbl.get(shot.get("type", ""))
+    if st:
+        parts.append(st)
     if style:
         parts.append(style)
     parts.append(STYLE_SUFFIX)
