@@ -38,6 +38,10 @@ def build_prompt(shot: dict, style: str, assets: dict | None = None) -> str:
         a = (assets or {}).get("characters", {}).get(c)
         if a:
             parts.append(a["anchor"])
+    # 場景描述（@場景N → 英文場景詞；SDXL 不懂 @ 錨點，只送 en 描述）
+    sc = (assets or {}).get("scenes", {}).get(shot.get("scene", ""))
+    if sc:
+        parts.append(sc.get("en") or sc.get("name", ""))
     parts.append(shot.get("visual", ""))
     if style:
         parts.append(style)
