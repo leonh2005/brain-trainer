@@ -127,3 +127,14 @@ vm_stat | awk '/Pages free/{f=$3} /Pages inactive/{i=$3} END{printf "可用 %.1f
 | Draw Things（Core ML 原生） | 約 5 GB | 順暢，65–86 秒/張 |
 
 **結論**：同樣的事在 Draw Things 上很順、在 diffusers 上會卡死 — **先看有沒有原生優化的工具**，再考慮硬上。
+
+## AOCI 倉庫認知（試點：command-center）
+
+本 repo 有 AOCI 索引，範圍只含 `command-center/`。索引是「每檔一行」的 F/R/A/S 地圖，檔案為 `aoci.txt`、`aoci.meta.txt`、`aoci.code.txt`。
+
+- **要全貌時**：呼叫 `aoci_overview`，或直接讀 `aoci.code.txt`（約 3 千 token）。
+- **改完 `command-center/` 的檔案後**：呼叫 `aoci_maintain` 領取待更新批次，依回傳創作 Entry，再用 `aoci_update_entry` 提交。
+- **只查不改**：不需要維護。
+- **不要手改** `aoci.*.txt` 的格式；欄位限制由 aoci 驗證。
+- 索引與程式碼不一致時 `aoci verify` 會回報；不要為了消警告而編造語意。
+- 完整規格以 `aoci --help`、`aoci index agent guide` 與工具回傳為準。

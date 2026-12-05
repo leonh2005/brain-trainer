@@ -1123,11 +1123,364 @@ def holiday_guard():
     return d, d.get('ts', '')
 
 
+
+# ── 日內空方控盤檢查（弱勢盤時間軸） ───────────────────────────
+_weakday_cache: dict = {}
+
+
+def _twse_5s(date_str: str):
+    """抓證交所「每 5 秒」指數與委託成交統計（成交值加權均價線用）。"""
+    key = ('weakday', date_str, int(time.time() // 30))
+    hit = _weakday_cache.get('data')
+    if hit and hit[0] == key[2] and hit[1] == date_str:
+        return hit[2]
+    base = 'https://www.twse.com.tw/exchangeReport/'
+    out = []
+    for name in ('MI_5MINS_INDEX', 'MI_5MINS'):
+        url = f'{base}{name}?response=json&date={date_str}'
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            data = json.loads(r.read())
+        if data.get('stat') != 'OK':
+            raise ValueError(f'{name} 無資料')
+        out.append(data['data'])
+    _weakday_cache['data'] = (key[2], date_str, out)
+    return out
+
+
+def _w_num(v):
+    try:
+        return float(str(v).replace(',', ''))
+    except (TypeError, ValueError):
+        return None
+
+
+
+_LEADERS = (('2330', '台積電'), ('2454', '聯發科'), ('2317', '鴻海'))
+
+
+def _leader_quotes():
+    """三大權值股即時價：z=現價, o=開盤, l=日低。快取 30 秒。"""
+    key = ('leaders', int(time.time() // 30))
+    hit = _cache.get('leaders')
+    if hit and hit[0] == key[1]:
+        return hit[1]
+    ch = '|'.join(f'tse_{c}.tw' for c, _n in _LEADERS)
+    url = f'https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch={ch}&json=1&delay=0'
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        data = json.loads(r.read())
+    out = []
+    for row in data.get('msgArray', []):
+        name = dict(_LEADERS).get(row.get('c'), row.get('n') or row.get('c'))
+        out.append({
+            'code': row.get('c'),
+            'name': name,
+            'price': _w_num(row.get('z')),
+            'open': _w_num(row.get('o')),
+            'low': _w_num(row.get('l')),
+            'high': _w_num(row.get('h')),
+        })
+    _cache['leaders'] = (key[1], out)
+    return out
+
+def _market_structure():
+    """盤中結構共用資料：指數路徑、均價線、早盤高低、反彈/回檔、量能、權值股。"""
+    today = datetime.now().astimezone().date()
+    idx_rows = vol_rows = None
+    used = None
+    for back in range(0, 8):
+        d = today - timedelta(days=back)
+        if d.weekday() >= 5:
+            continue
+        ds = d.strftime('%Y%m%d')
+        try:
+            idx_rows, vol_rows = _twse_5s(ds)
+        except Exception:
+            continue
+        if idx_rows:
+            used = d
+            break
+    if not idx_rows:
+        return {'ok': False, 'stale': True, 'reason': '抓不到證交所 5 秒指數資料', 'stages': []}
+
+    px = [(r[0], _w_num(r[1])) for r in idx_rows if _w_num(r[1]) is not None]
+    amt = [(r[0], _w_num(r[7]) or 0.0, _w_num(r[6]) or 0.0) for r in vol_rows]
+    qty = dict((t, q) for t, _a, q in amt)
+    px_map = dict(px)
+    traded = [t for t, q in qty.items() if q and q > 0]
+    open_t = min(traded) if traded else px[0][0]
+    open_px = px_map.get(open_t) or px[0][1]
+    prev_close = px[0][1]
+
+    # 成交值加權均價線（券商分時圖的黃線算法）
+    vwap = {}
+    prev_amt = 0.0
+    s_pv = 0.0
+    s_v = 0.0
+    for t, a, _q in amt:
+        d_amt = a - prev_amt
+        prev_amt = max(prev_amt, a)
+        p = px_map.get(t)
+        if p is None or d_amt <= 0:
+            continue
+        s_pv += p * d_amt
+        s_v += d_amt
+        if s_v > 0:
+            vwap[t] = s_pv / s_v
+
+    def val_at(ts):
+        got = None
+        for t, p in px:
+            if t <= ts:
+                got = p
+            else:
+                break
+        return got
+
+    def vwap_at(ts):
+        got = None
+        for t, v in vwap.items():
+            if t <= ts:
+                got = v
+            else:
+                break
+        return got
+
+    last_t, last_px = px[-1]
+    high = max(p for _t, p in px)
+    low = min(p for _t, p in px)
+    early = [p for t, p in px if t <= '10:30:00']
+    early_low = min(early) if early else low
+    after = [p for t, p in px if t > '10:30:00']
+    rebound_high = max(after) if after else None
+
+    # 量能：用 5 分鐘為單位，比該段開盤/收盤決定是漲段或跌段（5 秒雜訊太大）
+    bins: dict = {}
+    prev_a = 0.0
+    for t, a, _q in amt:
+        d_amt = a - prev_a
+        prev_a = max(prev_a, a)
+        p = px_map.get(t)
+        if p is None:
+            continue
+        bucket = t[:4] + '0'          # 09:0x / 09:1x → 09:00 / 09:10（以 10 分為界）
+        b = bins.setdefault(bucket, {'first': p, 'last': p, 'amt': 0.0})
+        b['last'] = p
+        if d_amt > 0:
+            b['amt'] += d_amt
+    down_amt = up_amt = 0.0
+    for b in bins.values():
+        if b['last'] < b['first']:
+            down_amt += b['amt']
+        elif b['last'] > b['first']:
+            up_amt += b['amt']
+    vol_total = down_amt + up_amt
+
+    # 開盤八法：前三根 5 分 K 是否三連跌（收黑且低點逐根下降）
+    bars = []
+    for start, end in (('09:00:00', '09:05:00'), ('09:05:00', '09:10:00'), ('09:10:00', '09:15:00')):
+        seg = [(t, p) for t, p in px if start < t <= end]
+        if seg:
+            bars.append({'open': seg[0][1], 'close': seg[-1][1],
+                         'low': min(p for _t, p in seg), 'high': max(p for _t, p in seg)})
+    if len(bars) == 3:
+        all_black = all(b['close'] < b['open'] for b in bars)
+        lower_lows = bars[1]['low'] < bars[0]['low'] and bars[2]['low'] < bars[1]['low']
+        opening = {
+            'state': 'bear' if (all_black and lower_lows) else 'neutral',
+            'detail': ('三根 5 分 K 收黑且低點逐根下降' if (all_black and lower_lows)
+                       else '未出現三連跌'),
+            'bars': [{'open': round(b['open'], 1), 'close': round(b['close'], 1)} for b in bars],
+        }
+    else:
+        opening = {'state': 'pending', 'detail': '尚未收滿 09:00–09:15 三根 5 分 K', 'bars': []}
+
+    # 權值股同步破底：現價貼近日低且跌破開盤
+    leaders = []
+    try:
+        for q in _leader_quotes():
+            if q['price'] is None or q['open'] is None or q['low'] is None:
+                continue
+            at_low = q['price'] <= q['low'] * 1.003
+            below_open = q['price'] < q['open']
+            leaders.append({**q, 'state': 'bear' if (at_low and below_open) else 'neutral'})
+    except Exception:
+        leaders = []
+    leader_bear = sum(1 for q in leaders if q['state'] == 'bear')
+
+    now = datetime.now().astimezone()
+    is_today = used == today
+    stale = (not is_today) or now.strftime('%H:%M:%S') > '13:35:00' or now.strftime('%H:%M:%S') < '09:00:00'
+    now_hm = now.strftime('%H:%M:%S')
+
+    p930 = val_at('09:30:00')
+    p1030 = val_at('10:30:00')
+    v1030 = vwap_at('10:30:00')
+    p1230 = val_at('12:30:00')
+    early_high = max(early) if early else high
+    pullback_low = min(after) if after else None
+
+    return {
+        'ok': True,
+        'date': used.strftime('%Y-%m-%d'),
+        'is_today': is_today,
+        'stale': stale,
+        'now_hm': now_hm,
+        'as_of': last_t,
+        'prev_close': round(prev_close, 2),
+        'open': round(open_px, 2),
+        'price': round(last_px, 2),
+        'change': round(last_px - prev_close, 2),
+        'change_pct': round((last_px / prev_close - 1) * 100, 2) if prev_close else None,
+        'vwap': round(vwap.get(last_t) or 0, 2) or None,
+        'p930': round(p930, 2) if p930 else None,
+        'p1030': round(p1030, 2) if p1030 else None,
+        'v1030': round(v1030, 2) if v1030 else None,
+        'p1230': round(p1230, 2) if p1230 else None,
+        'early_low': round(early_low, 2),
+        'early_high': round(early_high, 2),
+        'rebound_high': round(rebound_high, 2) if rebound_high else None,
+        'pullback_low': round(pullback_low, 2) if pullback_low else None,
+        'high': round(high, 2),
+        'low': round(low, 2),
+        'volume': {
+            'down_pct': round(down_amt / vol_total * 100) if vol_total else None,
+            'up_pct': round(up_amt / vol_total * 100) if vol_total else None,
+        },
+        'opening_bars': [{'open': round(b['open'], 1), 'close': round(b['close'], 1),
+                          'low': round(b['low'], 1), 'high': round(b['high'], 1)} for b in bars],
+        'opening_bear': (len(bars) == 3 and all(b['close'] < b['open'] for b in bars)
+                         and bars[1]['low'] < bars[0]['low'] and bars[2]['low'] < bars[1]['low']),
+        'opening_bull': (len(bars) == 3 and all(b['close'] > b['open'] for b in bars)
+                         and bars[1]['high'] > bars[0]['high'] and bars[2]['high'] > bars[1]['high']),
+        'leaders': leaders,
+    }
+
+
+TOL = 0.0008
+
+
+def _weakday_data():
+    m = _market_structure()
+    if not m.get('ok'):
+        return m
+    tol, open_px = TOL, m['open']
+    live_or_closed = m['now_hm'] >= '09:30:00' or not m['is_today']
+    stages = []
+    if m.get('p930') and live_or_closed:
+        bear = m['p930'] < open_px * (1 - tol)
+        stages.append({'time': '09:30', 'label': '開盤價', 'state': 'bear' if bear else 'neutral',
+                       'detail': f"09:30 {m['p930']:,.0f} {'<' if bear else '≥'} 開盤 {open_px:,.0f}"})
+    else:
+        stages.append({'time': '09:30', 'label': '開盤價', 'state': 'pending', 'detail': '尚未到 09:30'})
+
+    if m.get('p1030') and m.get('v1030') and (m['now_hm'] >= '10:30:00' or not m['is_today']):
+        bear2 = m['p1030'] < m['v1030'] * (1 - tol) and m['p1030'] <= m['early_low'] * (1 + tol)
+        stages.append({'time': '10:30', 'label': '均價線 / 早盤低', 'state': 'bear' if bear2 else 'neutral',
+                       'detail': f"10:30 {m['p1030']:,.0f}｜均價 {m['v1030']:,.0f}｜早盤低 {m['early_low']:,.0f}"})
+    else:
+        stages.append({'time': '10:30', 'label': '均價線 / 早盤低', 'state': 'pending', 'detail': '尚未到 10:30'})
+
+    if m.get('rebound_high') and (m['now_hm'] >= '12:30:00' or not m['is_today']):
+        no_break = m['price'] < m['rebound_high'] * (1 - tol)
+        stages.append({'time': '12:30', 'label': '反彈高點', 'state': 'bear' if no_break else 'neutral',
+                       'detail': f"現價 {m['price']:,.0f}｜反彈高 {m['rebound_high']:,.0f}｜{'未過' if no_break else '已過'}"})
+    else:
+        stages.append({'time': '12:30', 'label': '反彈高點', 'state': 'pending', 'detail': '尚未到 12:30'})
+
+    score = sum(1 for s in stages if s['state'] == 'bear')
+    if all(s['state'] == 'pending' for s in stages):
+        verdict = '待開盤'
+    elif score == 3:
+        verdict = '空方控盤（一路走低）'
+    elif score == 2:
+        verdict = '偏空'
+    elif score == 1:
+        verdict = '中性偏空'
+    else:
+        verdict = '未見空方控盤'
+
+    le = [{**q, 'state': 'bear' if (q['price'] <= q['low'] * 1.003 and q['price'] < q['open']) else 'neutral'}
+          for q in m.get('leaders', [])]
+    m.update({
+        'stages': stages, 'score': score, 'verdict': verdict, 'leaders': le,
+        'leader_bear': sum(1 for q in le if q['state'] == 'bear'),
+        'opening': {'state': 'bear' if m['opening_bear'] else ('pending' if len(m['opening_bars']) < 3 else 'neutral'),
+                    'detail': '三根 5 分 K 收黑且低點逐根下降' if m['opening_bear'] else '未出現三連跌',
+                    'bars': m['opening_bars']},
+    })
+    return m
+
+
+def _strongday_data():
+    m = _market_structure()
+    if not m.get('ok'):
+        return m
+    tol, open_px = TOL, m['open']
+    stages = []
+    if m.get('p930') and (m['now_hm'] >= '09:30:00' or not m['is_today']):
+        bull = m['p930'] > open_px * (1 + tol)
+        stages.append({'time': '09:30', 'label': '開盤價', 'state': 'bull' if bull else 'neutral',
+                       'detail': f"09:30 {m['p930']:,.0f} {'>' if bull else '≤'} 開盤 {open_px:,.0f}"})
+    else:
+        stages.append({'time': '09:30', 'label': '開盤價', 'state': 'pending', 'detail': '尚未到 09:30'})
+
+    if m.get('p1030') and m.get('v1030') and (m['now_hm'] >= '10:30:00' or not m['is_today']):
+        bull2 = m['p1030'] > m['v1030'] * (1 + tol) and m['p1030'] >= m['early_high'] * (1 - tol)
+        stages.append({'time': '10:30', 'label': '均價線 / 早盤高', 'state': 'bull' if bull2 else 'neutral',
+                       'detail': f"10:30 {m['p1030']:,.0f}｜均價 {m['v1030']:,.0f}｜早盤高 {m['early_high']:,.0f}"})
+    else:
+        stages.append({'time': '10:30', 'label': '均價線 / 早盤高', 'state': 'pending', 'detail': '尚未到 10:30'})
+
+    if m.get('pullback_low') and (m['now_hm'] >= '12:30:00' or not m['is_today']):
+        held = m['price'] > m['pullback_low'] * (1 + tol)
+        stages.append({'time': '12:30', 'label': '回檔低點', 'state': 'bull' if held else 'neutral',
+                       'detail': f"現價 {m['price']:,.0f}｜回檔低 {m['pullback_low']:,.0f}｜{'守住' if held else '跌破'}"})
+    else:
+        stages.append({'time': '12:30', 'label': '回檔低點', 'state': 'pending', 'detail': '尚未到 12:30'})
+
+    score = sum(1 for s in stages if s['state'] == 'bull')
+    if all(s['state'] == 'pending' for s in stages):
+        verdict = '待開盤'
+    elif score == 3:
+        verdict = '多方控盤（一路走高）'
+    elif score == 2:
+        verdict = '偏多'
+    elif score == 1:
+        verdict = '中性偏多'
+    else:
+        verdict = '未見多方控盤'
+
+    le = [{**q, 'state': 'bull' if (q['price'] >= q['high'] * 0.997 and q['price'] > q['open']) else 'neutral'}
+          for q in m.get('leaders', [])]
+    m.update({
+        'stages': stages, 'score': score, 'verdict': verdict, 'leaders': le,
+        'leader_bull': sum(1 for q in le if q['state'] == 'bull'),
+        'opening': {'state': 'bull' if m['opening_bull'] else ('pending' if len(m['opening_bars']) < 3 else 'neutral'),
+                    'detail': '三根 5 分 K 收紅且高點逐根上升' if m['opening_bull'] else '未出現三連漲',
+                    'bars': m['opening_bars']},
+    })
+    return m
+
+
+@_wrap
+def weakday():
+    d = _weakday_data()
+    return d, f"{d.get('date','')} {d.get('as_of','')}".strip()
+
+
+@_wrap
+def strongday():
+    d = _strongday_data()
+    return d, f"{d.get('date','')} {d.get('as_of','')}".strip()
+
+
 SIGNALS = {
     'daytrade': daytrade, 'swing': swing, 'intraday': intraday, 'ma': ma,
     'chips': chips, 'news': news, 'market-fear': market_fear,
     'disposition': disposition, 'pullback': pullback, 'futures': futures_shadow,
     'vshape': vshape, 'holiday-guard': holiday_guard,
     'breakout20': breakout20, 'newhigh250': newhigh250, 'yin-after-high': yin_after_high,
-    'paper': paper, 'resonance': resonance,
+    'paper': paper, 'resonance': resonance, 'weakday': weakday, 'strongday': strongday,
 }

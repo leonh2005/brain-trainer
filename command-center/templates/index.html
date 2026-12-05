@@ -379,6 +379,8 @@ const SIGNALS=[
   {id:'yin-after-high', ic:'🕯️', title:'新高後陰線', span:'', url:'/api/signals/yin-after-high', render:renderYin},
   {id:'paper', ic:'📄', title:'波段模擬', span:'wide', url:'/api/signals/paper', render:renderPaper},
   {id:'resonance', ic:'🔔', title:'策略共振', span:'wide', url:'/api/signals/resonance', render:renderResonance},
+  {id:'weakday', ic:'🩸', title:'日內空方控盤', span:'wide', url:'/api/signals/weakday', render:renderWeakday},
+  {id:'strongday', ic:'🟢', title:'日內多方控盤', span:'wide', url:'/api/signals/strongday', render:renderStrongday},
   {id:'daytrade',ic:'⚡', title:'當沖候選',   span:'', url:'/api/signals/daytrade', render:renderDaytrade, site:'/svc/5400/'},
   {id:'pullback',ic:'📈', title:'回後買候選', span:'', url:'/api/signals/pullback', render:renderPullback, site:'/svc/5960/'},
   {id:'intraday',ic:'🎯', title:'盤中主力訊號', span:'wide', url:'/api/signals/intraday', render:renderIntraday, site:'/svc/5400/', ctrl:'intraday-monitor'},
@@ -1038,6 +1040,114 @@ function renderIntraday(d){
     row.innerHTML=`<span class="badge ${cls}">${s.side}</span>${tkLink(s.name,s.code)}${supportBtn(s.code)}<span class="spacer"></span><span class="mini">信心 ${s.confidence}%</span><span class="mini" style="margin-left:8px">${s.at||''}</span>`;
     box.appendChild(row);
   });
+  return box;
+}
+function renderWeakday(d){
+  if(!d||!d.ok)return el('div','empty',(d&&d.reason)||'無資料');
+  const box=el('div');
+  const cls = d.score>=2 ? 'short' : 'long';
+  const head=el('div','row');
+  const col = d.change<0 ? 'var(--down)' : 'var(--up)';
+  head.innerHTML=`<span class="badge ${cls}">${d.verdict}</span>`
+    +`<span class="mini" style="margin-left:8px">${d.date}${d.stale?'（非即時）':''}</span>`
+    +`<span class="spacer"></span>`
+    +`<span class="num" style="color:${col}">${fmt(d.price)}</span>`
+    +`<span class="mini" style="color:${col}"> ${d.change>0?'+':''}${fmt(d.change)} (${d.change_pct}%)</span>`;
+  box.appendChild(head);
+
+  (d.stages||[]).forEach(st=>{
+    const row=el('div','row');
+    const ic = st.state==='bear' ? '❌' : st.state==='pending' ? '⏳' : '✅';
+    const c  = st.state==='bear' ? 'var(--down)' : st.state==='pending' ? 'var(--muted)' : 'var(--up)';
+    row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${ic} ${st.time}</span>`
+      +`<span style="min-width:110px">${st.label}</span>`
+      +`<span class="spacer"></span><span class="mini">${st.detail}</span>`;
+    box.appendChild(row);
+  });
+
+  if(d.opening){
+    const row=el('div','row');
+    const ic = d.opening.state==='bear' ? '❌' : d.opening.state==='pending' ? '⏳' : '—';
+    const c  = d.opening.state==='bear' ? 'var(--down)' : 'var(--muted)';
+    row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${ic} 09:15</span>`
+      +`<span style="min-width:110px">開盤三連跌</span><span class="spacer"></span>`
+      +`<span class="mini">${d.opening.detail}</span>`;
+    box.appendChild(row);
+  }
+  if(d.leaders&&d.leaders.length){
+    const bear=d.leader_bear||0;
+    const row=el('div','row');
+    const c = bear>=2 ? 'var(--down)' : 'var(--up)';
+    const parts=d.leaders.map(q=>`${q.code} ${fmt(q.price)}${q.state==='bear'?' 破底':''}`).join(' · ');
+    row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${bear>=2?'❌':'✅'} 權值</span>`
+      +`<span style="min-width:110px">權值股同步破底</span><span class="spacer"></span>`
+      +`<span class="mini">${parts}</span>`;
+    box.appendChild(row);
+  }
+
+  const meta=el('div','mini');meta.style.marginTop='8px';
+  meta.textContent=`開盤 ${fmt(d.open)}｜均價線 ${fmt(d.vwap)}｜早盤低 ${fmt(d.early_low)}｜反彈高 ${fmt(d.rebound_high)}`;
+  box.appendChild(meta);
+
+  if(d.volume&&d.volume.down_pct!=null){
+    const v=el('div','mini');
+    v.textContent=`量能：下跌段 ${d.volume.down_pct}%｜上漲段 ${d.volume.up_pct}%（成交金額）`;
+    box.appendChild(v);
+  }
+  return box;
+}
+function renderStrongday(d){
+  if(!d||!d.ok)return el('div','empty',(d&&d.reason)||'無資料');
+  const box=el('div');
+  const cls = d.score>=2 ? 'long' : 'short';
+  const head=el('div','row');
+  const col = d.change<0 ? 'var(--down)' : 'var(--up)';
+  head.innerHTML=`<span class="badge ${cls}">${d.verdict}</span>`
+    +`<span class="mini" style="margin-left:8px">${d.date}${d.stale?'（非即時）':''}</span>`
+    +`<span class="spacer"></span>`
+    +`<span class="num" style="color:${col}">${fmt(d.price)}</span>`
+    +`<span class="mini" style="color:${col}"> ${d.change>0?'+':''}${fmt(d.change)} (${d.change_pct}%)</span>`;
+  box.appendChild(head);
+
+  (d.stages||[]).forEach(st=>{
+    const row=el('div','row');
+    const ic = st.state==='bull' ? '✅' : st.state==='pending' ? '⏳' : '—';
+    const c  = st.state==='bull' ? 'var(--up)' : st.state==='pending' ? 'var(--muted)' : 'var(--muted)';
+    row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${ic} ${st.time}</span>`
+      +`<span style="min-width:110px">${st.label}</span>`
+      +`<span class="spacer"></span><span class="mini">${st.detail}</span>`;
+    box.appendChild(row);
+  });
+
+  if(d.opening){
+    const row=el('div','row');
+    const ic = d.opening.state==='bull' ? '✅' : d.opening.state==='pending' ? '⏳' : '—';
+    const c  = d.opening.state==='bull' ? 'var(--up)' : 'var(--muted)';
+    row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${ic} 09:15</span>`
+      +`<span style="min-width:110px">開盤三連漲</span><span class="spacer"></span>`
+      +`<span class="mini">${d.opening.detail}</span>`;
+    box.appendChild(row);
+  }
+  if(d.leaders&&d.leaders.length){
+    const bull=d.leader_bull||0;
+    const row=el('div','row');
+    const c = bull>=2 ? 'var(--up)' : 'var(--muted)';
+    const parts=d.leaders.map(q=>`${q.code} ${fmt(q.price)}${q.state==='bull'?' 創高':''}`).join(' · ');
+    row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${bull>=2?'✅':'—'} 權值</span>`
+      +`<span style="min-width:110px">權值股同步創高</span><span class="spacer"></span>`
+      +`<span class="mini">${parts}</span>`;
+    box.appendChild(row);
+  }
+
+  const meta=el('div','mini');meta.style.marginTop='8px';
+  meta.textContent=`開盤 ${fmt(d.open)}｜均價線 ${fmt(d.vwap)}｜早盤高 ${fmt(d.early_high)}｜回檔低 ${fmt(d.pullback_low)}`;
+  box.appendChild(meta);
+
+  if(d.volume&&d.volume.up_pct!=null){
+    const v=el('div','mini');
+    v.textContent=`量能：上漲段 ${d.volume.up_pct}%｜下跌段 ${d.volume.down_pct}%（成交金額）`;
+    box.appendChild(v);
+  }
   return box;
 }
 function renderVshape(d){
