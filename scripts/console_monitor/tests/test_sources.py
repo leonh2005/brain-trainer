@@ -79,7 +79,9 @@ def test_parse_ptt_search_uses_article_code_as_posted_time():
 <div class="title"><a href="/bbs/Gamesale/M.1795276800.A.DEF.html">[售] PS5 Pro 12000</a></div>
 <div class="title"><a href="/bbs/Gamesale/M.1795276800.A.GHI.html">[徵] PS5 Pro 20000</a></div>'''
     items = cm_sources.parse_ptt_search(html, "Gamesale", "ps5_pro")
-    assert len(items) == 1
+    # 解析層只負責抓標題與價格，價格門檻由 fetch_ptt 過濾（內文價格要另外抓）
+    assert len(items) == 2
+    assert {i["price"] for i in items} == {19000, 12000}
     assert items[0]["uid"] == "ptt|Gamesale|M.1795276800.A.ABC"
     assert items[0]["posted_ts"] == CUTOFF
     assert items[0]["price"] == 19000

@@ -14,6 +14,7 @@ from pathlib import Path
 from cm_config import CONSOLES, TPE, is_after_cutoff, validate_cutoff
 from cm_notify import send
 from cm_compare_sites import fetch_biggo, fetch_feebee, fetch_yahoo
+from cm_mobile01 import fetch_mobile01
 from cm_sources import fetch_carousell, fetch_ptt, fetch_ruten
 from cm_state import (
     load_state,
@@ -34,6 +35,7 @@ LOG_FILE = BASE.parent / "logs" / "console_monitor.log"
 SOURCES = {
     "ruten": fetch_ruten, "ptt": fetch_ptt, "carousell": fetch_carousell,
     "feebee": fetch_feebee, "biggo": fetch_biggo, "yahoo": fetch_yahoo,
+    "mobile01": fetch_mobile01,
 }
 STALE_GAP = 2 * 3600 + 600
 MAX_SEND_PER_RUN = 30

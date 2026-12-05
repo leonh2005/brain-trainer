@@ -8,7 +8,7 @@ def test_init_baseline_creates_empty_state_when_source_has_no_items(tmp_path, mo
     monkeypatch.setattr(cm_monitor, "STATE_DIR", tmp_path / "state")
     monkeypatch.setattr(cm_monitor, "CURRENT_FILE", tmp_path / "current.json")
     monkeypatch.setattr(cm_monitor, "LOG_FILE", tmp_path / "monitor.log")
-    monkeypatch.setattr(cm_monitor, "collect_source", lambda source: [])
+    monkeypatch.setattr(cm_monitor, "collect_source", lambda source: ([], False))
 
     args = argparse.Namespace(dry_run=False, only="ptt", init_baseline=True, backfill_cutoff=False)
     cm_monitor.run(args)
@@ -22,7 +22,7 @@ def test_normal_zero_result_does_not_write_state(tmp_path, monkeypatch):
     monkeypatch.setattr(cm_monitor, "STATE_DIR", tmp_path / "state")
     monkeypatch.setattr(cm_monitor, "CURRENT_FILE", tmp_path / "current.json")
     monkeypatch.setattr(cm_monitor, "LOG_FILE", tmp_path / "monitor.log")
-    monkeypatch.setattr(cm_monitor, "collect_source", lambda source: [])
+    monkeypatch.setattr(cm_monitor, "collect_source", lambda source: ([], False))
 
     args = argparse.Namespace(dry_run=False, only="ptt", init_baseline=False, backfill_cutoff=False)
     cm_monitor.run(args)
@@ -42,7 +42,7 @@ def test_backfill_after_stale_state_still_notifies(tmp_path, monkeypatch):
 
     item = {"uid": "ruten|xsx|1", "name": "Xbox Series X 1TB", "price": 15000,
             "posted_ts": 1795277000, "source": "ruten", "console": "xsx", "hints": [], "url": "u"}
-    monkeypatch.setattr(cm_monitor, "collect_source", lambda source: [item])
+    monkeypatch.setattr(cm_monitor, "collect_source", lambda source: ([item], False))
     sent = []
     monkeypatch.setattr(cm_monitor, "send", lambda item, dry_run: sent.append(item) or {"status": "delivered", "message_id": 1})
 
@@ -59,5 +59,6 @@ def test_collect_source_keeps_successful_console_when_other_fails(tmp_path, monk
 
     monkeypatch.setattr(cm_monitor, "LOG_FILE", tmp_path / "monitor.log")
     monkeypatch.setattr(cm_monitor, "SOURCES", {"ruten": fake_fetch})
-    items = cm_monitor.collect_source("ruten")
+    items, had_error = cm_monitor.collect_source("ruten")
     assert [i["uid"] for i in items] == ["ruten|xsx|1"]
+    assert had_error is True

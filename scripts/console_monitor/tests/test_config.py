@@ -19,7 +19,8 @@ def test_cutoff_constant_matches_taipei_midnight():
 
 def test_both_consoles_have_independent_price_floors():
     assert cm_config.CONSOLES["ps5_pro"]["price_min"] == 18000
-    assert cm_config.CONSOLES["xsx"]["price_min"] == 10000
+    # 2026-12 下調到 8000：裸機（無手把/無盒）行情 8,000–10,500，配件由 compat/positive 規則擋
+    assert cm_config.CONSOLES["xsx"]["price_min"] == 8000
 
 
 def test_read_token_does_not_require_file_at_import_time(tmp_path, monkeypatch):

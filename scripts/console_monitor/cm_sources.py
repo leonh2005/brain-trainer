@@ -72,7 +72,12 @@ def apply_excludes(text: str, key: str) -> bool:
         scrubbed = scrubbed.replace(phrase, "")
     if any(word in scrubbed for word in cfg["exclude"]):
         return False
-    if any(word in scrubbed.lower() for word in cfg["ambiguous"]):
+    lowered = scrubbed.lower()
+    # 配件標題常寫「支援 Xbox Series X / 適用 PS5 Pro」，沒有主機字樣就不是主機
+    if any(word in scrubbed for word in cfg.get("compat", ())):
+        if not any(word in lowered for word in cfg.get("positive", ())):
+            return False
+    if any(word in lowered for word in cfg["ambiguous"]):
         return False
     return True
 
@@ -158,7 +163,8 @@ def rel_time_to_ts(text: str, now_ts: int) -> int | None:
     if not text:
         return None
     lowered = text.strip().lower()
-    if any(word in lowered for word in ("週前", "星期前", "月前", "yesterday", "weeks ago")):
+    if any(word in lowered for word in ("週前", "星期前", "月前", "yesterday", "weeks ago",
+                                        "剛剛", "just now")):
         return None
     if lowered in ("今天", "today"):
         return now_ts
@@ -175,6 +181,8 @@ def rel_time_to_ts(text: str, now_ts: int) -> int | None:
         seconds = 86400
     else:
         seconds = 3600
+    if amount * seconds > 86400:  # 超過一天視為舊刊登，不通知
+        return None
     return now_ts - amount * seconds
 
 
