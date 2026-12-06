@@ -13,6 +13,7 @@ import os
 import re
 import shutil
 import sqlite3
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -137,8 +138,25 @@ def fetch_saved_posts(cookies: dict) -> list[dict]:
             for k, v in cookies.items()
         ])
         page = ctx.new_page()
-        page.goto("https://www.threads.com/saved", timeout=20000)
-        page.wait_for_timeout(3000)
+        # 2026-12-06 修：原本 wait_until 預設 "load"，Threads 的追蹤器常讓整頁 load 超過 20 秒
+        # → 每天 08:00 都逾時。改成 domcontentloaded，並用貼文連結當載入完成的訊號。
+        last_err = None
+        for attempt in range(3):
+            try:
+                page.goto("https://www.threads.com/saved", timeout=45000,
+                          wait_until="domcontentloaded")
+                break
+            except Exception as exc:
+                last_err = exc
+                if attempt == 2:
+                    raise
+                time.sleep(5)
+        if "/login" in page.url:
+            raise RuntimeError(f"Threads 需要重新登入（目前導向 {page.url}）")
+        try:
+            page.wait_for_selector('a[href*="/post/"]', timeout=15000)
+        except Exception:
+            page.wait_for_timeout(3000)
 
         # 用貼文永久連結（/@user/post/shortcode）當錨點，往上找最近的內文區塊，
         # 一則貼文只取一筆（避免同貼文裡的引用/連結預覽文字被當成獨立項目重複計算）

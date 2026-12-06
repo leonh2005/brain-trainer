@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05 14:00",
+  "generated_at": "2026-12-06 07:00",
   "count": 5,
   "threshold": 6,
   "cells": [
@@ -11,7 +11,7 @@
     {
       "name": "F&G",
       "triggered": true,
-      "detail": "39.8（<45 恐慌）"
+      "detail": "39.9（<45 恐慌）"
     },
     {
       "name": "CAPE",
@@ -41,7 +41,7 @@
     {
       "name": "美銀牛熊",
       "triggered": false,
-      "detail": "7.1（36 天前，已過期）"
+      "detail": "7.1（37 天前，已過期）"
     },
     {
       "name": "巴菲特現金",
