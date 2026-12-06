@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-06 03:00:31",
-  "since": "2026-12-05 03:00:00",
+  "scanned_at": "2026-12-07 03:00:34",
+  "since": "2026-12-06 03:00:01",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -28,9 +28,9 @@
     },
     "財經新聞分析": {
       "exists": true,
-      "errors": 7,
-      "last_error": "Traceback (most recent call last):",
-      "fix": "尚無對應建議，需人工判斷"
+      "errors": 0,
+      "last_error": null,
+      "fix": null
     },
     "川普監測": {
       "exists": true,
@@ -46,9 +46,9 @@
     },
     "持倉新聞(美股)": {
       "exists": true,
-      "errors": 0,
-      "last_error": null,
-      "fix": null
+      "errors": 1,
+      "last_error": "2026-12-06 21:00:15,972 WARNING AMZN 分析失敗，換下一個模型：gemini-2.5-flash-lite: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently e",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "HolaQuant": {
       "exists": true,
