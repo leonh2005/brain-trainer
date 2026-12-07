@@ -46,6 +46,13 @@ dl sfumato-ai/MiniMax-H3-INT4 text_encoders/qwen3vl_32b_minimax_h3_int4.safetens
 dl Comfy-Org/MiniMax-H3 vae/minimax_h3_video_vae_int8_convrot.safetensors "$TELA_MODELS/vae"
 dl Comfy-Org/MiniMax-H3 vae/minimax_h3_audio_vae_fp32.safetensors "$TELA_MODELS/vae"
 
+# 換人（可選）：WITH_SWAP=1 bash setup_pod.sh  → 多 13.8 GB
+if [ "${WITH_SWAP:-0}" = "1" ]; then
+  echo "=== 加下換人權重 ==="
+  dl sfumato-ai/MiniMax-H3-INT4 dit/minimax-h3-ref2va-int4.safetensors "$TELA_MODELS/diffusion_models"
+  dl Comfy-Org/MiniMax-H3 loras/pika_h3_flex_ref2va_v1_bf16.safetensors "$TELA_MODELS/loras"
+fi
+
 echo "=== [4/4] 檢查 ==="
 du -sh "$TELA_MODELS"/* 2>/dev/null
 tela doctor || echo "(tela doctor 有警告，先看上面的輸出)"
