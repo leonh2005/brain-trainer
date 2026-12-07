@@ -23,7 +23,9 @@ PROMPT = os.environ.get(
     "PROMPT",
     "1980s anime cel animation, a teenage girl smiling at the camera, "
     "soft cinematic light, film grain, cel shading, flat colors")
-NEG = "blurry, low quality, distorted face, static, watermark"
+NEG = os.environ.get(
+    "NEG",
+    "blurry, low quality, distorted face, deformed mouth, extra fingers, static, watermark, text")
 
 COMFY = "/content/ComfyUI"
 
