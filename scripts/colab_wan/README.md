@@ -42,9 +42,41 @@ bash ~/CCProject/scripts/colab_wan/run_wan_colab.sh
 成功時 log 出現 `connect clicked` → `connected at Ns` → `run all clicked`。
 若跳「Cannot connect to GPU backend / usage limits」→ 當天額度用完。
 
+## 2026-12-07 實測結果（Colab T4 跑成功）
+| 設定 | 生成時間 | VRAM 峰值 | 產出 |
+|---|---|---|---|
+| 576×320、25 帧（1.56 秒） | 151 秒 | 9,261 MiB | `out/wan22_t4_00001_.webm` 222 KB |
+| **832×480、49 帧（3.06 秒）** | **255 秒** | 7,149 MiB | `out/wan22_480p_00001_.webm` 319 KB |
+
+- 額度：早上 10:00 已重置，`colab new -s wan-t4 --gpu T4` 直接 READY
+- 每支新 session 要重下 8.5 GB（session 停止後 /content 會清空）→ 約 2–3 分鐘
+- 同一 session 內第二支起只要 4–4.5 分鐘／支
+- 畫質：832×480 已可當分鏡預覽；抽格 24 與 45 比對，角色一致、無閃爍碎裂
+
+### 踩到的兩個坑（已修進 `wan22_comfy_t4.py`）
+1. **VAE 檔名**：`hf_hub_download` 會保留 repo 子目錄 → ComfyUI 只認得 `VAE/Wan2.2_VAE.safetensors`，
+   送出時報 `value_not_in_list`。修法：下載後搬到 `models/vae/wan2.2_vae.safetensors`，
+   並從 `/object_info` 動態挑檔名。
+2. **protobuf 版本**：Colab 內建 6.33.6，sentencepiece 的 gencode 是 7.36.1 →
+   `CLIPLoaderGGUF` 載入 umt5 時 `VersionError`。修法：`pip install -U "protobuf>=7.36.1"`。
+
+### 參數化（2026-12-07 加）
+```bash
+colab exec -s wan-t4 --timeout 0 \
+  --env W=832 --env H=480 --env N=49 --env PREFIX=wan22_480p \
+  -f wan22_comfy_t4.py
+```
+可用 `W` / `H` / `N` / `STEPS` / `PROMPT` / `PREFIX`。`N` 必須是 4n+1。
+
+### 踩到的兩個坑（已修進 `wan22_comfy_t4.py`）
+1. **VAE 檔名**：`hf_hub_download` 會保留 repo 子目錄 → ComfyUI 只認得 `VAE/Wan2.2_VAE.safetensors`，
+   送出時報 `value_not_in_list`。修法：下載後搬到 `models/vae/wan2.2_vae.safetensors`，
+   並從 `/object_info` 動態挑檔名。
+2. **protobuf 版本**：Colab 內建 6.33.6，sentencepiece 的 gencode 是 7.36.1 →
+   `CLIPLoaderGGUF` 載入 umt5 時 `VersionError`。修法：`pip install -U "protobuf>=7.36.1"`。
+
 ## 已知事實（2026-12-06 實測）
-- Colab 免費 runtime：T4，VRAM 15 GB，系統 RAM **13.6 GB**，runtime 上限約 40 分鐘（compute units = 0）
-- `Wan-AI/Wan2.2-TI2V-5B` 是原版格式，**沒有 model_index.json**，diffusers 載入會 404
+- Colab 免費 runtime：T4，VRAM 15 GB，系統 RAM **13.6 GB**，runtime 上限約 40 分鐘（compute units = 0）- `Wan-AI/Wan2.2-TI2V-5B` 是原版格式，**沒有 model_index.json**，diffusers 載入會 404
 - diffusers 格式是 `Wan-AI/Wan2.2-TI2V-5B-Diffusers`，但權重 fp32 共 **34.2 GB**，T4 的 RAM/VRAM 都放不下 → 才改用 GGUF Q4 + ComfyUI
 - ComfyUI 官方範例 workflow：`comfyanonymous/ComfyUI_examples/wan22/text_to_video_wan22_5B.json`
   （節點：UNETLoader→ModelSamplingSD3(shift 8)→KSampler(uni_pc, cfg 5)→VAEDecode→SaveWEBM；latent 用 `Wan22ImageToVideoLatent`）
