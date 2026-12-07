@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-07 03:00:34",
-  "since": "2026-12-06 03:00:01",
+  "scanned_at": "2026-12-08 03:00:34",
+  "since": "2026-12-07 03:00:00",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -28,9 +28,9 @@
     },
     "財經新聞分析": {
       "exists": true,
-      "errors": 0,
-      "last_error": null,
-      "fix": null
+      "errors": 1,
+      "last_error": "2026-12-08 00:36:42,561 [WARNING] fetcher.rss_fetcher: RSS fetch failed for https://news.cnyes.com/rss/v1/news/category/tw_stock: [Errno 54] Connection reset by peer",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "川普監測": {
       "exists": true,
@@ -46,8 +46,8 @@
     },
     "持倉新聞(美股)": {
       "exists": true,
-      "errors": 1,
-      "last_error": "2026-12-06 21:00:15,972 WARNING AMZN 分析失敗，換下一個模型：gemini-2.5-flash-lite: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently e",
+      "errors": 2,
+      "last_error": "2026-12-07 21:00:12,975 WARNING NVDA 分析失敗，換下一個模型：gemini-3.1-flash-lite: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently e",
       "fix": "尚無對應建議，需人工判斷"
     },
     "HolaQuant": {
