@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-09 03:00:36",
-  "since": "2026-12-08 03:00:01",
+  "scanned_at": "2026-12-10 03:00:34",
+  "since": "2026-12-09 03:00:01",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -40,15 +40,15 @@
     },
     "持倉新聞(台股)": {
       "exists": true,
-      "errors": 7,
-      "last_error": "2026-12-08 08:31:07,854 WARNING 2327 分析失敗，換下一個模型：gemini-2.5-flash-lite: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently e",
-      "fix": "尚無對應建議，需人工判斷"
-    },
-    "持倉新聞(美股)": {
-      "exists": true,
       "errors": 0,
       "last_error": null,
       "fix": null
+    },
+    "持倉新聞(美股)": {
+      "exists": true,
+      "errors": 15,
+      "last_error": "2026-12-09 21:02:39,554 WARNING GOLD 分析失敗，換下一個模型：gemini-3.1-flash-lite: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently e",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "HolaQuant": {
       "exists": true,
@@ -88,9 +88,9 @@
     },
     "盤中監控": {
       "exists": true,
-      "errors": 0,
-      "last_error": null,
-      "fix": null
+      "errors": 2,
+      "last_error": "[vshape] 6147 long C 推播失敗（已暫存，下一輪補送）",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "蝦皮軟纖監測": {
       "exists": true,

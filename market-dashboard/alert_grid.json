@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-09 14:01",
+  "generated_at": "2026-12-10 07:00",
   "count": 5,
   "threshold": 6,
   "cells": [
     {
       "name": "VIX",
       "triggered": true,
-      "detail": "21.82（>20 警戒）"
+      "detail": "20.72（>20 警戒）"
     },
     {
       "name": "F&G",
       "triggered": true,
-      "detail": "30.6（<45 恐慌）"
+      "detail": "28.8（<45 恐慌）"
     },
     {
       "name": "CAPE",
@@ -21,7 +21,7 @@
     {
       "name": "S&P vs 200MA",
       "triggered": true,
-      "detail": "-1.54%"
+      "detail": "-1.55%"
     },
     {
       "name": "台股 vs 200MA",
@@ -31,17 +31,17 @@
     {
       "name": "M1B比",
       "triggered": false,
-      "detail": "2.05%（>7% 偏熱）"
+      "detail": "1.84%（>7% 偏熱）"
     },
     {
       "name": "融資市值比",
       "triggered": false,
-      "detail": "0.316%（>0.35%）"
+      "detail": "0.318%（>0.35%）"
     },
     {
       "name": "美銀牛熊",
       "triggered": false,
-      "detail": "7.1（40 天前，已過期）"
+      "detail": "6.5"
     },
     {
       "name": "巴菲特現金",
