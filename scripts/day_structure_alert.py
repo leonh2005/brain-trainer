@@ -147,6 +147,11 @@ def main() -> int:
             log(f"{side} 讀取失敗：{res.get('error')}")
             continue
         data = res["data"]
+        # 2026-12-10：每次執行都記一行心跳，用來判斷「沒發通知」是
+        # ① 資料不是今天（is_today=False，證交所當日 5 分資料還沒出）
+        # ② 有跑但當下沒有訊號（score 不足）
+        log(f"run {side} date={data.get('date')} is_today={data.get('is_today')} "
+            f"verdict={data.get('verdict')} score={data.get('score')} now={data.get('now_hm')}")
         if not data.get("is_today") and not dry:
             continue
         check(side, data, state, dry)

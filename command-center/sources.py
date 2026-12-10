@@ -1370,8 +1370,10 @@ def _weakday_data():
     stages = []
     if m.get('p930') and live_or_closed:
         bear = m['p930'] < open_px * (1 - tol)
+        _d = (m['p930'] / open_px - 1) * 100
         stages.append({'time': '09:30', 'label': '開盤價', 'state': 'bear' if bear else 'neutral',
-                       'detail': f"09:30 {m['p930']:,.0f} {'<' if bear else '≥'} 開盤 {open_px:,.0f}"})
+                       'detail': f"09:30 {m['p930']:,.0f} {'跌破' if bear else '未跌破'} 開盤 {open_px:,.0f}"
+                                 f"（{_d:+.2f}%，門檻 -{tol*100:.2f}%）"})
     else:
         stages.append({'time': '09:30', 'label': '開盤價', 'state': 'pending', 'detail': '尚未到 09:30'})
 
@@ -1421,8 +1423,10 @@ def _strongday_data():
     stages = []
     if m.get('p930') and (m['now_hm'] >= '09:30:00' or not m['is_today']):
         bull = m['p930'] > open_px * (1 + tol)
+        _d = (m['p930'] / open_px - 1) * 100
         stages.append({'time': '09:30', 'label': '開盤價', 'state': 'bull' if bull else 'neutral',
-                       'detail': f"09:30 {m['p930']:,.0f} {'>' if bull else '≤'} 開盤 {open_px:,.0f}"})
+                       'detail': f"09:30 {m['p930']:,.0f} {'站上' if bull else '未站上'} 開盤 {open_px:,.0f}"
+                                 f"（{_d:+.2f}%，門檻 +{tol*100:.2f}%）"})
     else:
         stages.append({'time': '09:30', 'label': '開盤價', 'state': 'pending', 'detail': '尚未到 09:30'})
 
