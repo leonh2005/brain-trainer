@@ -22,6 +22,34 @@ CACHE_TTL = 30
 _cache: dict = {"data": None, "ts": 0.0}
 
 
+
+
+def _taiex_now():
+    """目前加權指數（走 shioaji-gateway IX0001）。抓不到回 None，卡片就不顯示點位。"""
+    try:
+        import json as _json
+        import urllib.request as _url
+        u = "http://localhost:5455/daily_ohlcv?code=IX0001&days=2"
+        with _url.urlopen(u, timeout=15) as r:
+            bars = _json.loads(r.read()).get("bars") or []
+        if bars and bars[-1].get("close"):
+            return float(bars[-1]["close"])
+    except Exception:
+        return None
+    return None
+
+
+def _loan_age_days(cfg: dict):
+    """借款數字距今幾天（None=沒記錄）。超過 14 天卡片會標紅提醒重填。"""
+    raw = cfg.get("loan_updated_at")
+    if not raw:
+        return None
+    try:
+        return (date.today() - date.fromisoformat(str(raw))).days
+    except ValueError:
+        return None
+
+
 def build_status() -> dict:
     cfg: dict = {}
     if hg.CONFIG.exists():
@@ -95,10 +123,17 @@ def build_status() -> dict:
             "value": pledge.get("value", 0),
             "loan": float(cfg.get("loan_amount", 0) or 0),
             "credit_limit": float(cfg.get("credit_limit", 0) or 0),
+            "loan_updated_at": cfg.get("loan_updated_at"),
             "ratio": pledge.get("ratio"),
             "worst_ratio": pledge.get("worst_ratio"),
             "call_pct": pledge.get("call_pct", 130),
             "missing": pledge.get("missing", []),
+            # 2026-12-11：分母（借款）只能手動更新，補兩個提示避免用舊數字誤判
+            "drop_to_call_pct": (round((1 - pledge["call_pct"] / pledge["ratio"]) * 100, 1)
+                                 if pledge.get("ratio") else None),
+            "loan_age_days": _loan_age_days(cfg),
+            "taiex": _taiex_now(),
+            "stress_drop_pct": round(hg.STRESS_DROP * 100, 1),
         },
         "positions": rows,
         "totals": {"market_value": total_value, "pnl": total_pnl},
@@ -275,7 +310,16 @@ function render(d) {
     ratioEl.style.color = colorFor(p.ratio, p.call_pct);
     barEl.style.width = Math.min(100, p.ratio / 3) + '%';
     barEl.style.background = colorFor(p.ratio, p.call_pct);
-    hintEl.textContent = `借款 ${fmt(p.loan)} ／ 擔保品 ${fmt(p.value)} ／ 追繳線 ${p.call_pct}%`;
+    const unused = (p.credit_limit || 0) - (p.loan || 0);
+    const staleLoan = (p.loan_age_days != null && p.loan_age_days > 14);
+    hintEl.innerHTML = `借款 ${fmt(p.loan)}`
+      + (p.loan_updated_at ? `（更新 ${p.loan_updated_at}）` : '（未記錄更新日）')
+      + ` ／ 未動用 ${fmt(unused)} ／ 擔保品 ${fmt(p.value)} ／ 追繳線 ${p.call_pct}%`
+      + (p.drop_to_call_pct != null ? `<br>擔保品再跌 <b>${p.drop_to_call_pct}%</b> 觸及追繳線`
+          + (p.taiex ? `（約加權指數 <b>${fmt(Math.round(p.taiex * (1 - p.drop_to_call_pct / 100)))}</b> 點）` : '')
+          + (p.taiex ? `<span class="mini" style="opacity:.6"> · 以 β=1 估算</span>` : '')
+        : '')
+      + (staleLoan ? `<br><span style="color:var(--down)">⚠️ 借款數字已 ${p.loan_age_days} 天未更新，請重新確認</span>` : '');
   } else if (p.status === 'missing') {
     ratioEl.textContent = '缺價';
     ratioEl.style.color = 'var(--warn)';
@@ -298,7 +342,10 @@ function render(d) {
     if (p.credit_limit > p.loan) {
       extra = ` ／ 借滿 ${fmt(p.credit_limit)} 時 ${fmt(p.value / p.credit_limit * 100)}%`;
     }
-    worstHint.textContent = (p.worst_ratio < p.call_pct ? '會跌破追繳線' : '仍高於追繳線') + extra;
+    worstHint.innerHTML = (p.worst_ratio < p.call_pct ? '會跌破追繳線' : '仍高於追繳線') + extra
+      + (p.taiex && p.stress_drop_pct != null
+          ? `<br>情境：跌 ${p.stress_drop_pct}%（約加權指數 <b>${fmt(Math.round(p.taiex * (1 - p.stress_drop_pct / 100)))}</b> 點）`
+          : '');
   } else {
     worstEl.textContent = '--';
     worstBar.style.width = '0';

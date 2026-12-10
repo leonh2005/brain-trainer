@@ -1,13 +1,26 @@
 {
   "_note": "loan_amount=已動用借款；credit_limit=可貸額度；maintenance_call_pct=追繳線；pledged=質押部位（股）",
-  "loan_amount": 831000,
+  "loan_amount": 1031000,
   "credit_limit": 1258193,
   "maintenance_call_pct": 130,
   "pledged": [
-    {"code": "00635U", "quantity": 3000},
-    {"code": "009805", "quantity": 6000},
-    {"code": "0050", "quantity": 16000},
-    {"code": "1101", "quantity": 18000}
+    {
+      "code": "00635U",
+      "quantity": 3000
+    },
+    {
+      "code": "009805",
+      "quantity": 6000
+    },
+    {
+      "code": "0050",
+      "quantity": 16000
+    },
+    {
+      "code": "1101",
+      "quantity": 18000
+    }
   ],
-  "holdings": []
+  "holdings": [],
+  "loan_updated_at": "2026-12-10"
 }
