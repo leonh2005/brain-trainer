@@ -1184,6 +1184,150 @@ def _leader_quotes():
     _cache['leaders'] = (key[1], out)
     return out
 
+
+def _gateway_structure(today):
+    """用 shioaji-gateway（IX0001 加權指數 1 分 K）組出與 _market_structure 相同的結構。
+
+    2026-12-10：證交所 5 分鐘資料盤中常常還沒就緒（is_today=False），
+    日內控盤檢查因此整天被跳過、從未推播。盤中改用 shioaji 即時 1 分 K。
+    """
+    try:
+        d = _proxy('http://localhost:5455/intraday?code=IX0001', timeout=20, ttl=30)
+    except Exception:
+        return None
+    pts = (d or {}).get('points') or []
+    if len(pts) < 3:
+        return None
+
+    bars_d = []
+    try:
+        bars_d = (_proxy('http://localhost:5455/daily_ohlcv?code=IX0001&days=5',
+                         timeout=20, ttl=300).get('bars') or [])
+    except Exception:
+        pass
+    today_str = today.strftime('%Y-%m-%d')
+    open_px = next((b.get('open') for b in bars_d if b.get('date') == today_str), None)
+    prev_close = next((b.get('close') for b in reversed(bars_d)
+                       if b.get('date') != today_str and b.get('close')), None)
+
+    vols = [(p['t'] + ':00', float(p.get('volume') or 0), float(p['price']),
+             float(p.get('high') or p['price']), float(p.get('low') or p['price']))
+            for p in pts if p.get('price')]
+    if not vols:
+        return None
+    px = [(t, price) for t, _v, price, _h, _l in vols]
+    open_px = open_px or px[0][1]
+    prev_close = prev_close or px[0][1]
+
+    vwap = {}
+    s_pv = s_v = 0.0
+    for t, v, price, _h, _l in vols:
+        if v <= 0:
+            continue
+        s_pv += price * v
+        s_v += v
+        vwap[t] = s_pv / s_v
+
+    def val_at(ts):
+        got = None
+        for t, p in px:
+            if t <= ts:
+                got = p
+            else:
+                break
+        return got
+
+    def vwap_at(ts):
+        got = None
+        for t, v in vwap.items():
+            if t <= ts:
+                got = v
+            else:
+                break
+        return got
+
+    last_t, last_px = px[-1]
+    high = max(p for _t, p in px)
+    low = min(p for _t, p in px)
+    early = [p for t, p in px if t <= '10:30:00']
+    early_low = min(early) if early else low
+    early_high = max(early) if early else high
+    after = [p for t, p in px if t > '10:30:00']
+    rebound_high = max(after) if after else None
+    pullback_low = min(after) if after else None
+
+    # 量能方向：以相鄰分鐘的價格變化分配成交量（近似）
+    down_v = up_v = 0.0
+    prev_p = None
+    for _t, v, price, _h, _l in vols:
+        if prev_p is not None and v > 0:
+            if price < prev_p:
+                down_v += v
+            elif price > prev_p:
+                up_v += v
+        prev_p = price
+    vol_total = down_v + up_v
+
+    # 開盤三根 5 分 K（由 1 分 K 聚合）
+    bars = []
+    for start, end in (('09:00:00', '09:05:00'), ('09:05:00', '09:10:00'), ('09:10:00', '09:15:00')):
+        seg = [(t, price, h, l) for t, _v, price, h, l in vols if start < t <= end]
+        if not seg:
+            continue
+        bars.append({'open': seg[0][1], 'close': seg[-1][1],
+                     'low': min(x[3] for x in seg), 'high': max(x[2] for x in seg)})
+
+    try:
+        leaders = []
+        for q in _leader_quotes():
+            if q['price'] is None or q['open'] is None or q['low'] is None:
+                continue
+            at_low = q['price'] <= q['low'] * 1.003
+            below_open = q['price'] < q['open']
+            leaders.append({**q, 'state': 'bear' if (at_low and below_open) else 'neutral'})
+    except Exception:
+        leaders = []
+
+    now = datetime.now().astimezone()
+    p930, p1030, v1030 = val_at('09:30:00'), val_at('10:30:00'), vwap_at('10:30:00')
+    return {
+        'ok': True,
+        'date': today_str,
+        'is_today': True,
+        'stale': False,
+        'source': 'shioaji',
+        'now_hm': now.strftime('%H:%M:%S'),
+        'as_of': last_t,
+        'prev_close': round(prev_close, 2),
+        'open': round(open_px, 2),
+        'price': round(last_px, 2),
+        'change': round(last_px - prev_close, 2),
+        'change_pct': round((last_px / prev_close - 1) * 100, 2) if prev_close else None,
+        'vwap': round(vwap.get(last_t) or 0, 2) or None,
+        'p930': round(p930, 2) if p930 else None,
+        'p1030': round(p1030, 2) if p1030 else None,
+        'v1030': round(v1030, 2) if v1030 else None,
+        'p1230': round(val_at('12:30:00'), 2) if val_at('12:30:00') else None,
+        'early_low': round(early_low, 2),
+        'early_high': round(early_high, 2),
+        'rebound_high': round(rebound_high, 2) if rebound_high else None,
+        'pullback_low': round(pullback_low, 2) if pullback_low else None,
+        'high': round(high, 2),
+        'low': round(low, 2),
+        'volume': {
+            'down_pct': round(down_v / vol_total * 100) if vol_total else None,
+            'up_pct': round(up_v / vol_total * 100) if vol_total else None,
+        },
+        'opening_bars': [{'open': round(b['open'], 1), 'close': round(b['close'], 1),
+                          'low': round(b['low'], 1), 'high': round(b['high'], 1)} for b in bars],
+        'opening_bear': (len(bars) == 3 and all(b['close'] < b['open'] for b in bars)
+                         and bars[1]['low'] < bars[0]['low'] and bars[2]['low'] < bars[1]['low']),
+        'opening_bull': (len(bars) == 3 and all(b['close'] > b['open'] for b in bars)
+                         and bars[1]['high'] > bars[0]['high'] and bars[2]['high'] > bars[1]['high']),
+        'leaders': leaders,
+    }
+
+
 def _market_structure():
     """盤中結構共用資料：指數路徑、均價線、早盤高低、反彈/回檔、量能、權值股。"""
     today = datetime.now().astimezone().date()
@@ -1202,7 +1346,15 @@ def _market_structure():
             used = d
             break
     if not idx_rows:
-        return {'ok': False, 'stale': True, 'reason': '抓不到證交所 5 秒指數資料', 'stages': []}
+        gw = _gateway_structure(today)
+        return gw if gw else {'ok': False, 'stale': True,
+                              'reason': '抓不到證交所 5 秒指數資料', 'stages': []}
+
+    # 盤中證交所資料常還是上一個交易日 → 改用 shioaji 即時 1 分 K
+    if used != today:
+        gw = _gateway_structure(today)
+        if gw:
+            return gw
 
     px = [(r[0], _w_num(r[1])) for r in idx_rows if _w_num(r[1]) is not None]
     amt = [(r[0], _w_num(r[7]) or 0.0, _w_num(r[6]) or 0.0) for r in vol_rows]

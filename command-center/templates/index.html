@@ -1057,8 +1057,9 @@ function renderWeakday(d){
 
   (d.stages||[]).forEach(st=>{
     const row=el('div','row');
-    const ic = st.state==='bear' ? '❌' : st.state==='pending' ? '⏳' : '✅';
-    const c  = st.state==='bear' ? 'var(--down)' : st.state==='pending' ? 'var(--muted)' : 'var(--up)';
+    // 2026-12-10：統一規則 —— ✅ 條件成立、❌ 未成立、⏳ 還沒到檢查時間（不分多方空方）
+    const ic = st.state==='bear' ? '✅' : st.state==='pending' ? '⏳' : '❌';
+    const c  = st.state==='bear' ? 'var(--up)' : st.state==='pending' ? 'var(--muted)' : 'var(--down)';
     row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${ic} ${st.time}</span>`
       +`<span style="min-width:110px">${st.label}</span>`
       +`<span class="spacer"></span><span class="mini">${st.detail}</span>`;
@@ -1067,8 +1068,8 @@ function renderWeakday(d){
 
   if(d.opening){
     const row=el('div','row');
-    const ic = d.opening.state==='bear' ? '❌' : d.opening.state==='pending' ? '⏳' : '—';
-    const c  = d.opening.state==='bear' ? 'var(--down)' : 'var(--muted)';
+    const ic = d.opening.state==='bear' ? '✅' : d.opening.state==='pending' ? '⏳' : '❌';
+    const c  = d.opening.state==='bear' ? 'var(--up)' : d.opening.state==='pending' ? 'var(--muted)' : 'var(--down)';
     row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${ic} 09:15</span>`
       +`<span style="min-width:110px">開盤三連跌</span><span class="spacer"></span>`
       +`<span class="mini">${d.opening.detail}</span>`;
@@ -1077,9 +1078,9 @@ function renderWeakday(d){
   if(d.leaders&&d.leaders.length){
     const bear=d.leader_bear||0;
     const row=el('div','row');
-    const c = bear>=2 ? 'var(--down)' : 'var(--up)';
+    const c = bear>=2 ? 'var(--up)' : 'var(--down)';
     const parts=d.leaders.map(q=>`${q.code} ${fmt(q.price)}${q.state==='bear'?' 破底':''}`).join(' · ');
-    row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${bear>=2?'❌':'✅'} 權值</span>`
+    row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${bear>=2?'✅':'❌'} 權值</span>`
       +`<span style="min-width:110px">權值股同步破底</span><span class="spacer"></span>`
       +`<span class="mini">${parts}</span>`;
     box.appendChild(row);
@@ -1111,8 +1112,8 @@ function renderStrongday(d){
 
   (d.stages||[]).forEach(st=>{
     const row=el('div','row');
-    const ic = st.state==='bull' ? '✅' : st.state==='pending' ? '⏳' : '—';
-    const c  = st.state==='bull' ? 'var(--up)' : st.state==='pending' ? 'var(--muted)' : 'var(--muted)';
+    const ic = st.state==='bull' ? '✅' : st.state==='pending' ? '⏳' : '❌';
+    const c  = st.state==='bull' ? 'var(--up)' : st.state==='pending' ? 'var(--muted)' : 'var(--down)';
     row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${ic} ${st.time}</span>`
       +`<span style="min-width:110px">${st.label}</span>`
       +`<span class="spacer"></span><span class="mini">${st.detail}</span>`;
@@ -1121,8 +1122,8 @@ function renderStrongday(d){
 
   if(d.opening){
     const row=el('div','row');
-    const ic = d.opening.state==='bull' ? '✅' : d.opening.state==='pending' ? '⏳' : '—';
-    const c  = d.opening.state==='bull' ? 'var(--up)' : 'var(--muted)';
+    const ic = d.opening.state==='bull' ? '✅' : d.opening.state==='pending' ? '⏳' : '❌';
+    const c  = d.opening.state==='bull' ? 'var(--up)' : d.opening.state==='pending' ? 'var(--muted)' : 'var(--down)';
     row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${ic} 09:15</span>`
       +`<span style="min-width:110px">開盤三連漲</span><span class="spacer"></span>`
       +`<span class="mini">${d.opening.detail}</span>`;
@@ -1131,9 +1132,9 @@ function renderStrongday(d){
   if(d.leaders&&d.leaders.length){
     const bull=d.leader_bull||0;
     const row=el('div','row');
-    const c = bull>=2 ? 'var(--up)' : 'var(--muted)';
+    const c = bull>=2 ? 'var(--up)' : 'var(--down)';
     const parts=d.leaders.map(q=>`${q.code} ${fmt(q.price)}${q.state==='bull'?' 創高':''}`).join(' · ');
-    row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${bull>=2?'✅':'—'} 權值</span>`
+    row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${bull>=2?'✅':'❌'} 權值</span>`
       +`<span style="min-width:110px">權值股同步創高</span><span class="spacer"></span>`
       +`<span class="mini">${parts}</span>`;
     box.appendChild(row);
