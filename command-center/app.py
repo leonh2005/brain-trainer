@@ -149,7 +149,11 @@ class BasicAuthMiddleware(BaseHTTPMiddleware):
         # 內網直連（非經 Cloudflare Tunnel 轉發）免登入，Tunnel 對外流量仍要密碼
         if 'cf-connecting-ip' not in request.headers:
             try:
-                is_private_client = ipaddress.ip_address(request.client.host).is_private
+                client_ip = ipaddress.ip_address(request.client.host)
+                # 2026-12-11：Python 的 is_private 不含 100.64.0.0/10（Tailscale CGNAT），
+                # 手機走 Tailscale 進來會被要求 Basic Auth。tailnet 本身已是驗證過的私有網路，
+                # 一併視為已信任，免帳密。
+                is_private_client = client_ip.is_private or client_ip in ipaddress.ip_network('100.64.0.0/10')
             except ValueError:
                 is_private_client = False
             if is_private_client:
