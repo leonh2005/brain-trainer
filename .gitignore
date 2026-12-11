@@ -139,3 +139,7 @@ manga-ep1/scenes/
 # AOCI agent host integration (machine-bound; do not commit)
 opencode.json
 opencode.json.backup.*
+
+# tw-reach：cookie 資料庫與 Firefox cookie 副本，絕不進 public repo
+.tmp_ffcookies/
+tw-reach/twscrape.db
