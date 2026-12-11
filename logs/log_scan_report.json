@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-11 03:00:35",
-  "since": "2026-12-10 03:00:00",
+  "scanned_at": "2026-12-12 03:00:33",
+  "since": "2026-12-11 03:00:00",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -46,8 +46,8 @@
     },
     "持倉新聞(美股)": {
       "exists": true,
-      "errors": 16,
-      "last_error": "2026-12-10 21:01:13,366 WARNING UKOIL 分析失敗，換下一個模型：gemini-3.1-flash-lite: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently e",
+      "errors": 1,
+      "last_error": "2026-12-11 21:00:34,180 WARNING EFV 分析失敗，換下一個模型：gemini-2.5-flash-lite: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current",
       "fix": "尚無對應建議，需人工判斷"
     },
     "HolaQuant": {
