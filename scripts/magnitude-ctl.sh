@@ -12,7 +12,7 @@ PIDFILE=/tmp/magnitude-serve.pid
 LOG=/tmp/magnitude-serve.log
 
 running() {
-  pgrep -f "Resources/magnitude serve" >/dev/null 2>&1 && return 0
+  LC_ALL=C pgrep -f "Resources/magnitude serve" >/dev/null 2>&1 && return 0
   [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null
 }
 
@@ -50,7 +50,7 @@ case "${1:-status}" in
     ;;
   status)
     if running; then
-      echo "服務：執行中（PID $(pgrep -f "Resources/magnitude serve" | head -1)）"
+      echo "服務：執行中（PID $(LC_ALL=C pgrep -f "Resources/magnitude serve" | head -1)）"
       "$M" models list 2>&1 | tail -6
     else
       echo "服務：未啟動（需要時跑 start）"

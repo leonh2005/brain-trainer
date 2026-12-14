@@ -26,7 +26,7 @@ fi
 # 先確認 Raw/ 真的讀得到；讀不到要告警，不能像 2026-08~11 那樣靜默跳過
 # 07:00 常遇到 Google Drive 剛喚醒還在串流。2026-12-06 起：等最多 15 分鐘，
 # 期間若找不到 Drive 程序就主動 open 起來（重開機後 07:00 常常還沒被喚醒）。
-drive_running() { pgrep -f "Google Drive.app/Contents/MacOS" >/dev/null 2>&1; }
+drive_running() { LC_ALL=C pgrep -f "Google Drive.app/Contents/MacOS" >/dev/null 2>&1; }
 readable=0
 for i in $(seq 1 90); do
   if ls "$VAULT/01_原始筆記" > /dev/null 2>&1; then readable=1; break; fi
