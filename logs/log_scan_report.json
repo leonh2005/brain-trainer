@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-14 03:00:36",
-  "since": "2026-12-13 03:00:00",
+  "scanned_at": "2026-12-15 03:00:34",
+  "since": "2026-12-14 03:00:00",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -28,9 +28,9 @@
     },
     "財經新聞分析": {
       "exists": true,
-      "errors": 0,
-      "last_error": null,
-      "fix": null
+      "errors": 1,
+      "last_error": "2026-12-14 18:00:32,605 [WARNING] fetcher.rss_fetcher: RSS fetch failed for https://feeds.marketwatch.com/marketwatch/topstories/: Remote end closed connection without response",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "川普監測": {
       "exists": true,
