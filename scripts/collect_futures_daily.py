@@ -8,6 +8,7 @@
 import json
 import os
 import re
+import time
 import urllib.request
 from datetime import datetime
 
@@ -36,11 +37,34 @@ def build_contract_map():
     return m
 
 
+def fetch_json(attempts=3, wait=5):
+    """期交所 OpenAPI 未帶 Accept 會回 Swagger HTML（JSON 解析失敗），且偶發回空 → 重試。"""
+    last = None
+    for i in range(attempts):
+        try:
+            req = urllib.request.Request(API, headers={'Accept': 'application/json'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read())
+        except Exception as e:
+            last = e
+            if i + 1 < attempts:
+                time.sleep(wait)
+    raise last
+
+
+def _int(v):
+    """OpenInterest 偶爾是 '-'，不能直接 int()。"""
+    try:
+        return int(float(str(v).replace(',', '')))
+    except (TypeError, ValueError):
+        return 0
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     try:
         cmap = build_contract_map()
-        data = json.loads(urllib.request.urlopen(API, timeout=30).read())
+        data = fetch_json()
     except Exception as e:
         print(f'[futures] 資料取得失敗（保留既有累積，不中斷）: {e}')
         return
@@ -69,7 +93,7 @@ def main():
         cur = best.get(code)
         if cur is None or vol > cur['volume']:
             best[code] = {'stock': cmap[code], 'last': last, 'volume': vol,
-                          'oi': int(r.get('OpenInterest') or 0), 'month': r['ContractMonth(Week)']}
+                          'oi': _int(r.get('OpenInterest')), 'month': r['ContractMonth(Week)']}
     with open(path, 'w', encoding='utf-8') as f:
         json.dump({'date': date_str, 'collected_at': datetime.now().isoformat(),
                    'contracts': best}, f, ensure_ascii=False)
