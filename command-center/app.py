@@ -323,6 +323,16 @@ def tool_dan_koe_restart():
     return FileResponse(path)
 
 
+@app.get('/reports/{name}')
+def report_file(name: str):
+    """~/CCProject/reports 下的報告，用瀏覽器開（file:// 在手機上會變純文字）。"""
+    base = os.path.realpath(f'{sources.CC}/reports')
+    path = os.path.realpath(os.path.join(base, name))
+    if not path.startswith(base + os.sep) or not os.path.isfile(path):
+        raise HTTPException(404, '找不到報告')
+    return FileResponse(path)
+
+
 @app.get('/api/signals/{name}')
 def signals(name: str):
     fn = sources.SIGNALS.get(name)

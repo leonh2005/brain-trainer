@@ -1,25 +1,25 @@
 {
- "updated_at": "2026-12-15T09:57:07",
+ "updated_at": "2026-12-15T17:00:59",
  "hits": [],
  "hit_count": 0,
  "results": {
   "futures": {
    "ok": false,
-   "latest_net": -91932,
-   "latest_date": "2026-12-14",
+   "latest_net": -93429,
+   "latest_date": "2026-12-15",
    "recent_changes": [
-    -2538,
     3348,
-    4721
+    4721,
+    -1497
    ],
-   "detail": "近 3 日淨空單變化 [-2538, 3348, 4721]（減碼為正）"
+   "detail": "近 3 日淨空單變化 [3348, 4721, -1497]（減碼為正）"
   },
   "volume": {
    "ok": false,
-   "latest_date": "2026-12-14",
-   "latest_amount": 639077314929.0,
-   "ma20": 853807485849.15,
-   "detail": "2026-12-14 成交 0.64 兆 vs 20日均量 0.85 兆"
+   "latest_date": "2026-12-15",
+   "latest_amount": 622553203688.0,
+   "ma20": 840605595101.15,
+   "detail": "2026-12-15 成交 0.62 兆 vs 20日均量 0.84 兆"
   },
   "fx": {
    "ok": false,
