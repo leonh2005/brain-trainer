@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-16 03:00:35",
-  "since": "2026-12-15 03:00:01",
+  "scanned_at": "2026-12-17 03:00:34",
+  "since": "2026-12-16 03:00:00",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -28,9 +28,9 @@
     },
     "財經新聞分析": {
       "exists": true,
-      "errors": 9,
-      "last_error": "2026-12-16 02:16:41,827 [WARNING] fetcher.ptt_fetcher: PTT article fetch failed https://www.ptt.cc/bbs/Stock/M.1797267385.A.440.html: HTTPSConnectionPool(host='www.ptt.cc', port=443): Read timed out. (read timeout=10)",
-      "fix": "網路逾時 → 確認目標服務可達，或增加 timeout 設定"
+      "errors": 1,
+      "last_error": "2026-12-16 04:18:20,291 [INFO] fetcher.reddit_fetcher: [reddit] unavailable: r/stocks(HTTP 404), r/investing(ConnectionError), r/wallstreetbets(ConnectionError); fetched 0 articles",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "川普監測": {
       "exists": true,
