@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T17:00:59",
+ "updated_at": "2026-12-17T14:35:13",
  "hits": [
   "volume"
  ],
@@ -19,16 +19,16 @@
   "volume": {
    "ok": true,
    "latest_date": "2026-12-16",
-   "latest_amount": 891508543259.0,
+   "latest_amount": 895544782252.0,
    "ma20": 821363496726.25,
-   "detail": "2026-12-16 成交 0.89 兆 vs 20日均量 0.82 兆"
+   "detail": "2026-12-16 成交 0.90 兆 vs 20日均量 0.82 兆"
   },
   "fx": {
    "ok": false,
-   "latest_date": "2026-12-15",
-   "latest_rate": 33.118,
-   "total_appreciation": -0.11,
-   "detail": "2026-12-10~2026-12-15 USD/NTD 33.008→33.118（台幣貶值 0.110 元）"
+   "latest_date": "2026-12-16",
+   "latest_rate": 33.098,
+   "total_appreciation": -0.002,
+   "detail": "2026-12-11~2026-12-16 USD/NTD 33.096→33.098（台幣貶值 0.002 元）"
   }
  }
 }
