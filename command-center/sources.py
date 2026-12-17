@@ -62,13 +62,20 @@ def _ago(sec: float) -> str:
 
 
 def _wrap(fn):
-    """統一回傳 {ok, data|error, updated}"""
+    """統一回傳 {ok, data|error, updated}；失敗時非同步叫 CC 自動修復。"""
     def inner(*a, **kw):
         try:
             data, updated = fn(*a, **kw)
             return {'ok': True, 'data': data, 'updated': updated}
         except Exception as e:
-            return {'ok': False, 'error': f'{type(e).__name__}: {e}', 'updated': ''}
+            import traceback
+            err = f'{type(e).__name__}: {e}'
+            try:
+                import autofix
+                autofix.report(f'cc_signal:{fn.__name__}', err + '\n' + traceback.format_exc()[-900:])
+            except Exception:
+                pass
+            return {'ok': False, 'error': err, 'updated': ''}
     return inner
 
 
@@ -309,7 +316,7 @@ PAPER_BOOKS = {
     'breakout_20': '突破 20 日高',
     'new_high_250': '52 週新高',
     'yin_after_high': '新高後陰線',
-    'resonance': '策略共振',
+    'resonance': '策略共振 10日窗',
 }
 
 
@@ -345,7 +352,7 @@ BAND_STRATEGY_LABELS = {
     'breakout_20': '突破 20 日高',
     'new_high_250': '52 週新高',
     'yin_after_high': '新高後陰線',
-    'resonance': '策略共振',
+    'resonance': '策略共振 10日窗',
 }
 
 

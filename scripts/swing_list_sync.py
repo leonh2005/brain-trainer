@@ -14,8 +14,10 @@
 import json
 import logging
 import os
+import subprocess
 import sys
 import time
+import traceback
 import urllib.parse
 import urllib.request
 from datetime import date
@@ -126,7 +128,7 @@ def sync_list(name, wanted, holding_id, fallback_id, target_id, current, on_drop
     return added + moved_in + moved_out
 
 
-if __name__ == '__main__':
+def main():
     today = date.today().isoformat()
 
     targets = [
@@ -154,3 +156,17 @@ if __name__ == '__main__':
         target_id = ensure_list(name, by_name)
         sync_list(name, wanted, holding_id, fallback_id, target_id, current,
                   on_drop=drop_actions[name])
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception:
+        tb = traceback.format_exc()
+        log.error('同步失敗：\n%s', tb)
+        try:
+            subprocess.run(['/bin/bash', os.path.join(CC, 'scripts', 'cc_autofix.sh'),
+                            'swing_list_sync', tb[-1200:], f'{CC}/logs/screener.log'], check=False)
+        except Exception:
+            pass
+        sys.exit(1)

@@ -182,6 +182,24 @@ class BasicAuthMiddleware(BaseHTTPMiddleware):
 app.add_middleware(BasicAuthMiddleware)
 
 
+@app.middleware('http')
+async def autofix_on_5xx(request, call_next):
+    """任何 route 抛例外或回 5xx → 非同步叫 CC 修（cc_autofix.sh 有節流/鎖）。"""
+    import traceback
+
+    import autofix
+    try:
+        resp = await call_next(request)
+    except Exception as e:
+        autofix.report(f'cc_http:{request.method} {request.url.path}',
+                       f'{type(e).__name__}: {e}\n{traceback.format_exc()[-900:]}')
+        raise
+    if resp.status_code >= 500:
+        autofix.report(f'cc_http:{request.method} {request.url.path}',
+                       f'HTTP {resp.status_code}')
+    return resp
+
+
 async def _proxy_to(port: int, path: str, request: Request) -> Response:
     if port not in PROXY_PORTS:
         raise HTTPException(404, '未知的服務 port')

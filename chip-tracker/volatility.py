@@ -12,7 +12,8 @@ MIN_BARS = 6
 
 def score(bars):
     """bars：依日期由舊到新、至少含 open/high/low/close/volume。回傳 dict 或 None。"""
-    bars = [b for b in bars if all(b.get(k) is not None for k in ("open", "high", "low", "close", "volume"))]
+    # close<=0 是資料源壞列（例：6957 2026-12-16 全為 0），留著會讓下面除以 close 爆掉
+    bars = [b for b in bars if all(b.get(k) is not None for k in ("open", "high", "low", "close", "volume")) and b["close"] > 0]
     if len(bars) < MIN_BARS:
         return None
     last, prev = bars[-1], bars[-2]

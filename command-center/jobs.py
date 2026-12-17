@@ -2,7 +2,10 @@
 import os
 import socket
 import subprocess
+import threading
 import time
+
+import autofix
 
 CC = '/Users/steven/CCProject'
 FINMIND_PY = f'{CC}/finmind/venv/bin/python3'
@@ -140,6 +143,12 @@ def run(jid: str):
         logf = open(job['log'], 'a')
         proc = subprocess.Popen(job['cmd'], cwd=job.get('cwd'), stdout=logf, stderr=logf)
         _running[jid] = {'proc': proc, 'started': time.time()}
+
+        def _watch(jid=jid, proc=proc, log=job['log'], cwd=job.get('cwd')):
+            rc = proc.wait()
+            if rc != 0:
+                autofix.report(f'cc_job:{jid}', f'job exited rc={rc}', log)
+        threading.Thread(target=_watch, daemon=True).start()
     else:
         # 不加 -k：避免 kill 掉正在執行的更新作業（如籌碼更新需數分鐘）
         target = f'gui/{os.getuid()}/{job["label"]}'
@@ -152,9 +161,11 @@ def run(jid: str):
                 r = subprocess.run(['launchctl', 'kickstart', target],
                                    capture_output=True, timeout=15)
         except (OSError, subprocess.TimeoutExpired) as e:
+            autofix.report(f'cc_job:{jid}', f'launchctl 執行失敗：{type(e).__name__}: {e}', job.get('log'))
             return {'started': False, 'reason': f'launchctl 執行失敗：{type(e).__name__}'}
         if r.returncode != 0:
             err = (r.stderr or b'').decode(errors='replace').strip()
+            autofix.report(f'cc_job:{jid}', f'kickstart rc={r.returncode}: {err[:300]}', job.get('log'))
             return {'started': False, 'reason': err[:200] or f'kickstart rc={r.returncode}'}
         _running[jid] = {'proc': None, 'started': time.time()}
     return {'started': True}
