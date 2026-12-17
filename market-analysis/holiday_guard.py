@@ -240,7 +240,7 @@ def get_war_news() -> list[dict]:
         return []
     return [{"date": str(w.get("date", "")), "title": str(w.get("title", ""))[:120],
              "link": str(w.get("link", ""))}
-            for w in payload.get("war", [])[:6] if w.get("title")]
+            for w in (payload.get("war") or [])[:6] if w.get("title")]
 
 
 JEV_CACHE = ROOT / "data" / "holiday_guard_jev_cache.json"

@@ -30,12 +30,17 @@ def test_wrap_envelope_shape():
 
 def test_wrap_catches_exception():
     """_wrap 必須把例外轉成 {ok: False, error}，不能讓卡片整個爆掉。"""
+    import autofix
+    orig_report = autofix.report
+    autofix.report = lambda *a, **k: None
+    try:
+        @sources._wrap
+        def broken():
+            raise ValueError("boom")
 
-    @sources._wrap
-    def broken():
-        raise ValueError("boom")
-
-    result = broken()
+        result = broken()
+    finally:
+        autofix.report = orig_report
     assert result["ok"] is False
     assert "ValueError" in result["error"]
     assert result["updated"] == ""
