@@ -1189,6 +1189,16 @@
       "lows_pct": 1.98,
       "spx_above_ma50": false,
       "triggered": false
+    },
+    {
+      "date": "2026-12-17",
+      "highs": 2,
+      "lows": 1,
+      "total": 385,
+      "highs_pct": 0.51,
+      "lows_pct": 0.25,
+      "spx_above_ma50": false,
+      "triggered": false
     }
   ]
 }

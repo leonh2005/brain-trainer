@@ -1019,8 +1019,10 @@ def foreign_return():
 
 @_wrap
 def market_analysis():
-    analysis = _proxy('http://localhost:5350/api/analysis', ttl=300)
-    live = _proxy('http://localhost:5350/api/live', ttl=60)
+    # /api/live 首次查詢會依序打 shioaji gateway(15s)、新浪(8s×2)、yfinance、TWSE 等外部源，
+    # 偶發慢一點就超過 _proxy 預設 10s；放寬 timeout 避免誤報 cc_signal:market_analysis
+    analysis = _proxy('http://localhost:5350/api/analysis', timeout=15, ttl=300)
+    live = _proxy('http://localhost:5350/api/live', timeout=45, ttl=60)
 
     hit_rates = analysis.get('hit_rates') or {}
     same_dir = hit_rates.get('sox_tsm_same_dir_twii_same') or {}
