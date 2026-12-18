@@ -8,7 +8,8 @@ echo "$(date '+%Y-%m-%d %H:%M:%S') 開始嘗試重開手機" >> "$LOG"
 "$ADB" start-server >> "$LOG" 2>&1
 sleep 5
 
-TARGET=$("$ADB" devices -l | grep "_adb-tls-connect._tcp" | awk '{print $1}')
+source /Users/steven/CCProject/scripts/adb_ensure_device.sh
+TARGET=$(ensure_adb_device)
 if [ -z "$TARGET" ]; then
     echo "$(date '+%Y-%m-%d %H:%M:%S') 找不到無線 adb 裝置，跳過（手機可能離線或不在同一網路）" >> "$LOG"
     exit 1

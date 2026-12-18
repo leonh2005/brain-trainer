@@ -24,7 +24,7 @@ ensure_adb_device() {
   local dev ip svc wireless usb_dev
   wireless=$("$ADB" devices | awk '$2=="device" && $1 ~ /:[0-9]+$/ {print $1; exit}')
   if [ -n "$wireless" ]; then
-    printf '%s\n' "${wireless%:*}" > "$LAST_IP_FILE"
+    printf '%s\n' "$wireless" > "$LAST_IP_FILE"
     echo "$wireless"; return 0
   fi
 
@@ -53,16 +53,54 @@ ensure_adb_device() {
     [ -n "$dev" ] && { echo "$dev"; return 0; }
   fi
 
-  # 2) 上次成功的 IP（拔掉 USB 後最快恢復）
+  # 2) 上次成功的位址：完整 ip:port，或舊格式只有 IP 時補 :5555
+  local prev ip
   if [ -f "$LAST_IP_FILE" ]; then
-    ip=$(cat "$LAST_IP_FILE" 2>/dev/null)
-    if [ -n "$ip" ]; then
-      _adb_log "嘗試上次的 IP $ip:5555"
-      "$ADB" connect "$ip:5555" >/dev/null 2>&1
+    prev=$(cat "$LAST_IP_FILE" 2>/dev/null)
+    if [ -n "$prev" ]; then
+      case "$prev" in *:*) ip="$prev" ;; *) ip="$prev:5555" ;; esac
+      _adb_log "嘗試上次的位址 $ip"
+      "$ADB" connect "$ip" >/dev/null 2>&1
       sleep 1
       dev=$(_adb_first_device)
-      [ -n "$dev" ] && { echo "$dev"; return 0; }
+      [ -n "$dev" ] && { printf '%s\n' "$ip" > "$LAST_IP_FILE"; echo "$dev"; return 0; }
     fi
+  fi
+
+  # 3) 掃描手機的無線偵錯埠（30000-49999）
+  #    無線偵錯／手機重開後埠會變，而 macOS 的 mDNS 常拿不到 _adb-tls-connect → 直接掃埠
+  local scan_ip="${prev%%:*}"
+  [ -n "$scan_ip" ] || scan_ip="${PHONE_IP:-192.168.68.100}"
+  if [ -x /opt/homebrew/bin/python3 ]; then
+    _adb_log "掃描 $scan_ip 的無線偵錯埠（30000-49999）"
+    local port
+    for port in $(/opt/homebrew/bin/python3 - "$scan_ip" <<'PYSCAN'
+import asyncio, sys
+ip = sys.argv[1]
+async def probe(port, sem, found):
+    async with sem:
+        try:
+            r, w = await asyncio.wait_for(asyncio.open_connection(ip, port), timeout=0.5)
+            found.append(port); w.close()
+        except Exception:
+            pass
+async def main():
+    sem = asyncio.Semaphore(600); found = []
+    await asyncio.gather(*(probe(p, sem, found) for p in range(30000, 50000)))
+    for p in sorted(found):
+        print(p)
+asyncio.run(main())
+PYSCAN
+    ); do
+      _adb_log "發現開放埠 ${scan_ip}:${port}，嘗試 adb connect"
+      "$ADB" connect "$scan_ip:$port" >/dev/null 2>&1
+      sleep 1
+      dev=$(_adb_first_device)
+      if [ -n "$dev" ]; then
+        printf '%s\n' "$dev" > "$LAST_IP_FILE"
+        echo "$dev"; return 0
+      fi
+    done
   fi
 
   return 1
