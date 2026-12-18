@@ -1001,7 +1001,9 @@ def daily_stock_analysis():
 
 @_wrap
 def market_cycle():
-    d = _proxy('http://localhost:5905/api/chart-data', ttl=300)
+    # /api/chart-data 每日首次查詢會向 FinMind 抓取 TAIEX 資料（taiex_data timeout=20s），
+    # 偶發超過 _proxy 預設 10s；放寬 timeout 避免誤報 cc_signal:market_cycle
+    d = _proxy('http://localhost:5905/api/chart-data', timeout=35, ttl=300)
     stages = (d.get('position') or {}).get('stages') or {}
     return {'econ': stages.get('econ', []), 'market': stages.get('market', [])}, \
         datetime.now().strftime('%Y-%m-%d %H:%M')
