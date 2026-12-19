@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-19 03:00:34",
-  "since": "2026-12-18 03:00:01",
+  "scanned_at": "2026-12-20 03:00:35",
+  "since": "2026-12-19 03:00:00",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -46,9 +46,9 @@
     },
     "持倉新聞(美股)": {
       "exists": true,
-      "errors": 2,
-      "last_error": "2026-12-18 21:00:36,397 WARNING EFV 分析失敗，換下一個模型：gemini-2.5-flash-lite: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current",
-      "fix": "尚無對應建議，需人工判斷"
+      "errors": 0,
+      "last_error": null,
+      "fix": null
     },
     "HolaQuant": {
       "exists": true,

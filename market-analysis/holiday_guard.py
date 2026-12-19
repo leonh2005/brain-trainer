@@ -406,10 +406,10 @@ def jev_event_bias(events: list[dict]) -> dict:
         return {}
     picked = events[:JEV_MAX_EVENTS]
 
-    news = {f"{e['date']}|{e['title']}": search_event_news(e) for e in picked}
+    # 快取鍵只看事件清單；先查快取再抓新聞，避免每次 /api/status 都打 Google News RSS
+    # （3 個事件 × 多次外部查詢，外部一慢就超過 command-center 的 30s timeout）
     key_src = json.dumps(
-        {"e": [[e["date"], e["title"]] for e in picked], "n": news},
-        ensure_ascii=False, sort_keys=True)
+        {"e": [[e["date"], e["title"]] for e in picked]}, ensure_ascii=False, sort_keys=True)
     cache_key = hashlib.sha1(key_src.encode("utf-8")).hexdigest()[:16]
     try:
         cache = json.loads(JEV_CACHE.read_text(encoding="utf-8"))
@@ -417,6 +417,8 @@ def jev_event_bias(events: list[dict]) -> dict:
             return cache.get("bias", {})
     except (OSError, ValueError):
         pass
+
+    news = {f"{e['date']}|{e['title']}": search_event_news(e) for e in picked}
 
     api_key = _jev_key()
     if not api_key:

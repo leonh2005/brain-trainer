@@ -811,7 +811,8 @@ def _disposition_period(period: str, sep: str) -> tuple:
 
 
 def _twse_punish_rows(url: str) -> list:
-    d = _proxy(url, ttl=1800)
+    # TWSE RWD 端點偶發回應超過 _proxy 預設 10s；放寬 timeout 避免誤報 cc_signal:disposition
+    d = _proxy(url, timeout=45, ttl=1800)
     return (d or {}).get('data', [])
 
 
@@ -845,7 +846,7 @@ def disposition():
         f'https://www.twse.com.tw/rwd/zh/announcement/punish?startDate={history_start}&endDate={today_str}&response=json'
     )
 
-    tpex = _proxy('https://www.tpex.org.tw/openapi/v1/tpex_disposal_information', ttl=1800)
+    tpex = _proxy('https://www.tpex.org.tw/openapi/v1/tpex_disposal_information', timeout=45, ttl=1800)
 
     items = []
     for row in twse_latest + twse_history:
@@ -1130,7 +1131,9 @@ def futures_shadow():
 @_wrap
 def holiday_guard():
     """連假守衛：質押維持率、壓力測試、下次連假（proxy 5991 儀表板）。"""
-    d = _proxy('http://127.0.0.1:5991/api/status', timeout=30, ttl=30)
+    # /api/status 快取過期時會同步抓 gateway、行事曆、地緣新聞與 Jev（外部 timeout 合計可超過 30s），
+    # 30s 會誤報 cc_signal:holiday_guard；放寬 timeout 避免上游偶發慢就失敗
+    d = _proxy('http://127.0.0.1:5991/api/status', timeout=240, ttl=30)
     return d, d.get('ts', '')
 
 
