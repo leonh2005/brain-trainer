@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19 07:00",
+  "generated_at": "2026-12-19 14:00",
   "count": 4,
   "threshold": 6,
   "cells": [
@@ -41,7 +41,7 @@
     {
       "name": "美銀牛熊",
       "triggered": false,
-      "detail": "6.1"
+      "detail": "5.6"
     },
     {
       "name": "巴菲特現金",
