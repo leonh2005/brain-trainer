@@ -4,6 +4,13 @@
 LOG=/Users/steven/CCProject/logs/phone_reboot.log
 ADB=/opt/homebrew/bin/adb
 
+# 2026-12-20 停用：自動重開機後 Android 無線偵錯會關掉 → 白天 CMB 回家自動腳本抓不到手機。
+# 要恢復：刪掉 ~/.phone_reboot_disabled 即恢復原本行為。
+if [ -f "$HOME/.phone_reboot_disabled" ]; then
+  echo "$(date '+%Y-%m-%d %H:%M:%S') 已停用（~/.phone_reboot_disabled）" >> "$LOG"
+  exit 0
+fi
+
 echo "$(date '+%Y-%m-%d %H:%M:%S') 開始嘗試重開手機" >> "$LOG"
 "$ADB" start-server >> "$LOG" 2>&1
 sleep 5
