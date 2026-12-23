@@ -270,7 +270,16 @@ def swing_history(request: Request):
 
 @app.get('/paper', response_class=HTMLResponse)
 def paper_page(request: Request):
-    """波段三策略模擬帳戶詳細頁（持倉損益、停損目標區間、待進場、已出場）。"""
+    """規格策略模擬上線頁（2026-12-23 起）：SNR-A／金亨俊／完整海龜／共振／VWAP／SNR-B；舊四本到 /paper-old。"""
+    path = '/Users/steven/CCProject/reports/spec-live.html'
+    if os.path.exists(path):
+        return FileResponse(path)
+    return templates.TemplateResponse(request, 'paper.html', sources.paper())
+
+
+@app.get('/paper-old', response_class=HTMLResponse)
+def paper_old_page(request: Request):
+    """舊四本模擬帳（突破20日高／52週新高／新高後陰線／策略共振）。"""
     return templates.TemplateResponse(request, 'paper.html', sources.paper())
 
 
