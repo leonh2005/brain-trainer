@@ -35,6 +35,7 @@
 
 import copy
 import fcntl
+from html import escape as html_escape
 import json
 import os
 import sys
@@ -47,6 +48,7 @@ import pandas as pd
 import requests
 from dotenv import load_dotenv
 from vshape import VShapeParams, VShapeState, detect_v_shape, replay_state
+from swing_exit import evaluate_exit
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
 from log_redact import redact  # noqa: E402
@@ -68,6 +70,9 @@ AVG5_CACHE_FILE  = '/tmp/intraday_avg5_cache.json'
 
 # 動態監控清單（走 shioaji-gateway 全市場快照挑選，不自行直連避免撞 451 連線上限）
 GATEWAY           = 'http://localhost:5455'
+CHIP_TRACKER_DATA = 'http://127.0.0.1:5950/svc/5850/api/data'
+SWING_TRACK_FILE  = '/Users/steven/CCProject/telebot/data/swing_track.json'
+SWING_EXIT_STATE  = '/Users/steven/CCProject/logs/swing_exit_state.json'
 UNIVERSE_SIZE     = 25
 MIN_TURNOVER      = 5e8       # 成交金額門檻（元）
 MIN_CHG_PCT       = 2.0       # |漲跌幅| 門檻（%）
@@ -124,6 +129,11 @@ _universe: dict = {}          # code -> name
 _universe_max_chg: dict = {}  # code -> 順勢門檻（%），依合約漲停幅度換算
 _universe_joined: dict = {}   # code -> 加入時間
 _universe_missed: dict = {}   # code -> 連續未入選次數
+_swing_exit_positions: dict = {}  # code -> {name, baseline, baseline_date}
+_swing_exit_loaded = False
+_swing_exit_load_warned = False
+_swing_exit_alerted: set = set()
+_swing_exit_subscribe_alerted: set = set()
 
 # 族群定義（觀察用，不計入訊號）
 SECTOR_PEERS = {
@@ -154,6 +164,141 @@ def _get_json(path: str, params: dict, timeout: int) -> dict:
     if not data.get('ok'):
         raise RuntimeError(data.get('error') or f'{path} 失敗')
     return data
+
+
+def load_swing_exit_positions() -> bool:
+    """讀取 chip-tracker「隔日沖」清單，並用最新 swing_track 基準價配對。"""
+    global _swing_exit_loaded, _swing_exit_load_warned
+    if _swing_exit_loaded:
+        return True
+    try:
+        response = SESSION.get(CHIP_TRACKER_DATA, timeout=8)
+        response.raise_for_status()
+        payload = response.json()
+        target = next((item for item in payload.get('lists', [])
+                       if item.get('name') == '隔日沖'), None)
+        if target is None:
+            raise RuntimeError('chip-tracker 找不到「隔日沖」清單')
+
+        stocks = target.get('stocks', [])
+        if not stocks:
+            _swing_exit_positions.clear()
+            _swing_exit_loaded = True
+            print('[swing-exit] 隔日沖清單目前為空，今日不監控出場')
+            return True
+
+        with open(SWING_TRACK_FILE, encoding='utf-8') as f:
+            track = json.load(f)
+        if not track:
+            raise RuntimeError('swing_track 沒有基準價紀錄')
+        baseline_date = max(track)
+        candidates = {
+            str(item.get('code')): item
+            for item in track[baseline_date].get('candidates', [])
+            if item.get('code')
+        }
+
+        positions = {}
+        missing = []
+        for stock in stocks:
+            code = str(stock.get('code') or '').strip()
+            candidate = candidates.get(code)
+            try:
+                baseline = float(candidate['close']) if candidate else 0
+            except (KeyError, TypeError, ValueError):
+                baseline = 0
+            if not code or baseline <= 0:
+                if code:
+                    missing.append(code)
+                continue
+            positions[code] = {
+                'name': stock.get('name') or candidate.get('name') or code,
+                'baseline': baseline,
+                'baseline_date': baseline_date,
+            }
+
+        _swing_exit_positions.clear()
+        _swing_exit_positions.update(positions)
+        _swing_exit_loaded = True
+        _load_swing_exit_alert_state()
+        print(f'[swing-exit] 載入 {len(positions)} 檔；策略基準日 {baseline_date}'
+              + (f'；缺基準價 {",".join(missing)}' if missing else ''))
+        if missing:
+            send_telegram(
+                '⚠️ <b>隔日沖出場監控不完整</b>\n'
+                f'清單標的 {",".join(html_escape(code) for code in missing)} '
+                f'在 {html_escape(baseline_date)} 的 swing_track 找不到基準價，未監控這些標的。'
+            )
+        return True
+    except Exception as e:
+        print(f'[swing-exit] 載入清單失敗，稍後重試：{redact(e)}')
+        if not _swing_exit_load_warned:
+            _swing_exit_load_warned = True
+            send_telegram(
+                '⚠️ <b>隔日沖出場監控尚未載入</b>\n'
+                '清單或策略基準價暫時讀取失敗，系統會重試；目前尚未監控隔日沖標的。'
+            )
+        return False
+
+
+def _load_swing_exit_alert_state() -> None:
+    try:
+        with open(SWING_EXIT_STATE, encoding='utf-8') as f:
+            state = json.load(f)
+        _swing_exit_alerted.update(state.get(date.today().isoformat(), {}).keys())
+    except (OSError, ValueError, TypeError):
+        pass
+
+
+def _save_swing_exit_alert(code: str, signal: dict) -> None:
+    os.makedirs(os.path.dirname(SWING_EXIT_STATE), exist_ok=True)
+    state = {}
+    try:
+        with open(SWING_EXIT_STATE, encoding='utf-8') as f:
+            state = json.load(f)
+    except (OSError, ValueError):
+        pass
+    state.setdefault(date.today().isoformat(), {})[code] = {
+        'reason': signal['reason'],
+        'alerted_at': datetime.now().isoformat(timespec='seconds'),
+    }
+    temp_path = SWING_EXIT_STATE + '.tmp'
+    with open(temp_path, 'w', encoding='utf-8') as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+    os.replace(temp_path, SWING_EXIT_STATE)
+
+
+def check_swing_exit(code: str, bars: list[dict], now: datetime) -> None:
+    """評估單檔出場條件；僅推播提醒，不送出交易委託。"""
+    position = _swing_exit_positions.get(code)
+    if not position or code in _swing_exit_alerted:
+        return
+    signal = evaluate_exit(bars, position['baseline'], now.strftime('%H:%M'))
+    if not signal:
+        return
+
+    reason = {
+        'stop_loss': '觸及進場基準價 -2% 停損',
+        'opening_range_low': '跌破開盤前 5 分鐘低點',
+        'vwap_weakness': '連續 2 根 1 分 K 收在 VWAP 下方',
+        'time_limit': '到達 09:10 最晚出場時間',
+    }[signal['reason']]
+    price = signal.get('price')
+    price_line = f'最近收盤 {price:.2f}' if price is not None else '最近收盤 無有效 1 分 K'
+    vwap = signal.get('vwap')
+    vwap_line = f'｜VWAP {vwap:.2f}' if vwap is not None else ''
+    name = html_escape(position['name'])
+    message = (
+        f'🛑 <b>隔日沖出場提醒｜{code} {name}</b>\n'
+        f'訊號：{reason}（{signal["time"]}）\n'
+        f'策略基準價 {position["baseline"]:.2f}｜停損價 {signal["stop_price"]:.2f}\n'
+        f'{price_line}{vwap_line}\n'
+        f'基準日 {position["baseline_date"]}｜僅提醒，未自動下單'
+    )
+    if send_telegram(message):
+        _swing_exit_alerted.add(code)
+        _save_swing_exit_alert(code, signal)
+        print(f'[swing-exit] {code} {reason}，Telegram 已送出')
 
 
 def wait_for_gateway(deadline_sec: int = 1500, interval: int = 30):
@@ -388,6 +533,7 @@ def sync_universe() -> None:
     """重掃名單：新入選者訂閱＋回補；連續 DROP_STREAK 輪未入選且停留滿 MIN_RESIDENCE_MIN 才退訂。"""
     global _vshape_watch
     now = datetime.now()
+    load_swing_exit_positions()
 
     # 每輪重讀 UI 維護的 V 型監控清單，讓增刪標的在下一輪生效
     new_watch = load_vshape_watch()
@@ -399,27 +545,39 @@ def sync_universe() -> None:
                 _vshape_states.pop(code, None)
 
     fixed = {code: (_universe.get(code) or code) for code in fixed_codes()}
+    swing_fixed = {
+        code: info['name'] for code, info in _swing_exit_positions.items()
+    }
+    required = {**fixed, **swing_fixed}
     _ever_fixed.update(fixed)
 
     # 「首輪」以動態清單為準：固定清單先訂閱後 _universe 必然非空，
     # 若用 not _universe 判斷，首輪掃描失敗一次就再也補不滿 25 檔。
-    first_round = not any(code not in fixed for code in _universe)
+    first_round = not any(code not in required for code in _universe)
 
     # 固定監控標的先處理，不依賴 gateway 掃描：全市場快照在盤中可能逾時，
     # 若放在掃描之後，掃描失敗會連固定標的都訂不到。
-    for code, name in fixed.items():
+    for code, name in required.items():
         if code in _universe:
             _universe[code] = _universe[code] or name
             _universe_missed[code] = 0
-        elif not _subscribe(code, name, now) and code not in _fixed_watch_alerted:
-            # 訂閱失敗時整個 V 型功能等於沒開；只提醒一次，避免每分鐘洗版
-            _fixed_watch_alerted.add(code)
-            print(f'[universe] 固定標的 {code} 訂閱失敗，V 型反轉本日不會運作')
-            send_telegram(f"⚠️ <b>{code} {name} 訂閱失敗</b>\nV 型反轉今日不會運作，請檢查 Shioaji 合約或連線")
+        elif not _subscribe(code, name, now):
+            if code in fixed and code not in _fixed_watch_alerted:
+                # 訂閱失敗時整個 V 型功能等於沒開；只提醒一次，避免每分鐘洗版
+                _fixed_watch_alerted.add(code)
+                print(f'[universe] 固定標的 {code} 訂閱失敗，V 型反轉本日不會運作')
+                send_telegram(f"⚠️ <b>{code} {name} 訂閱失敗</b>\nV 型反轉今日不會運作，請檢查 Shioaji 合約或連線")
+            elif code in swing_fixed and code not in _swing_exit_subscribe_alerted:
+                _swing_exit_subscribe_alerted.add(code)
+                print(f'[swing-exit] {code} 訂閱失敗，今日不會監控出場')
+                send_telegram(
+                    f'⚠️ <b>隔日沖出場監控訂閱失敗｜{code} {html_escape(name)}</b>\n'
+                    '今日無法以即時 1 分 K 監控此標的，請檢查行情連線。'
+                )
 
     # UI 已移除的固定標的：退訂並清掉狀態
     for code in list(_universe):
-        if code in fixed:
+        if code in required:
             continue
         if code in _ever_fixed:
             _unsubscribe(code)
@@ -438,8 +596,8 @@ def sync_universe() -> None:
         return
 
     # 固定監控標的也算在 picked 內，下方淘汰迴圈才不會把它退訂。
-    # fixed 只有裸代號，這裡先用 _universe 已解析好的名字，避免把中文名覆寫回代號。
-    picked = {**{c: _universe.get(c) or c for c in fixed}, **picked}
+    # 使用 _universe 已解析好的名字，避免把中文名覆寫回代號。
+    picked = {**picked, **{c: _universe.get(c) or c for c in required}}
 
     # 開機首輪一次補滿（固定清單已先訂閱，不佔 added 名額），之後每輪最多新增 MAX_NEW_PER_SCAN 檔
     max_new = UNIVERSE_SIZE if first_round else MAX_NEW_PER_SCAN
@@ -1169,12 +1327,25 @@ def recompute_technical_cache():
         get_avg5_vol(code, _avg5_cache)  # 補齊缺漏的5日均量（首次呼叫才會打API）
         df = get_1min_kbars(code)
         if df.empty:
+            if code in _swing_exit_positions:
+                check_swing_exit(code, [], now)
             continue
         # recompute 在整分 0-4 秒觸發，此時 resample 的最後一根是「剛開始的當前分鐘」，
         # 量能與價位都還在變動；技術指標與 V 型判定都只該用已收盤的 K 棒。
         # 每檔重算 current_min：第一輪補 avg5 可能跨過整分邊界，固定值會少算剛收盤那根。
         current_min = pd.Timestamp(datetime.now()).floor('min')
         closed = df[df['ts'] < current_min]
+        if code in _swing_exit_positions:
+            bars = [
+                {
+                    't': row['ts'].strftime('%H:%M'),
+                    'low': float(row['low']),
+                    'close': float(row['close']),
+                    'volume': int(row['volume']),
+                }
+                for row in closed[['ts', 'low', 'close', 'volume']].to_dict('records')
+            ]
+            check_swing_exit(code, bars, now)
         if in_main:
             long_sigs, short_sigs = detect_technical_signals(closed)
             _last_bar_signals[code] = {'long': long_sigs, 'short': short_sigs}

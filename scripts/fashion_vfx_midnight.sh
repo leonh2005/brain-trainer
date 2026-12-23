@@ -45,7 +45,7 @@ sys.path.insert(0, '/Users/steven/Library/Application Support/Phosphene/app/curr
 from phosphene_client import Phosphene
 out, i = sys.argv[1], sys.argv[2]
 prompt = open(f'{out}/prompts/seg{i}.txt', encoding='utf-8').read().strip()
-ph = Phosphene(url='http://127.0.0.1:8931')
+ph = Phosphene()
 r = ph.video(prompt, engine='h3', quality='draft', seconds=5,
              extra={'h3_orientation': 'portrait', 'preset_label': f'fashion_vfx_seg{i}'})
 print(r['id'])
@@ -59,7 +59,7 @@ PY
 import sys
 sys.path.insert(0, '/Users/steven/Library/Application Support/Phosphene/app/current/agents')
 from phosphene_client import Phosphene
-j = Phosphene(url='http://127.0.0.1:8931').job(sys.argv[1]) or {}
+j = Phosphene().job(sys.argv[1]) or {}
 print((j.get('error') or j.get('status') or 'unknown')[:400])
 PY
 )

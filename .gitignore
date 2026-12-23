@@ -28,6 +28,7 @@ timesfm/model/*.safetensors
 
 # Log 檔案
 *.log
+logs/swing_exit_state.json
 # 輪替後的壓縮備份（command-center.log.0.gz 等）
 *.log.*.gz
 

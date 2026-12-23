@@ -20,6 +20,11 @@ def _clean_state(monkeypatch):
     monkeypatch.setattr(m, '_tick_cursor', {})
     monkeypatch.setattr(m, '_gateway_boot_id', 'boot-1')
     monkeypatch.setattr(m, '_snapshot_health', {'fail_streak': 0})
+    monkeypatch.setattr(m, '_swing_exit_positions', {})
+    monkeypatch.setattr(m, '_swing_exit_loaded', False)
+    monkeypatch.setattr(m, '_swing_exit_load_warned', False)
+    monkeypatch.setattr(m, '_swing_exit_alerted', set())
+    monkeypatch.setattr(m, '_swing_exit_subscribe_alerted', set())
     yield
 
 
