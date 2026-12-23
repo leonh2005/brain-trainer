@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-23 03:00:34",
-  "since": "2026-12-22 03:00:00",
+  "scanned_at": "2026-12-24 03:00:34",
+  "since": "2026-12-23 03:00:00",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -28,15 +28,15 @@
     },
     "財經新聞分析": {
       "exists": true,
-      "errors": 1,
-      "last_error": "2026-12-22 04:00:16,643 [WARNING] fetcher.ptt_fetcher: PTT article fetch failed https://www.ptt.cc/bbs/Stock/M.1797861151.A.053.html: HTTPSConnectionPool(host='www.ptt.cc', port=443): Read timed out. (read timeout=10)",
-      "fix": "網路逾時 → 確認目標服務可達，或增加 timeout 設定"
+      "errors": 0,
+      "last_error": null,
+      "fix": null
     },
     "川普監測": {
       "exists": true,
-      "errors": 20,
-      "last_error": "2026-12-22 09:45:04,999 WARNING 分析失敗：Congress Clears Sweeping AI Chip Curbs For China A — 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "fix": "尚無對應建議，需人工判斷"
+      "errors": 7,
+      "last_error": "2026-12-23 09:15:15,248 ERROR Telegram failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=10)",
+      "fix": "網路逾時 → 確認目標服務可達，或增加 timeout 設定"
     },
     "持倉新聞(台股)": {
       "exists": true,
@@ -46,9 +46,9 @@
     },
     "持倉新聞(美股)": {
       "exists": true,
-      "errors": 0,
-      "last_error": null,
-      "fix": null
+      "errors": 3,
+      "last_error": "2026-12-23 21:00:46,647 WARNING XLP 分析失敗，換下一個模型：gemini-3.1-flash-lite: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently e",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "HolaQuant": {
       "exists": true,
@@ -88,9 +88,9 @@
     },
     "盤中監控": {
       "exists": true,
-      "errors": 2,
-      "last_error": "檢查 3163 波若威 ... 推播失敗（已冷卻 30 分鐘）",
-      "fix": "尚無對應建議，需人工判斷"
+      "errors": 0,
+      "last_error": null,
+      "fix": null
     },
     "蝦皮軟纖監測": {
       "exists": true,
