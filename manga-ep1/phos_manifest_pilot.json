@@ -1,0 +1,23 @@
+[
+  {
+    "id": "S19_night_woods",
+    "image": "~/CCProject/manga-ep1/kos-bible/refs/clean/scene_night_woods_01.png",
+    "prompt": "1980s anime cel animation, three teenagers stand in a dark forest at night, Hikaru on the left, Madoka on the right, Kyosuke in the middle, nobody speaks, moonlight comes through the branches, crickets and wind in the leaves, static camera, cold blue night palette, flat cel shading, clean lineart",
+    "seconds": 3,
+    "quality": "draft"
+  },
+  {
+    "id": "S24_park_hug",
+    "image": "~/CCProject/manga-ep1/kos-bible/refs/clean/scene_park_dusk_01.png",
+    "prompt": "1980s anime cel animation, Hikaru (honey-blonde bob, red headband, pink raglan tee) hugs Kyosuke on an amusement park path at dusk, she looks up at him in silence for a moment, then says softly in Mandarin: \"我就知道會這樣！\" then falls silent, distant crowd and evening birds, static camera, warm rim light on her hair, flat cel shading, clean lineart",
+    "seconds": 3,
+    "quality": "draft"
+  },
+  {
+    "id": "S73_bar_talk",
+    "image": "~/CCProject/manga-ep1/kos-bible/refs/clean/scene_bar_01.png",
+    "prompt": "1980s anime cel animation, Hikaru sits at a bar counter at night with glass shelves behind her, she looks down in silence for a moment, then says quietly in Mandarin: \"我早就知道了。\" then falls silent, her mouth settling closed, low room tone and a glass set down on the counter, static camera, warm dim light, flat cel shading, clean lineart",
+    "seconds": 3,
+    "quality": "draft"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": "stevenhung2026/kaggle-gpu-probe-v2",
+  "title": "Kaggle GPU Probe v2",
+  "code_file": "probe.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

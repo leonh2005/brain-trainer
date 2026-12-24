@@ -144,3 +144,32 @@ opencode.json.backup.*
 # tw-reach：cookie 資料庫與 Firefox cookie 副本，絕不進 public repo
 .tmp_ffcookies/
 tw-reach/twscrape.db
+
+# 2026-12-24 未追蹤檔清理：SessionEnd hook 只要 git status 非空就發 Telegram，
+# 這些大檔／快照／執行期狀態不該進 public repo，ignore 掉才不會一直警告。
+# 大檔（GitHub 單檔上限 100MB；3.6G 行情 DB 只能留在本機）
+tw-spec-backtest/*.db
+tw-spec-backtest/*.db-*
+tts-tests/
+manga-ep1/kos-bible/
+manga-ep1/_archived_ep48/
+manga-ep1/ep01-op/
+manga-ep1/assets/
+reports/fashion_vfx/
+reports/mg_research/
+reports/out/
+.aoci/
+
+# 工具自動寫入的狀態、備份快照、暫存目錄
+.claude/autoharness/
+.agents/
+*.bak
+*.bak-*
+.DS_Store
+keep_sync_state.json
+data/holiday_guard_state.json
+
+# 執行期輸出（*.log 已全域忽略，這裡補 .err/.out 與 logs 下的 txt）
+*.err
+*.out
+logs/*.txt

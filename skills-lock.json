@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "skills": {
+    "scenario": {
+      "source": "scenario-labs/skills",
+      "sourceType": "github",
+      "skillPath": "skills/scenario/SKILL.md",
+      "computedHash": "0a2aee8b0c1006f3634b254cfc740fadbf27b11bcebd5b2425c3c50168480967"
+    },
+    "scenario-image": {
+      "source": "scenario-labs/skills",
+      "sourceType": "github",
+      "skillPath": "skills/scenario-image/SKILL.md",
+      "computedHash": "0af881145a87ba3ef1363c26e9b1358b45694533b7aeba2c08836532e8abf814"
+    },
+    "scenario-image-editing": {
+      "source": "scenario-labs/skills",
+      "sourceType": "github",
+      "skillPath": "skills/scenario-image-editing/SKILL.md",
+      "computedHash": "b3be9a4d0259209d70ae7768b082de48bcc77dd61464b99ff6fc80f0f2069177"
+    },
+    "scenario-inspiration": {
+      "source": "scenario-labs/skills",
+      "sourceType": "github",
+      "skillPath": "skills/scenario-inspiration/SKILL.md",
+      "computedHash": "32cbef9ae3b1772b4893464402b6cde26fd7503e0e70c626f90aef69c0c5fd90"
+    },
+    "scenario-multi-reference": {
+      "source": "scenario-labs/skills",
+      "sourceType": "github",
+      "skillPath": "skills/scenario-multi-reference/SKILL.md",
+      "computedHash": "d9a85d3dca09692b68e5a7db3b57b7caab9ba870572607645f4dc7050e0772e1"
+    }
+  }
+}

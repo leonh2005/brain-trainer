@@ -1,0 +1,306 @@
+{
+  "toonflowCanvas": true,
+  "nodes": [
+    {
+      "id": "070f4c7d-cea7-43c4-ae94-3ad4cbd1ea5a",
+      "type": "remote-videoGenerationNode",
+      "initialized": false,
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "label": "SC-01",
+        "prompt": "long stone staircase winding upward, afternoon sunlight through tree leaves, cicada summer atmosphere, wide shot, slow zoom in, 1980s retro anime background art, cel shading, film grain",
+        "promptModel": [
+          [
+            {
+              "type": "Write",
+              "text": "long stone staircase winding upward, afternoon sunlight through tree leaves, cicada summer atmosphere, wide shot, slow zoom in, 1980s retro anime background art, cel shading, film grain"
+            }
+          ]
+        ],
+        "model": "[\"comfyui\",\"ltx_t2v_standard\"]",
+        "resolution": "768x512",
+        "mode": "\"text\"",
+        "generateAudio": false,
+        "ratio": "3:2",
+        "other": {},
+        "handles": [
+          {
+            "id": "in",
+            "type": "target",
+            "dataType": [
+              "IMAGE",
+              "VIDEO",
+              "AUDIO",
+              "STRING"
+            ],
+            "label": "图片、视频、音频、文本输入"
+          },
+          {
+            "id": "video",
+            "type": "source",
+            "dataType": "VIDEO",
+            "label": "视频输出"
+          }
+        ],
+        "outputs": {},
+        "duration": 4,
+        "mediaTask": {
+          "taskId": "38423923-0b85-4e91-ad88-e639cc8e3612",
+          "directory": "/Users/steven/CCProject/toonflow-manga-ep1",
+          "canvasPath": "画布1.json",
+          "nodeId": "070f4c7d-cea7-43c4-ae94-3ad4cbd1ea5a",
+          "mediaType": "video",
+          "providerId": "comfyui",
+          "modelId": "ltx_t2v_standard",
+          "state": "failed",
+          "resumable": false
+        }
+      }
+    },
+    {
+      "id": "de247b2d-f349-4a81-8a55-bf8ce7a30c2e",
+      "type": "remote-videoGenerationNode",
+      "initialized": false,
+      "position": {
+        "x": 700,
+        "y": 0
+      },
+      "data": {
+        "label": "SC-02",
+        "prompt": "1boy, short black hair, school uniform untucked shirt, walking up stone stairs with school bag, seen from behind, afternoon light, medium shot, camera pans right, 1980s retro anime style, cel shading",
+        "promptModel": [
+          [
+            {
+              "type": "Write",
+              "text": "1boy, short black hair, school uniform untucked shirt, walking up stone stairs with school bag, seen from behind, afternoon light, medium shot, camera pans right, 1980s retro anime style, cel shading"
+            }
+          ]
+        ],
+        "model": "[\"comfyui\",\"ltx_t2v_3s\"]",
+        "resolution": "768x512",
+        "mode": "\"text\"",
+        "generateAudio": false,
+        "ratio": "3:2",
+        "other": {},
+        "handles": [
+          {
+            "id": "in",
+            "type": "target",
+            "dataType": [
+              "IMAGE",
+              "VIDEO",
+              "AUDIO",
+              "STRING"
+            ],
+            "label": "图片、视频、音频、文本输入"
+          },
+          {
+            "id": "video",
+            "type": "source",
+            "dataType": "VIDEO",
+            "label": "视频输出"
+          }
+        ],
+        "outputs": {},
+        "duration": 3,
+        "mediaTask": {
+          "taskId": "06264f82-b2e1-4a58-a426-54a83f03c8e4",
+          "directory": "/Users/steven/CCProject/toonflow-manga-ep1",
+          "canvasPath": "画布1.json",
+          "nodeId": "de247b2d-f349-4a81-8a55-bf8ce7a30c2e",
+          "mediaType": "video",
+          "providerId": "comfyui",
+          "modelId": "ltx_t2v_standard",
+          "state": "cancelled",
+          "resumable": false
+        }
+      }
+    },
+    {
+      "id": "fa829cdc-6e82-4475-8002-c9fffb54a626",
+      "type": "remote-videoGenerationNode",
+      "initialized": false,
+      "position": {
+        "x": 1400,
+        "y": 0
+      },
+      "data": {
+        "label": "SC-03",
+        "prompt": "tree leaves rustling in wind, sunlight flickering through, close-up, static camera, 1980s retro anime style, cel shading, film grain",
+        "promptModel": [
+          [
+            {
+              "type": "Write",
+              "text": "tree leaves rustling in wind, sunlight flickering through, close-up, static camera, 1980s retro anime style, cel shading, film grain"
+            }
+          ]
+        ],
+        "model": "[\"comfyui\",\"ltx_t2v_2s\"]",
+        "resolution": "768x512",
+        "mode": "\"text\"",
+        "generateAudio": false,
+        "ratio": "3:2",
+        "other": {},
+        "handles": [
+          {
+            "id": "in",
+            "type": "target",
+            "dataType": [
+              "IMAGE",
+              "VIDEO",
+              "AUDIO",
+              "STRING"
+            ],
+            "label": "图片、视频、音频、文本输入"
+          },
+          {
+            "id": "video",
+            "type": "source",
+            "dataType": "VIDEO",
+            "label": "视频输出"
+          }
+        ],
+        "outputs": {},
+        "duration": 2,
+        "mediaTask": {
+          "taskId": "9bb2ac73-321b-4975-9e6a-fef1efd66697",
+          "directory": "/Users/steven/CCProject/toonflow-manga-ep1",
+          "canvasPath": "画布1.json",
+          "nodeId": "fa829cdc-6e82-4475-8002-c9fffb54a626",
+          "mediaType": "video",
+          "providerId": "comfyui",
+          "modelId": "ltx_t2v_standard",
+          "state": "cancelled",
+          "resumable": false
+        }
+      }
+    },
+    {
+      "id": "20e9f4e4-27a9-4c2d-bca5-399940b498de",
+      "type": "remote-videoGenerationNode",
+      "initialized": false,
+      "position": {
+        "x": 2100,
+        "y": 0
+      },
+      "data": {
+        "label": "SC-04",
+        "prompt": "red straw hat flying through air above stone stairs, motion blur, summer light, medium shot, camera tilts down, 1980s retro anime style, cel shading",
+        "promptModel": [
+          [
+            {
+              "type": "Write",
+              "text": "red straw hat flying through air above stone stairs, motion blur, summer light, medium shot, camera tilts down, 1980s retro anime style, cel shading"
+            }
+          ]
+        ],
+        "model": "[\"comfyui\",\"ltx_t2v_3s\"]",
+        "resolution": "768x512",
+        "mode": "\"text\"",
+        "generateAudio": false,
+        "ratio": "3:2",
+        "other": {},
+        "handles": [
+          {
+            "id": "in",
+            "type": "target",
+            "dataType": [
+              "IMAGE",
+              "VIDEO",
+              "AUDIO",
+              "STRING"
+            ],
+            "label": "图片、视频、音频、文本输入"
+          },
+          {
+            "id": "video",
+            "type": "source",
+            "dataType": "VIDEO",
+            "label": "视频输出"
+          }
+        ],
+        "outputs": {},
+        "duration": 3,
+        "mediaTask": {
+          "taskId": "a46d9aa7-5101-4633-82d7-6ba49e1b3198",
+          "directory": "/Users/steven/CCProject/toonflow-manga-ep1",
+          "canvasPath": "画布1.json",
+          "nodeId": "20e9f4e4-27a9-4c2d-bca5-399940b498de",
+          "mediaType": "video",
+          "providerId": "comfyui",
+          "modelId": "ltx_t2v_standard",
+          "state": "cancelled",
+          "resumable": false
+        }
+      }
+    },
+    {
+      "id": "6d4c58a6-4753-4cec-ba91-307c8ab21263",
+      "type": "remote-videoGenerationNode",
+      "initialized": false,
+      "position": {
+        "x": 2800,
+        "y": 0
+      },
+      "data": {
+        "label": "SC-05",
+        "prompt": "red straw hat frozen mid-air, floating gently, mysterious light glow, hand reaching toward it, close-up, fast zoom in, 1980s retro anime style, cel shading",
+        "promptModel": [
+          [
+            {
+              "type": "Write",
+              "text": "red straw hat frozen mid-air, floating gently, mysterious light glow, hand reaching toward it, close-up, fast zoom in, 1980s retro anime style, cel shading"
+            }
+          ]
+        ],
+        "model": "[\"comfyui\",\"ltx_t2v_3s\"]",
+        "resolution": "768x512",
+        "mode": "\"text\"",
+        "generateAudio": false,
+        "ratio": "3:2",
+        "other": {},
+        "handles": [
+          {
+            "id": "in",
+            "type": "target",
+            "dataType": [
+              "IMAGE",
+              "VIDEO",
+              "AUDIO",
+              "STRING"
+            ],
+            "label": "图片、视频、音频、文本输入"
+          },
+          {
+            "id": "video",
+            "type": "source",
+            "dataType": "VIDEO",
+            "label": "视频输出"
+          }
+        ],
+        "outputs": {},
+        "duration": 3,
+        "mediaTask": {
+          "taskId": "7d6962e2-39bc-4ae2-bb71-47a9691f958d",
+          "directory": "/Users/steven/CCProject/toonflow-manga-ep1",
+          "canvasPath": "画布1.json",
+          "nodeId": "6d4c58a6-4753-4cec-ba91-307c8ab21263",
+          "mediaType": "video",
+          "providerId": "comfyui",
+          "modelId": "ltx_t2v_standard",
+          "state": "cancelled",
+          "resumable": false
+        }
+      }
+    }
+  ],
+  "edges": [],
+  "viewport": {
+    "x": 106,
+    "y": 425.19668874172186,
+    "zoom": 0.3536423841059603
+  }
+}

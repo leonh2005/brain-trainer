@@ -1,0 +1,16 @@
+[
+  {
+    "id": "S24_park_hug_v2",
+    "image": "~/CCProject/manga-ep1/kos-bible/refs/clean/scene_park_dusk_01.png",
+    "prompt": "1980s anime cel animation, Hikaru (honey-blonde bob, red headband, pink raglan tee) hugs Kyosuke on an amusement park path at dusk, she looks up at him in silence for a moment, then says softly in Mandarin: \"我就知道會這樣！\" then falls silent, distant crowd and evening birds, no text on screen, no lettering, no subtitles, static camera, warm rim light on her hair, flat cel shading, clean lineart",
+    "seconds": 3,
+    "quality": "draft"
+  },
+  {
+    "id": "S73_bar_close_v2",
+    "image": "~/CCProject/manga-ep1/kos-bible/refs/clean/char_hikaru_04.png",
+    "prompt": "1980s anime cel animation, close-up of Hikaru (honey-blonde bob, red headband) in a dim bar at night, warm light from the shelves behind her, she looks at the camera in silence for a moment, then says quietly in Mandarin: \"我早就知道了。\" then falls silent, her mouth settling closed, low room tone, no text on screen, no lettering, no subtitles, static camera, flat cel shading, clean lineart",
+    "seconds": 3,
+    "quality": "draft"
+  }
+]

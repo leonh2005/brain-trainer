@@ -1,0 +1,46 @@
+#AOCI-CODE-VOLUME: 1
+
+===/<repository>/===
+
+===/<repository>/command-center/===
+DESIGN_PROMPT.md[SG2T]: F:交给 Claude Design 的视觉设计需求摘要 | R:- | A:- | S:内容是提示词而非实作规范，改版面时以实际模板为准。
+README.md[SG3T]: F:指挥中心说明：五大区块、资料源与 API 一览 | R:- | A:- | S:资料源段落声明全部唯读；设计需求段落说明深色主题与响应式。
+_page_snapshot.html[SG2L]: F:仪表板静态快照，供离线比对版面 | R:- | A:- | S:快照非即时数据，不可当作运行时资料来源。
+agent.py[AA7S]: F:指挥中心 AI 聊天的只读 Agent（Claude Agent SDK）与 Bash 白名单护栏 | R:code:command-center/app.py | A:chat_stream | S:禁止 Write/Edit；Bash 禁复合命令、管线与重定向；sqlite3 必须 mode=ro；curl 仅限 localhost 且禁写档；白名单外命令直接拒绝。
+app.py[EU9L]: F:指揮中心 FastAPI 入口：卡片 API、代理、權限与網頁路由，含新策略與舊模擬帳入口 | R:code:command-center/sources.py,code:command-center/jobs.py,code:command-center/agent.py,code:command-center/templates/index.html | A:GET /api/signals/{name}, GET /paper, GET /paper-old, GET /api/paper/live, GET/POST /svc/{port}/{path}, POST /api/chat | S:內網 IP 直連跳過 BasicAuth，僅 Cloudflare 流量認證；/paper 優先回 reports/spec-live.html，/paper-old 才用舊四本帳；信號 API 仰賴 sources.SIGNALS 的 _wrap 信封。
+app.py.bak-20261217[EU3L]: F:2026-12-17 的 FastAPI 主控台歷史備份，不是目前 LaunchAgent 執行入口 | R:code:command-center/sources.py,code:command-center/jobs.py,code:command-center/agent.py | A:歷史路由、代理與卡片 API 快照 | S:-
+app.py.bak-20261223[EU3L]: F:2026-12-23 的 FastAPI 主控台歷史備份，不是目前 LaunchAgent 執行入口 | R:code:command-center/sources.py,code:command-center/jobs.py,code:command-center/agent.py | A:歷史路由、代理與卡片 API 快照 | S:-
+autofix.py[OR4T]: F:把主控台錯誤非同步委託給 cc_autofix.sh，避免阻塞 API 回應 | R:code:scripts/cc_autofix.sh | A:report(source,error,context_log) | S:-
+bonsai.py[IA5T]: F:通过 LM Studio CLI 加载或卸载本地 bonsai-27b 模型并回报状态 | R:code:command-center/app.py | A:is_local, status, start, stop | S:依赖 ~/.lmstudio/bin/lms；上下文固定 16384；仅允许本机请求；加载失败时 start 返回 reason 而非抛出。
+card_order.json[FC3T]: F:仪表板区块与卡片排序设定 | R:code:command-center/app.py | A:/api/card-order | S:由后端读写；前端不再使用 localStorage，换装置仍保留排序。
+deepseek_pro.py[IA5T]: F:通过 LM Studio 控制本地 DeepSeek V4 Pro 9B 越狱模型（加载、卸载、状态） | R:code:command-center/app.py | A:is_local, status, start, stop | S:依赖 ~/.lmstudio/bin/lms；上下文 16384；仅本机可用；与 bonsai 同构，切换模型前需先卸载另一模型。
+jobs.py[AW7M]: F:白名單任務執行器：subprocess 與 launchctl kickstart、執行狀態和連接埠探測 | R:code:command-center/app.py | A:JOBS, list_jobs, run, stop, status, is_running | S:外接硬碟服務先檢查 1TOWC 掛載；kickstart 不加 -k；bootout 後需 bootstrap；同一 job 已執行則不重複啟動。
+jobs.py.bak-20261217[AW3M]: F:2026-12-17 的白名單任務執行器歷史備份，不是目前入口 | R:code:command-center/app.py | A:JOBS、任務 run/stop/status 快照 | S:-
+pytest.ini[FQ3T]: F:pytest 设定（测试路径与选项） | R:- | A:- | S:仅影响 command-center 测试，不含其他子项目。
+route_planner.py[DN7L]: F:台湾大众运输路线规划：地址地理编码、transitous 查询、台铁班表降级与步行接驳 | R:code:command-center/app.py | A:plan, geocode_tw_address | S:无 API key；transitous 失败自动降级台铁班表并标注来源；buffer 限 0-60 分钟；未给起点时默认住家地址。
+sources.py[DA9L]: F:匯集各服務只讀資料與訊號；首頁波段卡由 spec-live 六策略狀態轉成摘要，舊四本帳保留供歷史頁使用 | R:code:command-center/support.py,code:command-center/app.py,code:command-center/jobs.py | A:SIGNALS, _wrap, spec_paper, paper, swing, pullback | S:所有卡片信號須經 _wrap 回傳 {ok,data,updated}；spec_paper 唯讀 tw-spec-backtest/reports/live_state.json；舊紙上帳 state 仍在 /Volumes/1TOWC。
+sources.py.bak-20261217[DA3L]: F:2026-12-17 的主控台唯讀資料源歷史備份，不是執行入口 | R:code:command-center/support.py | A:SIGNALS、_wrap 與行情摘要歷史快照 | S:-
+sources.py.bak-20261218[DA3L]: F:2026-12-18 的主控台唯讀資料源歷史備份，不是執行入口 | R:code:command-center/support.py | A:SIGNALS、_wrap 與行情摘要歷史快照 | S:-
+sources.py.bak-20261219[DA3L]: F:2026-12-19 的主控台唯讀資料源歷史備份，不是執行入口 | R:code:command-center/support.py | A:SIGNALS、_wrap 與行情摘要歷史快照 | S:-
+sources.py.bak-20261220[DA3L]: F:2026-12-20 的主控台唯讀資料源歷史備份，不是執行入口 | R:code:command-center/support.py | A:SIGNALS、_wrap 與行情摘要歷史快照 | S:-
+sources.py.bak-20261220-disposition[DA3L]: F:2026-12-20 disposition 分支的主控台資料源歷史備份，不是執行入口 | R:code:command-center/support.py | A:SIGNALS、_wrap 與 disposition 歷史快照 | S:-
+start-tunnel.sh[ON6T]: F:启动 Cloudflare Quick Tunnel 并把外网网址与一键登录链接推送到 Telegram | R:code:command-center/app.py | A:cloudflared, Telegram sendMessage | S:帐密与 token 从 .secrets 读取不内嵌；token 存在时附 ?k= 一键登录；URL 只推一次，重启会换网址。
+support.py[KA6M]: F:K 线形态识别与支撑位计算（锤子、十字、吞没、均线、整数关口、趋势线） | R:- | A:analyze_support, swing_low_support, ma_support, trendline_support | S:纯函数无 IO；输入为日 K 列表，样本不足时回空或 None，不猜测。
+
+===/<repository>/command-center/scratch/===
+guru_entry_data_min.json[FZ2T]: F:大户持仓报告的浓缩资料档（股神追踪用） | R:- | A:- | S:生成物可重建，勿手改。
+guru_entry_report.html[SZ2S]: F:大户持仓浓缩报告的静态 HTML 输出 | R:- | A:- | S:一次性产物，不参与任何服务。
+
+===/<repository>/command-center/templates/===
+daytrade_history.html[AU4S]: F:当冲候选命中历史复核页面 | R:code:command-center/app.py | A:/daytrade-history | S:只读展示 track 结果；无资料显示空表，不造假。
+index.html[AU9L]: F:指揮中心單頁前端：卡片輪詢與排序；波段卡展示新六策略回測指標與報告日期 | R:code:command-center/sources.py,code:command-center/templates/paper.html | A:#signals #route #life #tools, loadCard, renderPaper | S:卡片信號契約為 {ok,data,updated}；首頁波段卡資料 schema 須配合 /api/signals/paper；資料是最新生成狀態，不是即時行情。
+ma_watchlist.html[AU4S]: F:均线监控追踪标的编辑页面 | R:code:command-center/app.py | A:/ma-watchlist | S:与 scripts/ma_monitor.py 共用 config/ma_watchlist.json，改这里等于改排程标的。
+paper.html[AU5M]: F:四本独立模拟帐页面：持仓、停损目标、待进场与已出场 | R:code:command-center/sources.py | A:/paper | S:数据来自 paper_state_*.json，每本帐初始 200 万；已出场表格需有出清纪录才渲染。
+portfolio_holdings.html[AU5M]: F:持仓新闻监控标的的编辑页面 | R:code:command-center/app.py | A:/portfolio-holdings | S:储存供 portfolio-news-us 排程读取；仅编辑清单，不触发抓取。
+swing_history.html[AU4S]: F:隔日冲候选命中历史页面 | R:code:command-center/app.py | A:/swing-history | S:只读，资料来自 telebot track 档。
+youtube_channels.html[AU4S]: F:YouTube 追踪频道清单管理页面 | R:code:command-center/app.py | A:/youtube-channels | S:与 youtube-monitor 共用频道清单，改这里影响每日监控范围。
+
+===/<repository>/command-center/tests/===
+test_route_planner.py[TQ4M]: F:路线规划单元测试：地址解析、外部失败降级、排序与时间计算 | R:code:command-center/route_planner.py | A:pytest | S:以 monkeypatch 隔离外部 API，不打真实服务。
+test_signals_contract.py[TQ4T]: F:SIGNALS 回傳契約測試，涵蓋 _wrap 信封與首頁六策略 paper 投影 | R:code:command-center/sources.py | A:pytest, SIGNALS wrapper contract, spec_paper mapping | S:新增訊號若漏 @_wrap，前端 loadCard 會顯示讀取失敗；需跑此測試。
+test_signals_contract.py.bak-20261217[TQ2T]: F:2026-12-17 的 SIGNALS 契約測試歷史備份，不是目前測試入口 | R:code:command-center/sources.py | A:pytest 測試快照 | S:-
