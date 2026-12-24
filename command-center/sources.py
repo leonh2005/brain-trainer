@@ -318,6 +318,15 @@ PAPER_BOOKS = {
     'yin_after_high': '新高後陰線',
     'resonance': '策略共振 10日窗',
 }
+SPEC_LIVE_STATE = f'{CC}/tw-spec-backtest/reports/live_state.json'
+SPEC_PAPER_BOOKS = {
+    'SNR': 'SNR-A（日線）',
+    'JINHYUNG': '金亨俊新高法',
+    'TURTLE': '完整海龜',
+    'RESONANCE_W3': '策略共振（W=3 日）',
+    'VWAP': 'VWAP Reclaim（5分）',
+    'SNR_B': 'SNR-B（日線＋60分）',
+}
 
 
 def _screener_group(strategy: str):
@@ -443,6 +452,40 @@ def paper_live():
         books.append(d)
     now = datetime.now().strftime('%H:%M:%S')
     return {'books': books, 'updated': now}, now
+
+
+@_wrap
+def spec_paper():
+    """首頁波段卡片：使用新六策略的 live_daily 模擬結果。"""
+    state = _read_json(SPEC_LIVE_STATE)
+    raw_books = state.get('books')
+    if not isinstance(raw_books, dict):
+        raise ValueError('live_state.json 缺少 books')
+
+    books = []
+    for key, label in SPEC_PAPER_BOOKS.items():
+        raw = raw_books.get(key)
+        if not isinstance(raw, dict) or not isinstance(raw.get('metrics'), dict):
+            raise ValueError(f'live_state.json 缺少策略 {key}')
+        metrics = raw['metrics']
+        books.append({
+            'book': key,
+            'label': label,
+            'return_pct': metrics.get('total_return_pct'),
+            'trades': metrics.get('trades'),
+            'win_rate': metrics.get('win_rate'),
+            'avg_r': metrics.get('avg_r'),
+            'max_drawdown_pct': metrics.get('max_drawdown_pct'),
+            'open_positions': len(raw.get('open_positions') or []),
+            'today_signals': len(raw.get('today_signals') or []),
+        })
+
+    return {
+        'latest_date': state.get('latest_date'),
+        'generated_at': state.get('generated_at'),
+        'data_update': state.get('data_update'),
+        'books': books,
+    }, _mtime(SPEC_LIVE_STATE)
 
 
 @_wrap
@@ -1652,5 +1695,5 @@ SIGNALS = {
     'disposition': disposition, 'pullback': pullback, 'futures': futures_shadow,
     'vshape': vshape, 'holiday-guard': holiday_guard,
     'breakout20': breakout20, 'newhigh250': newhigh250, 'yin-after-high': yin_after_high,
-    'paper': paper, 'resonance': resonance, 'weakday': weakday, 'strongday': strongday,
+    'paper': spec_paper, 'resonance': resonance, 'weakday': weakday, 'strongday': strongday,
 }
