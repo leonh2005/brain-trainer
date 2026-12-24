@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>忠孝敦化站往右 10 分鐘｜聚落式 180 元午餐地圖</title>
+<style>
+:root{
+  --ink:#1d1b19; --muted:#6f675f; --line:#e6ded3; --bg:#fbf8f3; --card:#fff;
+  --accent:#b4471f; --accent2:#2f5d50; --hi:#fdf1e4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  line-height:1.65;-webkit-text-size-adjust:100%;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 72px}
+header.hero{background:linear-gradient(160deg,#241f1b 0%,#3b2f26 55%,#5a3a24 100%);color:#f6efe6;padding:44px 0 34px;margin-bottom:34px}
+header.hero .wrap{padding-bottom:0}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#d9b28c;margin:0 0 10px}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.25;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+.lede{color:#ded3c6;max-width:60ch;margin:0 0 20px;font-size:15.5px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.fact{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 13px;font-size:13px}
+.fact b{color:#ffd9b0}
+h2{font-size:clamp(20px,2.6vw,26px);margin:0;font-weight:800;letter-spacing:-.01em}
+h3{font-size:13px;letter-spacing:.08em;color:var(--accent2);margin:0 0 6px;text-transform:none}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:12.5px}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 8px;margin:0 0 30px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+section.block > h2{margin-bottom:4px}
+section.block > .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid #e3b79d}
+a:hover{border-bottom-color:var(--accent)}
+table.quick th:first-child,table.quick td:first-child{width:32%}
+table.quick th:nth-child(2),table.quick td:nth-child(2){width:14%}
+table.quick th:nth-child(3),table.quick td:nth-child(3){width:11%}
+thead th{text-align:right;font-size:12px;letter-spacing:.04em;color:var(--muted);font-weight:700;border-bottom:2px solid var(--line);padding:9px 10px;white-space:nowrap}
+thead th:nth-child(1),thead th:nth-child(2),thead th:nth-child(3),thead th:nth-child(4),thead th:nth-child(5),thead th:nth-child(8),thead th:nth-child(9){text-align:left}
+tbody td{border-bottom:1px solid #f1eae1;padding:10px 8px;vertical-align:top}
+tbody tr:hover{background:#fdfaf5}
+td.rank{font-weight:800;color:var(--accent);font-size:16px;width:42px}
+td.store{min-width:112px}
+td.store b{font-weight:700}
+td.price{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.walk{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--accent2);font-weight:700}
+td.g{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
+td.src{font-size:12px;color:var(--muted);min-width:88px}
+td.why{min-width:210px;font-size:13.2px;line-height:1.6}
+.badge{display:inline-block;margin-left:6px;font-size:11px;padding:1px 7px;border-radius:999px;vertical-align:1px;white-space:nowrap;font-weight:700}
+.b-in{background:#e6f2ea;color:#1f5a40}
+.b-warn{background:#fdf0d9;color:#8a5a12}
+.b-over{background:#fbe6e2;color:#9c2f1c}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -6px}
+.cluster{padding-top:26px}
+.chead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;margin-bottom:12px}
+section.cluster:first-of-type .chead{border-top:0;padding-top:0}
+.cmeta{display:flex;gap:6px}
+.pill{font-size:12px;background:var(--hi);border:1px solid #f0dcc6;color:#7a4a22;border-radius:999px;padding:3px 10px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:16px}
+.cgrid p,.cgrid li{font-size:13.5px;color:#443c35}
+.cgrid ul{margin:0;padding-left:18px}
+.cgrid li{margin-bottom:4px}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scen .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 10px}
+.scen .card .tagline{font-size:11px;letter-spacing:.16em;color:#b08b64;text-transform:uppercase;margin-bottom:4px}
+.scen .card h4{margin:0 0 10px;font-size:16px}
+.scen .card ol{margin:0;padding-left:20px;font-size:13.5px}
+.scen .card li{margin-bottom:7px}
+.scen .card b{font-weight:700}
+.note{font-size:13px;color:#4a423a;background:#fdfaf5;border-left:3px solid #d8c3a8;padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0 18px}
+.tag{font-size:12px;color:var(--muted);white-space:nowrap}
+footer{margin-top:26px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+footer p{margin:0 0 6px}
+@media (max-width:900px){
+  .cgrid{grid-template-columns:1fr}
+  .scen{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 14px 56px}
+  header.hero{padding:32px 0 26px}
+  section.block{padding:16px 14px 4px;border-radius:14px}
+  .tw{overflow:visible;margin:0}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tbody tr{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:8px 4px;background:#fff}
+  tbody td{border:0;border-bottom:1px dashed #f0e8dd;padding:7px 10px;display:flex;gap:12px;min-width:0}
+  tbody td:last-child{border-bottom:0}
+  tbody td::before{content:attr(data-label);flex:0 0 88px;color:var(--muted);font-size:11.5px;font-weight:700;padding-top:2px}
+  td.rank{font-size:14px}
+  td.why{min-width:0}
+  td.src{min-width:0}
+  td.store{align-items:center}
+  td.store b{font-size:15.5px}
+  /* 2026-12-08 修正：桌機的 table.quick 欄寬（32%/14%/11%）在手機 block 版會把值擠成
+     一行一字，這裡一律還原成自動寬度 */
+  table.quick td,table.quick th{width:auto!important}
+  td.rank{width:auto}
+  tbody td::before{flex:0 0 72px}
+}
+.store a{color:inherit;text-decoration:underline;text-decoration-color:#d8c3a8;text-underline-offset:2px}
+.maplink{font-size:11.5px;color:var(--accent2);text-decoration:none;white-space:nowrap;border-bottom:1px dotted currentColor}
+h2 .maplink{margin-left:10px;font-size:12px;font-weight:600}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Lunch Map / Cluster Edition</p>
+    <h1>忠孝敦化站往右 10 分鐘<br>聚落式 180 元午餐地圖</h1>
+    <p class="lede">出 2／3 號出口後往右（沿忠孝東路四段往東、往 216 巷與延吉街方向），先依巷弄切成 5 個聚落，聚落內再排名。共 30 家：15 家可穩定壓在 180 元內、4 家需控價、11 家超預算（仍列出並標記）。</p>
+    <div class="facts">
+      <span class="fact">查證日期 <b>2026-12-08</b></span>
+      <span class="fact">步行上限 <b>10 分鐘</b></span>
+      <span class="fact">預算 <b>180 元／人</b></span>
+      <span class="fact">聚落 <b>5 個</b></span>
+      <span class="fact">總家數 <b>30 家</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section class="block">
+  <h2>聚落速查表</h2>
+  <p class="sub">先看這張決定「往哪個方向走」，再點進聚落看排名。</p>
+  <div class="tw"><table class="quick">
+    <thead><tr><th>聚落</th><th>步行時間</th><th>家數</th><th>最推薦的一家</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-label="聚落"><a href="#c1">216 巷聚落</a></td>
+        <td data-label="步行">3–6 分鐘</td>
+        <td data-label="家數">8 家</td>
+        <td data-label="最推薦"><b>宜品福州乾拌麵</b><br><span class="muted">$120–160・4 分</span></td>
+      </tr>
+      <tr>
+        <td data-label="聚落"><a href="#c2">延吉街聚落</a></td>
+        <td data-label="步行">6–7 分鐘</td>
+        <td data-label="家數">7 家</td>
+        <td data-label="最推薦"><b>紅燈榮麵舖 延吉店</b><br><span class="muted">$90–150・7 分</span></td>
+      </tr>
+      <tr>
+        <td data-label="聚落"><a href="#c3">敦化南路東側巷弄聚落</a></td>
+        <td data-label="步行">2–5 分鐘</td>
+        <td data-label="家數">6 家</td>
+        <td data-label="最推薦"><b>隨意小吃</b><br><span class="muted">$100–160・3 分</span></td>
+      </tr>
+      <tr>
+        <td data-label="聚落"><a href="#c4">統領／205・223 巷聚落</a></td>
+        <td data-label="步行">3–5 分鐘</td>
+        <td data-label="家數">5 家</td>
+        <td data-label="最推薦"><b>鮮煮麵舖</b><br><span class="muted">$70–120・5 分</span></td>
+      </tr>
+      <tr>
+        <td data-label="聚落"><a href="#c5">光復南路側（國父紀念館）聚落</a></td>
+        <td data-label="步行">9–10 分鐘</td>
+        <td data-label="家數">4 家</td>
+        <td data-label="最推薦"><b>山本漢堡排</b><br><span class="muted">$300–400・10 分</span></td>
+      </tr>
+    </tbody>
+  </table></div>
+  <div class="note">
+    <b>一句話版本：</b>想吃飽又便宜 → 走 216 巷（宜品、不萊梅、新德士）。想吃小吃、接受排隊 → 延吉街 137 巷（紅燈榮、清真）。只想 20 分鐘解決 → 統領後方 223 巷（鮮煮麵舖、爭鮮）。敦化 187／190 巷與光復南路側，是「晚上與聚餐」的聚落，平日午餐不建議專程去。
+  </div>
+</section>
+
+  <section id="c1" class="cluster">
+    <div class="chead">
+      <h2>216 巷聚落<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%20216%20%E5%B7%B7%20%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5" target="_blank" rel="noopener">在 Google 地圖看這一帶</a></h2>
+      <div class="cmeta"><span class="pill">步行 3–6 分鐘</span><span class="pill">8 家</span></div>
+    </div>
+    <div class="cgrid">
+      <div><h3>範圍界定</h3><p>忠孝東路四段 216 巷主幹，含 8、11、16、19、27、32、40、51 弄與 52 號（北起忠孝東路，南至仁愛路四段 345 巷北緣）</p></div>
+      <div><h3>為什麼這樣切</h3><p>216 巷是東區唯一「一條巷子從早吃到宵夜」的完整街廓：巷口是燒臘、麵店、菜盒，巷底接到住宅區。切成一塊，是因為它的店幾乎都掛「216 巷」門牌，彼此步行 1–2 分鐘，換店成本最低。</p></div>
+      <div><h3>聚落特性</h3><ul><li>上班族＋晚間居酒屋客層混雜</li><li>中午 12:00–12:40 巷口排隊最長</li><li>小店多為 4–6 桌，翻桌快；麵店多吧檯位</li></ul></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>排名</th><th>店名</th><th>地址</th><th>均價（估）</th><th>招牌菜</th><th>步行</th><th>Google 評分／評論數</th><th>排這個名次的理由</th><th>來源</th></tr></thead>
+      <tbody>
+      <tr>
+        <td data-label="排名" class="rank">1</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B732%E5%BC%845%E8%99%9F" target="_blank" rel="noopener">宜品福州乾拌麵</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">忠孝東路四段216巷32弄5號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B732%E5%BC%845%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$120–160</td>
+        <td data-label="招牌菜">福州乾拌麵＋綜合湯</td>
+        <td data-label="步行" class="walk">4 分</td>
+        <td data-label="Google 評分" class="g">4.0 / 2,345</td>
+        <td data-label="排這個名次的理由" class="why">出餐快、份量與價位最平衡，單人吧檯坐下來 20 分鐘能解決，是這條巷子的預設值。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">2</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B719%E5%BC%845%E8%99%9F" target="_blank" rel="noopener">不萊梅 Bremen 忠孝店</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">忠孝東路四段216巷19弄5號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B719%E5%BC%845%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$120–200</td>
+        <td data-label="招牌菜">青醬蛤蜊義大利麵</td>
+        <td data-label="步行" class="walk">5 分</td>
+        <td data-label="Google 評分" class="g">4.4 / 1,770</td>
+        <td data-label="排這個名次的理由" class="why">主餐 120–200、免服務費又免費加麵加飯，飲料無限，是 180 內想吃「像一頓飯」的西式首選。</td>
+        <td data-label="來源" class="src">Google Maps＋mibaoma</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">3</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B732%E5%BC%848%E8%99%9F1%E6%A8%93" target="_blank" rel="noopener">珍膳園</a></b><span class="badge b-warn">需控價</span></td>
+        <td data-label="地址">忠孝東路四段216巷32弄8號1樓 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B732%E5%BC%848%E8%99%9F1%E6%A8%93" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$180–280</td>
+        <td data-label="招牌菜">蒸餃、蔥油餅、清蒸臭豆腐</td>
+        <td data-label="步行" class="walk">5 分</td>
+        <td data-label="Google 評分" class="g">4.2 / 779</td>
+        <td data-label="排這個名次的理由" class="why">北方麵食老館，11:00 就開、有冷氣與圓桌；單點麵食／蒸餃可控在 180，點菜就破線。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">4</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B732%E5%BC%846%E8%99%9F" target="_blank" rel="noopener">新德士港味燒臘舖</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">忠孝東路四段216巷32弄6號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B732%E5%BC%846%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$115–135</td>
+        <td data-label="招牌菜">燒臘便當（鴨腿飯）</td>
+        <td data-label="步行" class="walk">5 分</td>
+        <td data-label="Google 評分" class="g">3.9 / 519</td>
+        <td data-label="排這個名次的理由" class="why">想吃肉、想吃飽最直接的一盒；評分只有 3.9，但份量穩定、外帶快，避開 12:15 尖峰即可。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">5</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B732%E5%BC%843%E8%99%9F1%E6%A8%93" target="_blank" rel="noopener">青春素麵線（佛緣本店）</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">忠孝東路四段216巷32弄3號1樓 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B732%E5%BC%843%E8%99%9F1%E6%A8%93" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$60–100</td>
+        <td data-label="招牌菜">素麵線</td>
+        <td data-label="步行" class="walk">4 分</td>
+        <td data-label="Google 評分" class="g">4.4 / 712</td>
+        <td data-label="排這個名次的理由" class="why">銅板價、5 分鐘吃完，素食者與趕時間的人第一站；只賣麵線，想吃飽要加點。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">6</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B78%E5%BC%8412%E8%99%9F" target="_blank" rel="noopener">度小月擔仔麵 台北忠孝店</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">忠孝東路四段216巷8弄12號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B78%E5%BC%8412%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$120–180</td>
+        <td data-label="招牌菜">擔仔麵＋滷肉飯</td>
+        <td data-label="步行" class="walk">3 分</td>
+        <td data-label="Google 評分" class="g">4.0 / 1,536</td>
+        <td data-label="排這個名次的理由" class="why">離出口最近、名氣最大，但一碗份量小、屬觀光價，適合帶沒來過的朋友見識，不適合天天吃。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">7</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B719%E5%BC%8410%E8%99%9F" target="_blank" rel="noopener">平價快炒</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">忠孝東路四段216巷19弄10號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B719%E5%BC%8410%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$130–200</td>
+        <td data-label="招牌菜">青椒牛肉炒飯</td>
+        <td data-label="步行" class="walk">5 分</td>
+        <td data-label="Google 評分" class="g">4.1 / 1,894</td>
+        <td data-label="排這個名次的理由" class="why">兩人分食最划算；單人點一盤 130 的炒飯加白飯可壓在 180 內，但一個人點合菜容易失控。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">8</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B727%E5%BC%8414%E8%99%9F" target="_blank" rel="noopener">蕭家小館</a></b><span class="badge b-warn">需控價</span></td>
+        <td data-label="地址">忠孝東路四段216巷27弄14號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5216%E5%B7%B727%E5%BC%8414%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$150–220</td>
+        <td data-label="招牌菜">豆乾肉絲、水餃</td>
+        <td data-label="步行" class="walk">6 分</td>
+        <td data-label="Google 評分" class="g">3.9 / 1,105</td>
+        <td data-label="排這個名次的理由" class="why">家常菜火候有口碑（豆乾切得細），但菜色多為合菜份量，單人點不易控在 180，兩人剛好。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="c2" class="cluster">
+    <div class="chead">
+      <h2>延吉街聚落<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%20%E5%BB%B6%E5%90%89%E8%A1%97%20%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5" target="_blank" rel="noopener">在 Google 地圖看這一帶</a></h2>
+      <div class="cmeta"><span class="pill">步行 6–7 分鐘</span><span class="pill">7 家</span></div>
+    </div>
+    <div class="cgrid">
+      <div><h3>範圍界定</h3><p>延吉街 123–138 號一帶，含 131、137、138 巷（西以 216 巷為界，東至延吉街）</p></div>
+      <div><h3>為什麼這樣切</h3><p>延吉街與 216 巷平行，中間只隔一個街廓，但店型完全不同：這裡是老字號小吃、港式、拉麵的混合帶，巷口 137 巷 6 號連續三間店（紅燈榮、茶水攤、山城小聚）就是一個小型食物廣場。</p></div>
+      <div><h3>聚落特性</h3><ul><li>老字號小吃＋港式＋拉麵混雜</li><li>12:00 後 137 巷口排隊 10–15 人</li><li>多為 2–4 人座，翻桌中等；拉麵店需登記候位</li></ul></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>排名</th><th>店名</th><th>地址</th><th>均價（估）</th><th>招牌菜</th><th>步行</th><th>Google 評分／評論數</th><th>排這個名次的理由</th><th>來源</th></tr></thead>
+      <tbody>
+      <tr>
+        <td data-label="排名" class="rank">1</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%97137%E5%B7%B76-4%E8%99%9F" target="_blank" rel="noopener">紅燈榮麵舖 延吉店</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">延吉街137巷6-4號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%97137%E5%B7%B76-4%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$90–150</td>
+        <td data-label="招牌菜">擔仔麵、肉羹</td>
+        <td data-label="步行" class="walk">7 分</td>
+        <td data-label="Google 評分" class="g">4.6 / 1,283</td>
+        <td data-label="排這個名次的理由" class="why">這區評分最高的小吃店（4.6），出餐快、口味乾淨，15:00 休息，晚到就吃不到。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">2</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%97137%E5%B7%B77%E5%BC%841%E8%99%9F" target="_blank" rel="noopener">清真中國牛肉麵食館（大安）</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">延吉街137巷7弄1號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%97137%E5%B7%B77%E5%BC%841%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$150–200</td>
+        <td data-label="招牌菜">紅燒牛肉麵、斤餅</td>
+        <td data-label="步行" class="walk">7 分</td>
+        <td data-label="Google 評分" class="g">4.2 / 3,928</td>
+        <td data-label="排這個名次的理由" class="why">近 4,000 則的老字號，牛肉麵 150 剛好壓線；斤餅比麵更值得點，加一份就到 200 上限。</td>
+        <td data-label="來源" class="src">Google Maps＋popdaily</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">3</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%97138%E5%B7%B71%E8%99%9F" target="_blank" rel="noopener">陳記外省麵</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">延吉街138巷1號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%97138%E5%B7%B71%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$90–140</td>
+        <td data-label="招牌菜">餛飩乾拌麵</td>
+        <td data-label="步行" class="walk">7 分</td>
+        <td data-label="Google 評分" class="g">3.9 / 1,048</td>
+        <td data-label="排這個名次的理由" class="why">一碗 90 元、大骨湯熬得實在，評分低於實際實力；想吃粗飽又不想排隊時的穩定牌。</td>
+        <td data-label="來源" class="src">Google Maps＋popdaily</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">4</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%97137%E5%B7%B76%E4%B9%8B2%E8%99%9F" target="_blank" rel="noopener">香港茶水攤 延吉店</a></b><span class="badge b-warn">需控價</span></td>
+        <td data-label="地址">延吉街137巷6之2號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%97137%E5%B7%B76%E4%B9%8B2%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$150–250</td>
+        <td data-label="招牌菜">撈麵、菠蘿油</td>
+        <td data-label="步行" class="walk">7 分</td>
+        <td data-label="Google 評分" class="g">4.0 / 3,209</td>
+        <td data-label="排這個名次的理由" class="why">想吃港式時最穩的選擇，但撈麵＋飲料就破 180，屬「需控價」；單點一麵不加飲料可過關。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">5</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%97137%E5%B7%B722%E8%99%9F" target="_blank" rel="noopener">麵屋壹の穴 ICHI</a></b><span class="badge b-over">超預算</span></td>
+        <td data-label="地址">延吉街137巷22號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%97137%E5%B7%B722%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$230–280</td>
+        <td data-label="招牌菜">拉麵（濃厚系）</td>
+        <td data-label="步行" class="walk">7 分</td>
+        <td data-label="Google 評分" class="g">4.2 / 2,800</td>
+        <td data-label="排這個名次的理由" class="why">排隊名店、湯頭有水準，但一碗 230 起跳，明確超預算；留給「今天就是想喝濃湯」的日子。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">6</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%9770%E5%B7%B75%E5%BC%8410%E8%99%9F" target="_blank" rel="noopener">不一樣乾麵</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">延吉街70巷5弄10號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%9770%E5%B7%B75%E5%BC%8410%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$70–150</td>
+        <td data-label="招牌菜">香辣肉燥乾麵</td>
+        <td data-label="步行" class="walk">6 分</td>
+        <td data-label="Google 評分" class="g">4.0 / 968</td>
+        <td data-label="排這個名次的理由" class="why">全區最便宜的一碗 70 元，加自製辣醬是重點；位置在忠孝東路北側，需過一次馬路。</td>
+        <td data-label="來源" class="src">Google Maps＋popdaily</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">7</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%97138%E5%B7%B72%E8%99%9F" target="_blank" rel="noopener">秦味館</a></b><span class="badge b-over">超預算</span></td>
+        <td data-label="地址">延吉街138巷2號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BB%B6%E5%90%89%E8%A1%97138%E5%B7%B72%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$250–400（合菜）</td>
+        <td data-label="招牌菜">油潑麵、烤羊肉串</td>
+        <td data-label="步行" class="walk">7 分</td>
+        <td data-label="Google 評分" class="g">4.6 / 4,128</td>
+        <td data-label="排這個名次的理由" class="why">陝西菜名店，4.6 分實至名歸，但屬合菜消費；單人午餐會爆預算兩倍以上。</td>
+        <td data-label="來源" class="src">Google Maps＋popdaily</td>
+      </tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="c3" class="cluster">
+    <div class="chead">
+      <h2>敦化南路東側巷弄聚落<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%20%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E6%9D%B1%E5%81%B4%E5%B7%B7%E5%BC%84%20%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5" target="_blank" rel="noopener">在 Google 地圖看這一帶</a></h2>
+      <div class="cmeta"><span class="pill">步行 2–5 分鐘</span><span class="pill">6 家</span></div>
+    </div>
+    <div class="cgrid">
+      <div><h3>範圍界定</h3><p>敦化南路一段 187、190 巷為主，含 161、169、233 巷（以敦化南路為軸、忠孝東路兩側第一排巷弄）</p></div>
+      <div><h3>為什麼這樣切</h3><p>這幾條巷子都直接從敦化南路一段開口、彼此步行 2 分鐘內，但店型一致地偏向「晚上」：餐酒館、日料、咖啡。切成一塊，是因為它們共同構成東區單價最高的一條午餐帶，剛好可以跟 216 巷對照。注意：187 巷在敦化南路東側，190／233 巷在西側，要走這幾家需先過一次馬路。</p></div>
+      <div><h3>聚落特性</h3><ul><li>餐酒館／日料／咖啡為主，晚上 18:00 後才是主場</li><li>中午多數店不開或只做商業午餐</li><li>座位型態為 2–4 人桌、裝潢取勝；幾乎都要訂位</li></ul></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>排名</th><th>店名</th><th>地址</th><th>均價（估）</th><th>招牌菜</th><th>步行</th><th>Google 評分／評論數</th><th>排這個名次的理由</th><th>來源</th></tr></thead>
+      <tbody>
+      <tr>
+        <td data-label="排名" class="rank">1</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5187%E5%B7%B753%E8%99%9F" target="_blank" rel="noopener">隨意小吃</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">敦化南路一段187巷53號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5187%E5%B7%B753%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$100–160</td>
+        <td data-label="招牌菜">青椒牛肉蛋炒飯</td>
+        <td data-label="步行" class="walk">3 分</td>
+        <td data-label="Google 評分" class="g">3.6 / 879</td>
+        <td data-label="排這個名次的理由" class="why">這條巷子唯一 180 內能吃飽的熱炒攤；Google 3.6 偏低（部落客普遍覺得被低估），尖峰要等。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">2</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5233%E5%B7%B711%E8%99%9F" target="_blank" rel="noopener">1976 道地香港美食 敦南本店</a></b><span class="badge b-warn">需控價</span></td>
+        <td data-label="地址">敦化南路一段233巷11號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5233%E5%B7%B711%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$150–250</td>
+        <td data-label="招牌菜">煲仔飯、乾炒牛河</td>
+        <td data-label="步行" class="walk">2 分</td>
+        <td data-label="Google 評分" class="g">4.1 / 2,577</td>
+        <td data-label="排這個名次的理由" class="why">離出口 2 分鐘、這區最穩的港式；單點撈麵／飯類可靠近 180，點煲仔飯就破線。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">3</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5190%E5%B7%B743%E8%99%9F" target="_blank" rel="noopener">岡心食堂</a></b><span class="badge b-over">超預算</span></td>
+        <td data-label="地址">敦化南路一段190巷43號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5190%E5%B7%B743%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$300–500</td>
+        <td data-label="招牌菜">日式定食、生魚片</td>
+        <td data-label="步行" class="walk">5 分</td>
+        <td data-label="Google 評分" class="g">4.9 / 4,987</td>
+        <td data-label="排這個名次的理由" class="why">近 5,000 則 4.9 分，是整份名單評分最高；帶客戶、慶生的第一選擇，但預算差一倍以上。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">4</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5187%E5%B7%B772%E8%99%9F" target="_blank" rel="noopener">Mamak 檔 星馬料理 忠孝店</a></b><span class="badge b-over">超預算</span></td>
+        <td data-label="地址">敦化南路一段187巷72號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5187%E5%B7%B772%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$250–350</td>
+        <td data-label="招牌菜">印度烤餅、甘榜炒飯</td>
+        <td data-label="步行" class="walk">5 分</td>
+        <td data-label="Google 評分" class="g">4.1 / 5,659</td>
+        <td data-label="排這個名次的理由" class="why">星馬料理名店、份量大，兩人分食一人約 250；單人點一份主餐就爆預算。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">5</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5161%E5%B7%B71-1%E8%99%9F" target="_blank" rel="noopener">勝利洋食</a></b><span class="badge b-over">超預算</span></td>
+        <td data-label="地址">敦化南路一段161巷1-1號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5161%E5%B7%B71-1%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$250–350</td>
+        <td data-label="招牌菜">日式洋食（漢堡排／咖哩）</td>
+        <td data-label="步行" class="walk">3 分</td>
+        <td data-label="Google 評分" class="g">4.7 / 2,857</td>
+        <td data-label="排這個名次的理由" class="why">4.7 高分、環境舒服，是「想吃好一點」的日常升級版；價位仍在聚餐級。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">6</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5169%E5%B7%B73%E8%99%9F" target="_blank" rel="noopener">吐司利亞三號 敦南店</a></b><span class="badge b-over">超預算</span></td>
+        <td data-label="地址">敦化南路一段169巷3號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%95%A6%E5%8C%96%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5169%E5%B7%B73%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$350–500</td>
+        <td data-label="招牌菜">地中海早午餐</td>
+        <td data-label="步行" class="walk">3 分</td>
+        <td data-label="Google 評分" class="g">4.6 / 5,712</td>
+        <td data-label="排這個名次的理由" class="why">5,700 則的早午餐名店，可久坐、適合談事情；一人一餐 350 起，純午餐不划算。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="c4" class="cluster">
+    <div class="chead">
+      <h2>統領／205・223 巷聚落<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%20%E7%B5%B1%E9%A0%98%EF%BC%8F205%E3%83%BB223%20%E5%B7%B7%20%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5" target="_blank" rel="noopener">在 Google 地圖看這一帶</a></h2>
+      <div class="cmeta"><span class="pill">步行 3–5 分鐘</span><span class="pill">5 家</span></div>
+    </div>
+    <div class="cgrid">
+      <div><h3>範圍界定</h3><p>忠孝東路四段北側 205 巷、223 巷，含統領廣場（209 號）與明曜百貨對側街廓</p></div>
+      <div><h3>為什麼這樣切</h3><p>出站後往右過馬路就是統領廣場，後面兩條巷子（205、223）是東區少數「白天也营业」的北側巷弄。跟 187／190 巷隔著 100–300 公尺，但客層是逛街客與百貨上班族，價位帶明顯低一階。</p></div>
+      <div><h3>聚落特性</h3><ul><li>百貨／逛街客＋周邊辦公大樓</li><li>週末 13:00 後排隊明顯，平日中午反而鬆</li><li>連鎖店與老麵攤並存；座位多、翻桌快</li></ul></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>排名</th><th>店名</th><th>地址</th><th>均價（估）</th><th>招牌菜</th><th>步行</th><th>Google 評分／評論數</th><th>排這個名次的理由</th><th>來源</th></tr></thead>
+      <tbody>
+      <tr>
+        <td data-label="排名" class="rank">1</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5223%E5%B7%B751%E8%99%9F" target="_blank" rel="noopener">鮮煮麵舖</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">忠孝東路四段223巷51號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5223%E5%B7%B751%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$70–120</td>
+        <td data-label="招牌菜">乾麵、餛飩湯</td>
+        <td data-label="步行" class="walk">5 分</td>
+        <td data-label="Google 評分" class="g">4.4 / 248</td>
+        <td data-label="排這個名次的理由" class="why">前身是 223 巷無名阿婆麵店，手藝延續、價格沒漲；評論數少所以排名不飆高，實際回訪率極高。</td>
+        <td data-label="來源" class="src">Google Maps＋niniyeh</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">2</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5205%E5%B7%B729%E5%BC%847%E8%99%9F" target="_blank" rel="noopener">弍佃 関東煮</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">忠孝東路四段205巷29弄7號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5205%E5%B7%B729%E5%BC%847%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$150–220</td>
+        <td data-label="招牌菜">關東煮（自選）</td>
+        <td data-label="步行" class="walk">4 分</td>
+        <td data-label="Google 評分" class="g">4.5 / 1,232</td>
+        <td data-label="排這個名次的理由" class="why">配料自選、可精準控在 150–180，湯頭清甜；下午 15:00 才開，只適合晚一點的午餐。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">3</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5209%E8%99%9F2%E6%A8%93" target="_blank" rel="noopener">爭鮮迴轉壽司 忠孝店</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">忠孝東路四段209號2樓 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5209%E8%99%9F2%E6%A8%93" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$150–200</td>
+        <td data-label="招牌菜">鮭魚握壽司</td>
+        <td data-label="步行" class="walk">3 分</td>
+        <td data-label="Google 評分" class="g">3.9 / 3,044</td>
+        <td data-label="排這個名次的理由" class="why">出站 3 分鐘、免候位、一人也好坐；連鎖品質，優點是「永遠吃得到」而非驚喜。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">4</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5223%E5%B7%B747%E8%99%9F" target="_blank" rel="noopener">樂檸漢堡 THEFREEN 忠孝敦化門市</a></b><span class="badge b-in">預算內</span></td>
+        <td data-label="地址">忠孝東路四段223巷47號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5223%E5%B7%B747%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$150–200</td>
+        <td data-label="招牌菜">手打牛肉堡</td>
+        <td data-label="步行" class="walk">4 分</td>
+        <td data-label="Google 評分" class="g">3.8 / 298</td>
+        <td data-label="排這個名次的理由" class="why">想吃漢堡時的快速解，套餐價透明；3.8 分主要是座位少、尖峰擁擠。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">5</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5223%E5%B7%B712%E8%99%9F" target="_blank" rel="noopener">爭厚厚切牛排 忠孝店</a></b><span class="badge b-over">超預算</span></td>
+        <td data-label="地址">忠孝東路四段223巷12號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5223%E5%B7%B712%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$250–400</td>
+        <td data-label="招牌菜">厚切牛排</td>
+        <td data-label="步行" class="walk">4 分</td>
+        <td data-label="Google 評分" class="g">4.5 / 1,582</td>
+        <td data-label="排這個名次的理由" class="why">4.5 分、肉量足，是這區想吃蛋白質的答案；排餐 250 起，預算直接翻倍。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="c5" class="cluster">
+    <div class="chead">
+      <h2>光復南路側（國父紀念館）聚落<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%20%E5%85%89%E5%BE%A9%E5%8D%97%E8%B7%AF%E5%81%B4%EF%BC%88%E5%9C%8B%E7%88%B6%E7%B4%80%E5%BF%B5%E9%A4%A8%EF%BC%89%20%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5" target="_blank" rel="noopener">在 Google 地圖看這一帶</a></h2>
+      <div class="cmeta"><span class="pill">步行 9–10 分鐘</span><span class="pill">4 家</span></div>
+    </div>
+    <div class="cgrid">
+      <div><h3>範圍界定</h3><p>光復南路 260、280、290 巷一帶（東以光復南路為界，西接延吉街 233 巷）</p></div>
+      <div><h3>為什麼這樣切</h3><p>步行 9–10 分鐘剛好壓在範圍上限。這區是東區的「聚餐帶」：義式、日式、餐酒館密度高，但幾乎沒有 180 元的選項——切成一塊的價值，是讓你一眼看出「這裡不該用來吃平日午餐」。</p></div>
+      <div><h3>聚落特性</h3><ul><li>聚餐／約會取向，在地上班族比例低</li><li>平日晚間與週末客滿，中午反而有位</li><li>多為 4 人以上桌型，單人用餐較尷尬</li></ul></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>排名</th><th>店名</th><th>地址</th><th>均價（估）</th><th>招牌菜</th><th>步行</th><th>Google 評分／評論數</th><th>排這個名次的理由</th><th>來源</th></tr></thead>
+      <tbody>
+      <tr>
+        <td data-label="排名" class="rank">1</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%85%89%E5%BE%A9%E5%8D%97%E8%B7%AF260%E5%B7%B71%E8%99%9F" target="_blank" rel="noopener">山本漢堡排</a></b><span class="badge b-over">超預算</span></td>
+        <td data-label="地址">光復南路260巷1號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%85%89%E5%BE%A9%E5%8D%97%E8%B7%AF260%E5%B7%B71%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$300–400</td>
+        <td data-label="招牌菜">漢堡排定食</td>
+        <td data-label="步行" class="walk">10 分</td>
+        <td data-label="Google 評分" class="g">4.0 / 3,232</td>
+        <td data-label="排這個名次的理由" class="why">這區最接近「一個人也能吃」的店，白飯／味噌湯可續；但一份定食 300 起，仍屬超預算。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">2</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%85%89%E5%BE%A9%E5%8D%97%E8%B7%AF260%E5%B7%B75%E8%99%9F" target="_blank" rel="noopener">雅朵義大利餐館</a></b><span class="badge b-over">超預算</span></td>
+        <td data-label="地址">光復南路260巷5號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%85%89%E5%BE%A9%E5%8D%97%E8%B7%AF260%E5%B7%B75%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$350–500</td>
+        <td data-label="招牌菜">手工義大利麵</td>
+        <td data-label="步行" class="walk">10 分</td>
+        <td data-label="Google 評分" class="g">4.4 / 1,455</td>
+        <td data-label="排這個名次的理由" class="why">商業午餐有水準、服務穩定，適合兩人小聚；價位是 216 巷的兩倍。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">3</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%85%89%E5%BE%A9%E5%8D%97%E8%B7%AF290%E5%B7%B732%E8%99%9F" target="_blank" rel="noopener">PASTAIO 手工義大利麵 光復店</a></b><span class="badge b-over">超預算</span></td>
+        <td data-label="地址">光復南路290巷32號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%85%89%E5%BE%A9%E5%8D%97%E8%B7%AF290%E5%B7%B732%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$350–500</td>
+        <td data-label="招牌菜">手工生麵</td>
+        <td data-label="步行" class="walk">9 分</td>
+        <td data-label="Google 評分" class="g">4.2 / 3,274</td>
+        <td data-label="排這個名次的理由" class="why">麵體是東區前段班，價位也是；排隊名店，中午 12:30 前到比較不用等。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      <tr>
+        <td data-label="排名" class="rank">4</td>
+        <td data-label="店名" class="store"><b><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%85%89%E5%BE%A9%E5%8D%97%E8%B7%AF290%E5%B7%B748%E8%99%9F" target="_blank" rel="noopener">豬跳舞小餐館</a></b><span class="badge b-over">超預算</span></td>
+        <td data-label="地址">光復南路290巷48號 <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%85%89%E5%BE%A9%E5%8D%97%E8%B7%AF290%E5%B7%B748%E8%99%9F" target="_blank" rel="noopener">地圖</a></td>
+        <td data-label="均價（估）" class="price">$400–600</td>
+        <td data-label="招牌菜">義式燉飯、豬排</td>
+        <td data-label="步行" class="walk">9 分</td>
+        <td data-label="Google 評分" class="g">4.6 / 4,910</td>
+        <td data-label="排這個名次的理由" class="why">近 5,000 則 4.6 分，帶客戶最不會出錯的一間；但一餐 400 起，與 180 預算無關。</td>
+        <td data-label="來源" class="src">Google Maps</td>
+      </tr>
+      </tbody>
+    </table></div>
+  </section>
+
+<section class="block">
+  <h2>三種情境的快速決策</h2>
+  <p class="sub">不用整份看完，按今天的心情挑一欄。</p>
+  <div class="scen">
+    <div class="card">
+      <div class="tagline">情境 A</div>
+      <h4>想吃最快（20 分鐘內回到座位）</h4>
+      <ol>
+        <li><b>鮮煮麵舖</b><br><span class="muted">223 巷 51 號・5 分・$70–120・乾麵＋餛飩湯，點完 3 分鐘上桌</span></li>
+        <li><b>青春素麵線</b><br><span class="muted">216 巷 32 弄 3 號・4 分・$60–100・站著吃也行的速度</span></li>
+        <li><b>宜品福州乾拌麵</b><br><span class="muted">216 巷 32 弄 5 號・4 分・$120–160・吧檯位單人最快</span></li>
+        <li><b>爭鮮忠孝店</b><br><span class="muted">忠孝東路四段 209 號 2F・3 分・$150–200・免候位，拿盤就走</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="tagline">情境 B</div>
+      <h4>想吃得飽（180 元內最大化）</h4>
+      <ol>
+        <li><b>不萊梅 Bremen</b><br><span class="muted">216 巷 19 弄 5 號・4 分・$120–200・免費加麵加飯＋飲料無限</span></li>
+        <li><b>新德士燒臘</b><br><span class="muted">216 巷 32 弄 6 號・5 分・$115–135・一盒便當蛋白質最扎實</span></li>
+        <li><b>清真中國牛肉麵</b><br><span class="muted">延吉街 137 巷 7 弄 1 號・7 分・$150–200・麵＋斤餅，飽到晚上</span></li>
+        <li><b>平價快炒</b><br><span class="muted">216 巷 19 弄 10 號・5 分・$130–200・兩人分食最划算</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="tagline">情境 C</div>
+      <h4>想帶客戶（預算放寬到 400–600）</h4>
+      <ol>
+        <li><b>岡心食堂</b><br><span class="muted">敦化南路一段 190 巷 43 號・5 分・4.9／4,987・日料，最不失分</span></li>
+        <li><b>豬跳舞小餐館</b><br><span class="muted">光復南路 290 巷 48 號・9 分・4.6／4,910・義式，氣氛好</span></li>
+        <li><b>秦味館</b><br><span class="muted">延吉街 138 巷 2 號・7 分・4.6／4,128・陝西菜，有話題</span></li>
+        <li><b>雅朵義大利餐館</b><br><span class="muted">光復南路 260 巷 5 號・10 分・4.4／1,455・商業午餐體面</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>排除名單（查證後不列入）</h2>
+  <p class="sub">這些是「看起來該在名單裡、但實際不行」的店，寫出來避免下次又查一次。</p>
+  <div class="tw"><table>
+    <thead><tr><th>店家</th><th>原因</th><th>類型</th></tr></thead>
+    <tbody>
+      <tr><td data-label="店家"><b>撒福豆 無麩質蔬食（忠孝店，216 巷 16 號 2 樓之 3）</b></td><td data-label="原因">4.7／1,209 是 216 巷評分最高，但 Google 營業時間顯示週一、二、四僅 17:00–20:00、週三休息，只有週五～日 11:30 開始營業；平日午餐吃不到，故不列入排名。</td><td data-label="類型" class="tag">時段不符</td></tr>
+      <tr><td data-label="店家"><b>江蘇菜盒店</b></td><td data-label="原因">原列為 216 巷 3 弄 6 號，查證後實為「忠孝東路<b>三段</b>216 巷 3 弄 6 號」（忠孝復興側），距出口約 1 公里，不在往右範圍。</td><td data-label="類型" class="tag">地址不符範圍</td></tr>
+      <tr><td data-label="店家"><b>頂好名店城（忠孝東路四段 97 號一帶）</b></td><td data-label="原因">位於敦化南路<b>西側</b>，出站往右不會經過，需回頭過馬路。</td><td data-label="類型" class="tag">方向不符</td></tr>
+      <tr><td data-label="店家"><b>饌味香鍋貼麵食館（170 巷 6 弄 6 號）</b></td><td data-label="原因">170 巷在敦化南路西側，屬「往左」範圍。</td><td data-label="類型" class="tag">方向不符</td></tr>
+      <tr><td data-label="店家"><b>老友記粥麵飯館（敦化南路一段 232 巷 16 號）</b></td><td data-label="原因">232 巷在敦化南路西側，步行需先過敦化南路再往回。</td><td data-label="類型" class="tag">方向不符</td></tr>
+      <tr><td data-label="店家"><b>天府麵庄（光復南路 290 巷 51 號）</b></td><td data-label="原因">評分 4.2／982 不錯，但 Google 顯示 17:00 才開始營業，中午吃不到。</td><td data-label="類型" class="tag">時段不符</td></tr>
+      <tr><td data-label="店家"><b>大鼎豬血湯（延吉街 249 號）</b></td><td data-label="原因">4.0／2,654、豬血湯 90 元很划算，但步行約 13 分鐘、接近 1 公里，超出 10 分鐘上限。</td><td data-label="類型" class="tag">距離超出</td></tr>
+      <tr><td data-label="店家"><b>金魚日本料理（延吉街 233 巷 18 號）</b></td><td data-label="原因">4.1／5,619，散壽司 599 元；步行約 11 分鐘且明顯超預算。</td><td data-label="類型" class="tag">距離＋預算</td></tr>
+      <tr><td data-label="店家"><b>東區粉圓（216 巷 38 號）</b></td><td data-label="原因">4.0／7,701 的排隊冰店，但屬甜點不是一餐，故不列入排名（吃完飯可以順路）。</td><td data-label="類型" class="tag">非正餐</td></tr>
+      <tr><td data-label="店家"><b>惡犬食堂、夜酌居酒屋、赤曜居酒屋、Cozy Taipei</b></td><td data-label="原因">評分都很高（4.4–5.0），但 18:00 後才開，平日午餐無法使用。</td><td data-label="類型" class="tag">時段不符</td></tr>
+      <tr><td data-label="店家"><b>上順興香Q飯糰（原稱 216 巷 11 號）</b></td><td data-label="原因">Google 上同名店為「信義區基隆路一段 53 號」（4.7／1,414），216 巷位址查無對應店家，疑已歇業或搬遷。</td><td data-label="類型" class="tag">資訊矛盾</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>方法與限制</h2>
+  <p><b>評分／評論數：</b>Google Maps 公開頁面，2026-12-08 抓取。數字為當下快照，店家每天變動，出發前建議再看一次。</p>
+  <p><b>步行時間：</b>以 2／3 號出口（敦化南路×忠孝東路東南角）為原點，用店家座標算直線距離 ×1.2（巷弄繞行係數）÷ 85 公尺／分，四捨五入到整分。與 Google 路線規劃可能差 1–2 分鐘。</p>
+  <p><b>均價：</b>標「估」代表依公開菜單、部落格實拍價格與該店價位帶推估的「一人一餐」區間，非逐店實測；有明確標價的會在理由欄註明（例如陳記 90 元、清真牛肉麵 150 元、不萊梅主餐 120–200 元）。</p>
+  <p><b>未查證欄位：</b>本表不列電話與完整營業時間，避免過期資訊誤導；只有「會影響能不能吃到」的時段（如弍佃 15:00 開、紅燈榮 15:00 休）寫在理由欄。</p>
+  <p><b>排名邏輯：</b>同一聚落內依「180 元內能不能吃飽 → 出餐速度 → 評分與評論數 → 步行時間」排序；超預算的店仍列出並標記，因為它們是該聚落真實的樣貌，也是「帶客戶」情境的答案。</p>
+  <footer>
+    <p>資料來源：Google Maps 店家頁（評分、評論數、地址、部分營業時段）；部落格與媒體：niniyeh（216 巷、鮮煮麵舖）、bobotravel（撒福豆、216 巷）、mibaoma／痞客邦（不萊梅價位）、popdaily（延吉街、陳記、清真、不一樣乾麵）、misoway（隨意小吃）。</p>
+    <p>本檔為單一 HTML、可離線開啟，無外部資源。查證日期 2026-12-08。</p>
+  </footer>
+</section>
+
+</div>
+</body>
+</html>

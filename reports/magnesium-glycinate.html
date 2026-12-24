@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>甘胺酸鎂（Magnesium Glycinate）選物報告 2026</title>
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --card: #ffffff;
+    --ink: #1d1c1a;
+    --muted: #6b6862;
+    --line: #e3e0da;
+    --accent: #2f5d50;
+    --accent-soft: #e8f0ed;
+    --warn: #8a5a1a;
+    --warn-soft: #fdf3e2;
+    --stop: #8c3a34;
+    --stop-soft: #fbeeec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16181a;
+      --card: #1e2124;
+      --ink: #e8e6e1;
+      --muted: #9d9a94;
+      --line: #2e3235;
+      --accent: #7fc0ac;
+      --accent-soft: #1f2f2a;
+      --warn: #d8a95e;
+      --warn-soft: #2e2617;
+      --stop: #d98c85;
+      --stop-soft: #2e1f1d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px 64px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+    line-height: 1.7;
+    font-size: 15px;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header { margin-bottom: 28px; }
+  h1 { font-size: 25px; line-height: 1.35; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13px; }
+  h2 {
+    font-size: 18px; margin: 38px 0 14px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  }
+  .note {
+    background: var(--accent-soft); border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 14px 16px; margin-bottom: 14px;
+    font-size: 14.5px;
+  }
+  .warn {
+    background: var(--warn-soft); border-left: 3px solid var(--warn);
+    border-radius: 0 8px 8px 0; padding: 14px 16px; margin-bottom: 14px;
+    font-size: 14.5px;
+  }
+  .stop {
+    background: var(--stop-soft); border-left: 3px solid var(--stop);
+    border-radius: 0 8px 8px 0; padding: 14px 16px; margin-bottom: 14px;
+    font-size: 14.5px;
+  }
+  ul, ol { margin: 8px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px -4px; padding: 0 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.key { table-layout: fixed; font-size: 12.5px; }
+  table.key th, table.key td { padding: 9px 6px; }
+  table.key td.num { white-space: normal; }
+  table.key .c1 { width: 35%; }
+  table.key .c2 { width: 19%; }
+  table.key .c3 { width: 23%; }
+  table.key .c4 { width: 23%; }
+  table.cert { table-layout: fixed; font-size: 12.5px; }
+  table.cert th:nth-child(1), table.cert td:nth-child(1) { width: 21%; }
+  table.cert th:nth-child(2), table.cert td:nth-child(2) { width: 55%; }
+  table.cert th:nth-child(3), table.cert td:nth-child(3) { width: 24%; }
+  table.cmp { table-layout: fixed; font-size: 12.5px; }
+  table.cmp th:nth-child(1), table.cmp td:nth-child(1) { width: 28%; }
+  table.cmp th:nth-child(2), table.cmp td:nth-child(2) { width: 26%; }
+  table.cmp th:nth-child(3), table.cmp td:nth-child(3) { width: 22%; }
+  table.cmp th:nth-child(4), table.cmp td:nth-child(4) { width: 24%; }
+  table.cmp td.num { white-space: normal; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; letter-spacing: 0.02em; white-space: nowrap; }
+  td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.best { color: var(--accent); font-weight: 700; }
+  tr.hi td { background: var(--accent-soft); }
+  .rank {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    background: var(--accent); color: var(--bg); border-radius: 999px;
+    padding: 2px 10px; margin-right: 8px; vertical-align: 2px;
+  }
+  .tagline { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+  .pill {
+    display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); margin: 0 6px 4px 0;
+  }
+  .pill.bad { background: var(--stop-soft); color: var(--stop); }
+  .pill.warnp { background: var(--warn-soft); color: var(--warn); }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; word-break: break-all; }
+  a:hover { border-bottom-color: var(--accent); }
+  .price { font-variant-numeric: tabular-nums; font-weight: 600; }
+  footer { margin-top: 44px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 16px; }
+  code { background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
+  .kpi div {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 14px; font-size: 13px; flex: 1 1 150px;
+  }
+  .kpi b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; }
+  .src { font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>甘胺酸鎂（Magnesium Glycinate）選物報告</h1>
+  <div class="sub">
+    用途：成人日常補充／睡前放鬆　｜　購買地：台灣通路優先，跨境另標<br>
+    資料時間鎖：2024-12-14 ～ 2026-12-14　｜　查價日期：<strong>2026-12-14</strong>　｜　所有價格為當日公開標價，未含運費
+  </div>
+</header>
+
+<h2>先講三個會決定你買什麼的前提</h2>
+
+<div class="note">
+  <strong>① 這個品類最大的坑：包裝寫「甘胺酸鎂 600mg」，實際元素鎂只有 57mg。</strong><br>
+  甘胺酸鎂（bisglycinate）的鎂佔化合物重量約 12–14%，所以「化合物重量」和「你吃到的鎂」差 7～8 倍。本報告全部用<strong>營養標示上「鎂」那一行</strong>換算成「每 100mg 元素鎂多少錢」，這是唯一能跨品牌比的單位。
+</div>
+
+<div class="note">
+  <strong>② 更隱形的坑：標「甘胺酸鎂」但混了氧化鎂（buffered / 複方）。</strong><br>
+  純 bisglycinate 一顆 00 號膠囊最多只能裝約 70–80mg 元素鎂。所以<strong>單顆標到 200mg 以上、又沒加大膠囊的「甘胺酸鎂」，幾乎一定混了氧化鎂</strong>。好市多 Webber Naturals 的中文成分表就明寫「複方甘胺酸鎂（甘胺酸鎂, 氧化鎂）」，一顆 200mg；Lovita 愛維他的品名直接寫「氧化鎂,甘胺酸鎂,檸檬酸鎂」。混充不是違法，但你付的是螯合鎂的錢、吃到一部分是吸收率差的氧化鎂，而且氧化鎂是這類產品最常被通報腹瀉的型態。
+</div>
+
+<div class="warn">
+  <strong>③ 台灣補充品的鎂上限是每天 350mg（不含食物）。</strong><br>
+  國健署第八版 DRIs：成人來自補充品與藥品的鎂上限 350mg／日；<strong>建議攝取量 320（女）–380（男）mg 是「食物＋補充品」總量</strong>，不是要你用膠囊補滿。所以「一顆 205mg、建議吃 2 顆」的產品，照標示吃就 410mg，已經超標——這是我在表裡特別標「每粒劑量」的原因。
+</div>
+
+<h2>結論：直接買這三個</h2>
+
+<div class="card">
+  <p class="tagline">分別對應「最划算」「台灣現貨純單方」「檢驗最硬」三種需求，三個都買得到、都不需要研究成分表。</p>
+
+  <p><span class="rank">1</span><strong>Doctor's Best 高吸收螯合鎂（240 錠）</strong> — 每 100mg 元素鎂 <strong>NT$3.55</strong></p>
+  <ul>
+    <li>單錠 100mg 元素鎂，240 錠＝24,000mg，iHerb 台灣 NT$853。是目前<strong>純螯合鎂裡單價最低</strong>的一支（同類台灣品牌貴 4–5 倍）。</li>
+    <li>用 Albion TRAACS 離胺酸甘胺酸螯合鎂（市場上最被驗證的螯合鎂原料之一），成分表沒有氧化鎂。</li>
+    <li>缺點：<strong>錠很大顆</strong>（這是它在 Reddit 最常被抱怨的點，多人重複提到，屬設計取捨），而且要走 iHerb／酷澎，沒有台灣中文標與保固。</li>
+  </ul>
+
+  <p><span class="rank">2</span><strong>亞尼活力 甘胺酸鎂膠囊（60 顆）</strong> — 每 100mg 元素鎂 <strong>NT$14.3</strong></p>
+  <ul>
+    <li>台灣製造、單方甘胺酸鎂、<strong>官網公開 SGS 塑化劑檢驗報告</strong>、標示不含氧化鎂。60 顆 NT$890，每顆 103.56mg。</li>
+    <li>「今天就想拿到、不想報關、出事找得到人」的答案。台灣品牌裡檢驗揭露最完整的一支。</li>
+    <li>缺點：單價是 Doctor's Best 的 4 倍；賦形劑含硬脂酸鎂。</li>
+  </ul>
+
+  <p><span class="rank">3</span><strong>Thorne 甘胺酸鎂膠囊（90 粒，120mg／粒）</strong> — 每 100mg 元素鎂 <strong>NT$7.96</strong></p>
+  <ul>
+    <li><strong>唯一在 NSF Certified for Sport 官方名錄查得到的品項</strong>（同系列粉劑 Thorne Magnesium Bisglycinate，listing id 1205063）。這是這品類最硬的第三方標章：逐批驗重金屬、且驗「標示與內容物一致」。</li>
+    <li>90 粒 NT$860，每粒 120mg，兩粒 240mg 還在 350mg 內，好調整劑量。</li>
+    <li>缺點：價格中上；台灣同樣只有跨境／代購。<strong>膠囊品項未在名錄逐項查得</strong>，要百分之百確定，下單前可向 Thorne 客服索取該批號的檢驗證明。</li>
+  </ul>
+</div>
+
+<div class="kpi">
+  <div>總候選數<b>15 款</b></div>
+  <div>可換算單價者<b>12 款</b></div>
+  <div>最便宜／100mg<b>NT$1.50</b></div>
+  <div>最貴／100mg<b>NT$25.0</b></div>
+</div>
+
+<h2>候選總表（依每 100mg 元素鎂排序）</h2>
+<div class="scroll">
+<table class="key">
+  <thead>
+    <tr>
+      <th class="c1">產品／鎂型態</th><th class="c2">元素鎂<br>／單位</th><th class="c3">規格・售價</th><th class="c4">每 100mg</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="hi">
+      <td><strong>好市多 Webber Naturals</strong><br><span class="pill warnp">甘胺酸鎂＋氧化鎂</span><br><span class="sub">加拿大製・Costco ✅</span></td>
+      <td class="num">200mg<br>／粒</td>
+      <td class="num">300 粒<br>NT$899</td>
+      <td class="num best">NT$1.50</td>
+    </tr>
+    <tr>
+      <td><strong>Nature's Bounty 甘胺酸鎂</strong><br><span class="pill bad">標示存疑</span><br><span class="sub">180 錠・酷澎</span></td>
+      <td class="num">240mg<br>／2 粒</td>
+      <td class="num">180 錠<br>NT$516</td>
+      <td class="num">NT$2.39</td>
+    </tr>
+    <tr class="hi">
+      <td><strong>Doctor's Best 高吸收螯合鎂</strong><br><span class="pill">純螯合・Albion</span><br><span class="sub">iHerb／酷澎（跨境）</span></td>
+      <td class="num">100mg<br>／錠</td>
+      <td class="num">240 錠<br>NT$853</td>
+      <td class="num best">NT$3.55</td>
+    </tr>
+    <tr>
+      <td><strong>NOW Foods 甘胺酸鎂</strong><br><span class="pill">純螯合・Albion</span><br><span class="sub">iHerb（跨境）</span></td>
+      <td class="num">100mg<br>／錠</td>
+      <td class="num">180 錠<br>NT$724</td>
+      <td class="num best">NT$4.02</td>
+    </tr>
+    <tr>
+      <td><strong>BHK's 極效鎂EX</strong><br><span class="pill warnp">海水鎂＋甘胺酸鎂</span><br><span class="sub">60 粒・官網／momo ✅</span></td>
+      <td class="num">205mg<br>／粒</td>
+      <td class="num">60 粒<br>NT$590</td>
+      <td class="num">NT$4.80</td>
+    </tr>
+    <tr>
+      <td><strong>iHDoc 全能鎂</strong><br><span class="pill warnp">海水鎂＋甘胺酸鎂</span><br><span class="sub">60 粒・官網 ✅</span></td>
+      <td class="num">160mg<br>／粒</td>
+      <td class="num">60 粒<br>NT$490</td>
+      <td class="num">NT$5.10</td>
+    </tr>
+    <tr class="hi">
+      <td><strong>Thorne 甘胺酸鎂</strong><br><span class="pill">純螯合・NSF 認證</span><br><span class="sub">90 粒・iHerb（跨境）</span></td>
+      <td class="num">120mg<br>／粒</td>
+      <td class="num">90 粒<br>NT$860</td>
+      <td class="num">NT$7.96</td>
+    </tr>
+    <tr>
+      <td><strong>亞尼活力 甘胺酸鎂</strong><br><span class="pill">純單方・SGS</span><br><span class="sub">台灣製・官網 ✅</span></td>
+      <td class="num">103.56mg<br>／粒</td>
+      <td class="num">60 粒<br>NT$890</td>
+      <td class="num">NT$14.3</td>
+    </tr>
+    <tr>
+      <td><strong>LAC 利維喜 甘胺酸鎂</strong><br><span class="pill">純單方・Albion</span><br><span class="sub">60 粒・官網 ✅</span></td>
+      <td class="num">100mg<br>／粒</td>
+      <td class="num">60 粒<br>NT$890</td>
+      <td class="num">NT$14.8</td>
+    </tr>
+    <tr>
+      <td><strong>九五之丹 御寧甘胺酸鎂</strong><br><span class="pill">純單方・Albion</span><br><span class="sub">30 粒・蝦皮官方 ✅</span></td>
+      <td class="num">62.4mg<br>／粒</td>
+      <td class="num">30 粒<br>NT$325</td>
+      <td class="num">NT$17.4</td>
+    </tr>
+    <tr>
+      <td><strong>德創生技 甘胺酸鎂</strong><br><span class="pill">純單方・SoluChel</span><br><span class="sub">30 粒・momo／PChome ✅</span></td>
+      <td class="num">60mg<br>／粒</td>
+      <td class="num">30 粒<br>NT$320</td>
+      <td class="num">NT$17.8</td>
+    </tr>
+    <tr>
+      <td><strong>薇達 WEDAR 膜衣錠</strong><br><span class="pill">複合甘胺酸鎂</span><br><span class="sub">30 錠・官網 ✅</span></td>
+      <td class="num">57.1mg<br>／錠</td>
+      <td class="num">30 錠<br>NT$429</td>
+      <td class="num">NT$25.0</td>
+    </tr>
+    <tr>
+      <td><strong>赫而司 好鎂立複合鎂</strong><br><span class="pill warnp">甘胺酸鎂＋鎂粉</span><br><span class="sub">100 粒・官網／酷澎 ✅</span></td>
+      <td class="num">「鎂元素<br>共 300mg」<br><span class="sub">未寫每顆／每份</span></td>
+      <td class="num">100 粒<br>NT$1,100</td>
+      <td class="num">無法換算</td>
+    </tr>
+    <tr>
+      <td><strong>綠萃淨 Nature's Truth</strong><br><span class="pill">甘胺酸鎂</span><br><span class="sub">60 粒・酷澎／Yahoo</span></td>
+      <td class="num">未查得<br>標示</td>
+      <td class="num">60 粒<br>NT$583</td>
+      <td class="num">無法換算</td>
+    </tr>
+    <tr>
+      <td><strong>Lovita 愛維他 複方鎂</strong><br><span class="pill bad">氧化鎂為主</span><br><span class="sub">60 粒・Yahoo／樂天</span></td>
+      <td class="num">未分列</td>
+      <td class="num">60 粒<br>NT$748–880</td>
+      <td class="num">無法換算</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="tagline">每 100mg 元素鎂＝售價 ÷（每單位元素鎂 × 總單位數）× 100。跨境品（iHerb／酷澎）未計運費與關稅，實際到手價會再高 5–10%。</p>
+
+<h2>三檔預算怎麼選</h2>
+<div class="card">
+  <p><strong>入門平價（每 100mg ≤ NT$5）</strong></p>
+  <ul>
+    <li><strong>要最省、可接受混氧化鎂</strong> → 好市多 Webber Naturals（NT$1.50／100mg，一天 1 粒 NT$3）。但它<strong>不是純甘胺酸鎂</strong>，成分表自己寫了「甘胺酸鎂,氧化鎂」。想省錢又想純螯合，改買 Doctor's Best（NT$3.55）。</li>
+    <li><strong>想在台灣買、要純螯合又要便宜</strong> → 沒有。這是最實際的結論：<strong>台灣現貨的純單方甘胺酸鎂，單價從 NT$14 起跳</strong>，便宜的都是混海水鎂或氧化鎂。</li>
+  </ul>
+  <p><strong>中階（NT$5–10／100mg）</strong></p>
+  <ul>
+    <li><strong>Doctor's Best</strong>（NT$3.55）與 <strong>NOW Foods</strong>（NT$4.02）是這一檔的實質王者，都是純螯合、都是國際大廠、都只有跨境的缺點。</li>
+    <li>想留在台灣又想單價合理 → <strong>iHDoc 全能鎂</strong>（NT$5.10，一天 1 粒 NT$8）。代價是鎂來源混了海水濃縮物、兩種來源各自含量未公開。</li>
+  </ul>
+  <p><strong>高階／要第三方檢驗（NT$7 以上）</strong></p>
+  <ul>
+    <li><strong>Thorne</strong> 是唯一查得到 NSF Certified for Sport 名錄的（NT$7.96）。要「逐批驗、有標章可查」就這支，別無分號。</li>
+    <li>台灣品牌要高階檢驗 → <strong>亞尼活力</strong>（NT$14.3，SGS 塑化劑報告公開）。但這個價位買的是「台灣製＋找得到人＋報告看得到」，不是成分上的領先。</li>
+  </ul>
+</div>
+
+<h2>原料同源、成品不同（比價的隱形變數）</h2>
+<div class="note">
+  這品類有所謂「以圖找同款」的等價現象：<strong>台灣品牌多數不是自己做原料，而是買同一批國際專利螯合鎂再分裝</strong>。查到的原料對應如下——
+  <ul style="margin:8px 0 0">
+    <li><strong>Albion TRAACS</strong>（美國）：Doctor's Best、NOW、Thorne、LAC、九五之丹、薇達</li>
+    <li><strong>SoluChel</strong>：德創生技（包裝印 NSF 標誌，但<strong>未公開檢驗報告或證書編號</strong>）</li>
+    <li><strong>NovoMin</strong>（美國）＋日本富田製藥鎂粉：赫而司好鎂立</li>
+    <li>未標原料廠：亞尼活力、iHDoc、BHK's、綠萃淨</li>
+  </ul>
+  <p style="margin:8px 0 0"><strong>結論：原料一樣，價差可以到 5 倍。</strong>你多付的錢買的是「檢驗揭露程度、賦形劑乾淨度、每顆劑量設計、以及出事找不找得到人」，不是「鎂比較好」。真正該排除的是<strong>用了氧化鎂稀釋卻只講甘胺酸鎂</strong>的那一類，那才是花錢買到比較差的東西。</p>
+</div>
+
+<h2>認證與標示專區</h2>
+<div class="scroll">
+<table class="cert">
+  <thead>
+    <tr><th>項目</th><th>查到什麼</th><th>狀態</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Thorne 第三方檢驗</td>
+      <td>Thorne Magnesium Bisglycinate（同系列粉劑）列於 <strong>NSF Certified for Sport</strong> 官方認證名錄（listing id 1205063）；官方頁標示逐批檢驗。膠囊品項未逐項查得。</td>
+      <td>✅ 查得</td>
+    </tr>
+    <tr>
+      <td>亞尼活力 檢驗</td>
+      <td>品牌官網<strong>公開 SGS 塑化劑檢驗報告</strong>；台灣製造、標示不含氧化鎂。</td>
+      <td>✅ 查得（二手引述）</td>
+    </tr>
+    <tr>
+      <td>德創 檢驗</td>
+      <td>包裝印有 NSF 標誌與「台美雙重認證」字樣，但<strong>官網與通路頁皆未提供報告連結或證書編號</strong>。</td>
+      <td>⚠️ 僅標誌</td>
+    </tr>
+    <tr>
+      <td>BHK's 檢驗</td>
+      <td>官網公開重金屬與塑化劑檢驗結果（法國海洋鎂品項）。極效鎂EX 未逐項查得。</td>
+      <td>⚠️ 部分</td>
+    </tr>
+    <tr>
+      <td>Doctor's Best / NOW</td>
+      <td>兩者皆未掛 USP Verified；NOW 為自家實驗室＋UL 認證。原料為 Albion TRAACS（原料端有藥典級規範）。</td>
+      <td>⚠️ 無成品標章</td>
+    </tr>
+    <tr>
+      <td>USP Verified（美國藥典）</td>
+      <td>本報告候選<strong>均未查得</strong> USP Verified 標章。此標章在美國常見於 Nature Made，該牌甘胺酸鎂未在台灣常規通路販售。</td>
+      <td>❌ 未標示</td>
+    </tr>
+    <tr>
+      <td>台灣食品業者登錄字號</td>
+      <td>好市多（進口商）<code>A-196972798-00031-9</code>，見商品頁。其餘品牌商品頁未列出，<strong>未逐一查得</strong>。</td>
+      <td>⚠️ 僅 1 家</td>
+    </tr>
+    <tr>
+      <td>食藥署邊境查驗</td>
+      <td><strong>本報告未逐筆查核</strong>。可自行至食藥署「邊境查驗自動化管理資訊系統」以品牌名比對；查無不代表未檢驗，只代表不在不合格公告中。</td>
+      <td>— 未查</td>
+    </tr>
+    <tr>
+      <td>健康食品（小綠人）</td>
+      <td>本報告候選<strong>全數沒有</strong>小綠人許可證。鎂補充品在台灣走「一般食品」，不得宣稱療效——看到「治療失眠」就是違規廣告。</td>
+      <td>❌ 全無</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>負評摘要（依歸因分類）</h2>
+
+<div class="card">
+  <p><strong>A. 設計缺陷（同型號、多來源、重複出現）</strong></p>
+  <ul>
+    <li><strong>Doctor's Best 錠劑過大。</strong>r/Supplements 多個 2025–2026 討論串重複出現同一抱怨：「The pills are massive and I'm a pussy who can barely get them down though so if that's an issue for you it's worth looking for veg capsules instead.」屬劑型取捨而非品管——它用錠劑塞 100mg 元素鎂，體積必然大。<a href="https://www.reddit.com/r/Supplements/comments/1sabbi9/which_magnesium_glycinate_brand_are_you_taking/">來源（僅摘要，Reddit 擋自動讀取）</a></li>
+    <li><strong>「甘胺酸鎂」混氧化鎂卻只講甘胺酸鎂。</strong>不是單一品牌問題，是品類通病：好市多 Webber、Lovita、Carlson「緩衝甘胺酸鎂」都是。ConsumerLab 過去就曾因「疑似以較便宜的 oxide 取代標示的 glycinate／aspartate」而拒絕認證部分產品，其中一家公司承認。<a href="https://consumerlab.com/clinical-updates/magnesium-supplement-review/magnesium">ConsumerLab</a></li>
+    <li><strong>單顆劑量設計超過上限。</strong>BHK's 極效鎂EX 標示「足量調理可吃 2 粒」＝410mg，超過 350mg 上限；iHDoc 2 顆 320mg 已貼上限。這是<strong>標示設計問題</strong>，不是產品壞，但照標示吃會出事。</li>
+  </ul>
+
+  <p><strong>B. 個案／體質（單一抱怨，不能當通病）</strong></p>
+  <ul>
+    <li><strong>拉肚子。</strong>甘胺酸鎂本身是這品類最溫和的型態，但<strong>混了氧化鎂的產品會拉</strong>——這是可預期的化學結果，不是個案。純螯合品項的腹瀉回報多為零星，且集中在一次吃 300mg 以上。<a href="https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/">NIH ODS</a> 列出的高腹瀉風險型態是碳酸鎂、氯化鎂、葡萄糖酸鎂、氧化鎂，<strong>不含甘胺酸鎂</strong>。</li>
+    <li><strong>嗜睡／多夢。</strong>少數人回報生動夢境與隔日短暫嗜睡，文獻整理提到 3–5% 使用者有輕微腸胃不適、部分人有生動夢境。若早上吃完昏沉，改到睡前吃即可。<a href="https://hk.yourhealthier.com/magnesium-glycinate-side-effects">整理來源</a></li>
+    <li><strong>粉劑味道。</strong>Thorne／NOW 的粉劑是甘胺酸本身的微甜帶鹹味，有人覺得難喝。屬口感偏好。</li>
+    <li><strong>「吃了沒感覺」。</strong>PTT regimen 2026-07-28 討論串裡，「我吃過蠻多種 但後來都沒啥效用就都停了」與「甘胺酸鎂 有戴手錶監測睡眠就可以看到差異」並存——同一串裡正反都有，這說明<strong>主觀感受差異極大，不是產品失效</strong>。<a href="https://www.ptt.cc/bbs/regimen/M.1785206847.A.7DE.html">PTT 原文</a></li>
+    <li><strong>效果時好時壞。</strong>PTT regimen 2025-10 有網友分享吃鈣鎂鋅「剛開始好睡，後來時有時無」，留言多認為初期的有效可能有心理因素。<span class="src">（2025-10 討論，日期已標註）</span></li>
+  </ul>
+
+  <p><strong>C. 物流／賣家（與產品本身無關）</strong></p>
+  <ul>
+    <li><strong>iHerb／酷澎跨境：</strong>需 EZ WAY 實名認證；免稅額度是「同一收件人每半年 6 次、每次完稅 2,000 元以下」，第 7 次起可能被課稅，且次數跨平台合計。液體／粉末空運有限重。</li>
+    <li><strong>蝦皮／iOPEN 代購：</strong>常見「現貨」其實是 iHerb 轉單，<strong>無中文標、無台灣食品業者登錄、效期短</strong>。同品項價差可達 2 倍（例如 Doctor's Best 240 錠在蝦皮從 NT$799 到 NT$1,250 都有人賣）。</li>
+    <li><strong>好市多代購：</strong>iOPEN Mall 上 Webber Naturals 甘胺酸鎂代購價 NT$922–1,088，<strong>比 Costco 官網 NT$899 還貴</strong>，且要加代購費。</li>
+  </ul>
+</div>
+
+<h2>價格比較：同品項跨平台</h2>
+<div class="scroll">
+<table class="cmp">
+  <thead>
+    <tr><th>產品</th><th>平台／賣家</th><th>價格</th><th>備註</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Doctor's Best 240 錠</td><td>iHerb 台灣（官方）</td><td class="num price">NT$853</td><td>需 EZ WAY <a href="https://tw.iherb.com/pr/doctor-s-best-high-absorption-magnesium-lysinate-glycinate-chelated-albion-traacs-240-tablets-100-mg-per-tablet/16567">連結</a></td></tr>
+    <tr><td>Doctor's Best 240 錠</td><td>酷澎（賣家出貨）</td><td class="num price">NT$850</td><td>到貨較快</td></tr>
+    <tr><td>Doctor's Best 240 錠</td><td>蝦皮（代購）</td><td class="num price">NT$799–1,250</td><td>價差 1.5 倍，注意效期</td></tr>
+    <tr><td>NOW 甘胺酸鎂 180 錠</td><td>iHerb 台灣</td><td class="num price">NT$724</td><td>30 日銷 9 萬件 <a href="https://tw.iherb.com/c/magnesium">連結</a></td></tr>
+    <tr><td>NOW 甘胺酸鎂 60 錠</td><td>酷澎</td><td class="num price">NT$235 起</td><td>小包裝試吃</td></tr>
+    <tr><td>Thorne 甘胺酸鎂 90 粒</td><td>iHerb 台灣</td><td class="num price">NT$860–902</td><td>價格浮動 <a href="https://tw.iherb.com/c/thorne/magnesium">連結</a></td></tr>
+    <tr><td>Thorne 甘胺酸鎂 90 粒</td><td>Thorne 官網</td><td class="num price">US$26</td><td>不直送台灣</td></tr>
+    <tr><td>好市多 Webber 300 粒</td><td>Costco 官網</td><td class="num price">NT$899</td><td>含運 <a href="https://costco.com.tw/Health-Beauty/Supplements/Bone-Joint-Support/Webber-Naturals-Magnesium-bisglycinate-300-Capsule/p/150568">連結</a></td></tr>
+    <tr><td>好市多 Webber 300 粒</td><td>iOPEN Mall 代購</td><td class="num price">NT$922–1,088</td><td>比官網貴，不必買</td></tr>
+    <tr><td>亞尼活力 60 粒</td><td>品牌官網</td><td class="num price">NT$890</td><td><a href="https://www.yannigo.com/zt/yannigo/product-detail/4715447370987/">連結</a></td></tr>
+    <tr><td>LAC 甘胺酸鎂 60 粒</td><td>品牌官網</td><td class="num price">NT$890</td><td><a href="https://www.lac.com.tw/">連結</a></td></tr>
+    <tr><td>德創生技 30 粒</td><td>PChome 24h</td><td class="num price">NT$304–320</td><td><a href="https://24h.pchome.com.tw/prod/DBBB18-A900I50RF">連結</a></td></tr>
+    <tr><td>德創生技 30 粒 ×4</td><td>PChome 24h</td><td class="num price">NT$1,280</td><td>平均 NT$320／包</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tagline">以上皆為 2026-12-14 查得的公開標價。蝦皮賣場眾多無法逐一列，僅取區間。</p>
+
+<h2>不建議清單</h2>
+
+<div class="stop">
+  <strong>① Nature's Bounty 甘胺酸鎂 240mg（180 錠，酷澎 NT$516）— 標示在數學上不成立。</strong><br>
+  純 bisglycinate 的鎂約 12–14%，要拿到 240mg 元素鎂需要約 1.7g 化合物，兩顆膠囊裝不下、也不可能不加氧化鎂。<strong>所以它一定是 buffered 配方，但品名只寫「甘胺酸鎂」。</strong>另外母公司 The Bountiful Company 2023 年才因 Amazon 評論劫持（review hijacking）與 FTC 和解、付了 60 萬美元——這與產品品質是兩件事，但搭配「標示疑似取巧」一起看，這是本表最不該買的一支。<br>
+  <a href="https://sleepstack.health/blog/brand-reviews/nature-s-bounty-magnesium-glycinate-review">來源 1</a>・<a href="https://www.ftc.gov/news-events/news/press-releases/2023/04/ftc-approves-final-order-against-bountiful-company-first-case-alleging-hijacking-online-product-reviews">FTC 和解公告</a>
+</div>
+
+<div class="stop">
+  <strong>② Lovita 愛維他 複方鎂 500mg（60 粒，NT$748–880）— 氧化鎂為主，卻在甘胺酸鎂搜尋結果裡排前面。</strong><br>
+  它的商品名自己就寫「氧化鎂,甘胺酸鎂,檸檬酸鎂」，<strong>氧化鎂排第一</strong>，但三種來源各自含量完全不公開。你以為在買甘胺酸鎂，實際上主要吃的是便宜、吸收差、容易腹瀉的氧化鎂，而且每 100mg 單價算不出來（無法驗證）。同價位可以買到 Doctor's Best 純螯合 240 錠。<br>
+  <a href="https://tw.buy.yahoo.com/gdsale/Lovita愛維他-複方鎂500mg素食膠囊-氧化鎂-甘胺酸鎂-檸檬酸鎂-10048155.html">商品頁</a>
+</div>
+
+<div class="warn">
+  <strong>③ 薇達 WEDAR 甘胺酸鎂膜衣錠（30 錠 NT$429）— 不是不能吃，是划不來。</strong><br>
+  每錠只有 57.1mg 元素鎂、每天要吃 2 錠，換算每 100mg NT$25.0，是全表最貴；賦形劑含<strong>乳糖、二氧化矽、硬脂酸鎂</strong>（奶素、不適合乳糖不耐）。想要膜衣錠的人再考慮，否則同價位有 7 倍效能的選擇。
+</div>
+
+<div class="warn">
+  <strong>④ 標示無法換算的兩款：赫而司好鎂立、綠萃淨。</strong><br>
+  好鎂立寫「提供高單位鎂元素共 300mg」，但<strong>沒寫是每顆、每份還是每日</strong>；成分是 NovoMin 甘胺酸鎂 200mg ＋ 日本富田製藥鎂粉 300mg 兩種來源混用、各自貢獻多少鎂未公開。綠萃淨則在通路頁查不到元素鎂毫克數。<strong>算不出每 100mg 單價，就無法判斷貴或便宜</strong>——這正是本報告的核心指標，故不列入推薦。
+</div>
+
+<div class="warn">
+  <strong>⑤ Qunol 鎂（若在跨境平台看到）— 美國有進行中的集體訴訟。</strong><br>
+  Qunol Magnesium Extra Strength 420mg 被控「實際填充物主要為氧化鎂而非標示的甘胺酸鎂」（<em>Cohen et al. v. Quten Research Institute</em>, 2:23-cv-01783）。案件未結前不建議購買。
+</div>
+
+<h2>怎麼吃（劑量與交互作用）</h2>
+<div class="card">
+  <ul>
+    <li><strong>目標劑量</strong>：睡前 30–60 分鐘，元素鎂 200mg 起。2025 年隨機雙盲試驗（155 人、每晚 250mg 甘胺酸鎂、4 週）顯示失眠嚴重度指數下降 3.9 分、安慰劑 2.3 分，組間差 1.6 分，研究者形容效果「幅度小」。<strong>把它當營養缺口補強，不是安眠藥。</strong></li>
+    <li><strong>不要超過 350mg／日（補充品部分）</strong>。一次吃越多、吸收比例越低，超過 200mg 建議分早晚兩次。</li>
+    <li><strong>與藥物間隔</strong>：四環黴素／喹諾酮類抗生素要在吃鎂前 2 小時、或吃鎂後 4–6 小時；口服雙磷酸鹽（骨鬆藥）前後至少 2 小時。</li>
+    <li><strong>腎功能不全（eGFR &lt; 30）不要自行補充</strong>；懷孕、哺乳、長期服用利尿劑或 PPI 者先問醫師。</li>
+  </ul>
+</div>
+
+<h2>出處</h2>
+<div class="card src">
+  <ul>
+    <li>國健署《國人膳食營養素參考攝取量》第八版・鎂（RDA 320–380mg／上限 350mg）：<a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4248&pid=12285">hpa.gov.tw</a></li>
+    <li>NIH ODS, Magnesium Fact Sheet for Health Professionals（腹瀉風險型態、藥物交互作用）：<a href="https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/">ods.od.nih.gov</a></li>
+    <li>Schuster et al. (2025) 甘胺酸鎂與睡眠 RCT，PMID 40918053：<a href="https://pubmed.ncbi.nlm.nih.gov/40918053/">PubMed</a></li>
+    <li>Walker et al. (2003) 不同鎂鹽生體可用率比較（氧化鎂≈安慰劑）：<a href="https://pubmed.ncbi.nlm.nih.gov/14596323/">PubMed</a></li>
+    <li>Pardo et al. (2021) 鎂補充品生體可用率系統性回顧：DOI 10.1016/j.nut.2021.111294</li>
+    <li>Case et al. (2021) 各種鎂化合物含鎂比例：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8122334/">PMC8122334</a></li>
+    <li>全家營養日報〈鎂推薦 2026〉8 款台灣品牌賦形劑與單價（2026-12-01 更新）：<a href="https://familywellnutri.com/article/magnesium-recommendation">連結</a></li>
+    <li>藥師 NEX〈鎂推薦 PTT/Dcard〉5 款蝦皮熱銷比較（2026-11-04）：<a href="https://yournexhealth.com/magnesium-guide">連結</a></li>
+    <li>NutrientCompare 鎂分類頁（每 100mg 成本方法論、BHK's／薇達／VITABOX 數據，2026-12-01 更新）：<a href="https://nutrientcompare.com/categories/magnesium">連結</a></li>
+    <li>SleepStack 20 品牌交叉檢核（Qunol 訴訟、USP Verified、buffered 說明，2026-04-26）：<a href="https://sleepstack.health/blog/brand-reviews/magnesium-brand-reviews">連結</a></li>
+    <li>ConsumerLab 鎂補充品評測（oxide 混充遭拒認證）：<a href="https://consumerlab.com/clinical-updates/magnesium-supplement-review/magnesium">連結</a></li>
+    <li>NSF Certified for Sport 名錄（Thorne Magnesium Bisglycinate）：<a href="https://www.nsfsport.com/certified-products/listing-detail.php?id=1205063">連結</a></li>
+    <li>PTT regimen〈有人在吃睡眠保健食品嗎?〉2026-07-28：<a href="https://www.ptt.cc/bbs/regimen/M.1785206847.A.7DE.html">原文</a></li>
+    <li>PTT WomenTalk〈容易淺眠要怎麼提升睡眠品質〉2025-06-11（「甘胺酸鎂，認真有效」）：<a href="https://www.ptt.cc/bbs/WomenTalk/M.1749524625.A.B76.html">原文</a></li>
+    <li>r/Supplements 多個 2025–2026 討論串（Doctor's Best 錠大、品牌選擇）：<a href="https://www.reddit.com/r/Supplements/comments/1sabbi9/which_magnesium_glycinate_brand_are_you_taking/">僅摘要</a></li>
+    <li>好市多 Webber Naturals 商品頁（成分含氧化鎂、食品業者登錄字號 A-196972798-00031-9、NT$899）：<a href="https://costco.com.tw/Health-Beauty/Supplements/Bone-Joint-Support/Webber-Naturals-Magnesium-bisglycinate-300-Capsule/p/150568">連結</a></li>
+    <li>Webber Naturals 原廠標示「buffered magnesium bisglycinate (bisglycinate, oxide) 800mg → 200mg Mg」：<a href="https://webbernaturals.com/products/magnesium-bisglycinate-200-mg">原廠頁</a></li>
+    <li>FTC 對 The Bountiful Company（Nature's Bounty 母公司）2023 年最終命令：<a href="https://www.ftc.gov/news-events/news/press-releases/2023/04/ftc-approves-final-order-against-bountiful-company-first-case-alleging-hijacking-online-product-reviews">FTC</a></li>
+    <li>德創 PChome 商品頁（成分只有甘胺酸鎂＋植物膠囊、645mg／粒、30 粒）：<a href="https://24h.pchome.com.tw/prod/DBBB18-A900I50RF">連結</a></li>
+    <li>Lovita 複方鎂商品頁（氧化鎂、甘胺酸鎂、檸檬酸鎂）：<a href="https://tw.buy.yahoo.com/gdsale/Lovita愛維他-複方鎂500mg素食膠囊-氧化鎂-甘胺酸鎂-檸檬酸鎂-10048155.html">連結</a></li>
+    <li>泰亞德〈好市多有賣甘胺酸鎂嗎〉（複方甘胺酸鎂＝緩衝配方說明，2026-08-01）：<a href="https://tyaward.com.tw/產品評價/好市多有賣甘胺酸鎂嗎">連結</a></li>
+  </ul>
+</div>
+
+<footer>
+  本報告為公開資料彙整，非醫療建議。所有價格為 2026-12-14 查得之公開標價，會隨促銷、匯率與賣家變動；下單前請以結算頁為準。<br>
+  已知限制：① iHerb 與 Reddit 對自動讀取有阻擋，部分內容僅取得搜尋摘要並已標註；② 蝦皮賣場過多，僅取價格區間不逐一驗證；③ 食藥署邊境查驗未逐筆核對；④ 台灣品牌檢驗資訊多為二手引述（品牌官網／評測站），未取得原始報告 PDF。
+</footer>
+
+</div>
+</body>
+</html>
