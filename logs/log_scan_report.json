@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-25 03:00:34",
-  "since": "2026-12-24 03:00:00",
+  "scanned_at": "2026-12-26 03:00:35",
+  "since": "2026-12-25 03:00:01",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -34,21 +34,21 @@
     },
     "川普監測": {
       "exists": true,
-      "errors": 1,
-      "last_error": "2026-12-24 11:45:10,320 WARNING 分析失敗：US, China extend trade truce by six months amid AI — 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "fix": "尚無對應建議，需人工判斷"
+      "errors": 0,
+      "last_error": null,
+      "fix": null
     },
     "持倉新聞(台股)": {
-      "exists": true,
-      "errors": 1,
-      "last_error": "2026-12-24 08:30:36,933 ERROR Telegram 推播失敗：('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))",
-      "fix": "尚無對應建議，需人工判斷"
-    },
-    "持倉新聞(美股)": {
       "exists": true,
       "errors": 0,
       "last_error": null,
       "fix": null
+    },
+    "持倉新聞(美股)": {
+      "exists": true,
+      "errors": 2,
+      "last_error": "2026-12-25 21:00:40,664 WARNING NVDA 分析失敗，換下一個模型：gemini-3.1-flash-lite: Request timed out.",
+      "fix": "網路逾時 → 確認目標服務可達，或增加 timeout 設定"
     },
     "HolaQuant": {
       "exists": true,
@@ -88,9 +88,9 @@
     },
     "盤中監控": {
       "exists": true,
-      "errors": 3,
-      "last_error": "檢查 5274 信驊 ... 推播失敗（已冷卻 30 分鐘）",
-      "fix": "尚無對應建議，需人工判斷"
+      "errors": 0,
+      "last_error": null,
+      "fix": null
     },
     "蝦皮軟纖監測": {
       "exists": true,
