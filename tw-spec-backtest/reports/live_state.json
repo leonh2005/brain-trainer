@@ -1,12 +1,12 @@
 {
  "latest_date": "2026-12-24",
- "generated_at": "2026-12-24 16:41:50",
+ "generated_at": "2026-12-25 16:41:53",
  "data_update": {
   "status": "partial",
   "codes_total": 1965,
-  "codes_with_rows": 232,
-  "codes_with_latest_day": 230,
-  "failed_batches": 22
+  "codes_with_rows": 211,
+  "codes_with_latest_day": 0,
+  "failed_batches": 31
  },
  "books": {
   "SNR": {
