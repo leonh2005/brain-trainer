@@ -1,12 +1,18 @@
 """
 AI 買賣點分析模組
-Gemini 為主（免費額度、OpenAI 相容端點），DeepSeek 當備援（有餘額時才用得到）
+Gemini 為主（免費額度、OpenAI 相容端點），OpenCode Go（deepseek-v4.1-flash）當備援。
 """
 
 import json
 import os
+import sys
 
 from openai import APIStatusError, OpenAI
+
+sys.path.insert(0, os.path.expanduser("~/CCProject"))
+from lib.opencode_go import OPENCODE_GO_BASE_URL, OPENCODE_GO_MODEL
+from lib.opencode_go import api_key as _opencode_go_key
+from lib.opencode_go import default_headers as _opencode_go_headers
 
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai/"
 GEMINI_MODELS = ("gemini-2.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview")
@@ -24,16 +30,16 @@ def _read_key(filename: str) -> str | None:
 
 
 def _candidates():
-    """依序嘗試的 (client, model, extra)：Gemini 三個模型 → DeepSeek（已限流的跳過）。"""
+    """依序嘗試的 (client, model, extra)：Gemini 三個模型 → OpenCode Go deepseek-v4.1-flash（已限流的跳過）。"""
     gemini = _read_key("gemini_key.txt")
     if gemini:
         for model in GEMINI_MODELS:
             yield (OpenAI(api_key=gemini, base_url=GEMINI_BASE, timeout=30, max_retries=0),
                    model, {"reasoning_effort": "none"})
-    deepseek = _read_key("deepseek_key.txt")
-    if deepseek:
-        yield (OpenAI(api_key=deepseek, base_url="https://api.deepseek.com", timeout=30,
-                      max_retries=0), "deepseek-chat", {})
+    go_key = _opencode_go_key()
+    if go_key:
+        yield (OpenAI(api_key=go_key, base_url=OPENCODE_GO_BASE_URL, timeout=30,
+                      max_retries=0, default_headers=_opencode_go_headers('finmind-ai-analysis')), OPENCODE_GO_MODEL, {})
 
 
 def analyze_stock(code: str, name: str, close: float, chg_pct: float,
@@ -108,7 +114,7 @@ def analyze_stock(code: str, name: str, close: float, chg_pct: float,
             continue
 
     if tried == 0:
-        print('[AI] 沒有可用的 API 金鑰（Gemini／DeepSeek 都讀不到）')
+        print('[AI] 沒有可用的 API 金鑰（Gemini／OpenCode Go 都讀不到）')
     elif isinstance(last_error, APIStatusError) and last_error.status_code == 402:
         _send_credit_alert()
     return None

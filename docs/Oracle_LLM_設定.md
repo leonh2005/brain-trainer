@@ -36,6 +36,7 @@
 |---|---|---|
 | `comfyui.service` | **disabled / inactive**（2026-12-08） | 12/4 在 VM 上跑 ComfyUI 的殘留，`/mnt/data/ComfyUI` 已刪除。service 檔還在 `/etc/systemd/system/comfyui.service`，`Restart=always` 會讓它每 10 秒重啟失敗一次，**不要重新 enable** |
 | `ray-demo` / `ray-demo-venv` | 已刪除 | 舊測試環境，程序已停 |
+| `ray-head.service`（user unit） | **已重建**（2026-12-27） | 原因：`/home/ubuntu/ray-demo-venv` 被刪，ExecStart 報 203/EXEC，auto-restart 31 萬次。現已用 ray 2.40.0 重建 venv，服務 active、Linger 開啟；6379／10001 在聽。Mac 端 `ray://127.0.0.1:10001` 測試通過 |
 | `/mnt/data/ComfyUI` | 已刪除（21 GB） | LTXV 13B、SDXL、t5-xxl 等測試模型 |
 
 > ⚠️ **8188 不是 ComfyUI** —— 那是 `nginx` 在聽（其他服務的 reverse proxy），不要誤關。
@@ -320,3 +321,10 @@ ollama ps
 #    Tailscale 開 → 瀏覽器開 http://100.75.224.33:8082 （WebUI）
 #    或 http://100.75.224.33:11434 應看到 "Ollama is running"
 ```
+
+## 十、2026-12-27 新增：Godot 測試環境（非 LLM 服務）
+
+- `/mnt/data/godot/`：Godot 4.8 linux arm64 headless，執行檔 `Godot_v4.8-stable_linux.arm64`。
+- `/mnt/data/pixel-prototype/`：2D 平台原型（與 Mac 的 `CCProject/pixel-prototype/` 同步）。
+- 測試：`cd /mnt/data/pixel-prototype && /mnt/data/godot/Godot_v4.8-stable_linux.arm64 --headless --path . --script res://tests/smoke_test.gd`（撿金幣、過關、重力落地三項，2026-12-27 全 PASS）。
+- 不影響 Ollama／WebUI；只佔用 `/mnt/data`（磁碟 95G 可用）。

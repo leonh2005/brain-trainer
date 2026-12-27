@@ -10,17 +10,22 @@ import difflib
 import json
 import os
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
 from datetime import date
 
+sys.path.insert(0, os.path.expanduser("~/CCProject"))
+from lib.opencode_go import OPENCODE_GO_BASE_URL, OPENCODE_GO_MODEL
+from lib.opencode_go import api_key as _opencode_go_key
+from lib.opencode_go import default_headers as _opencode_go_headers
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 JSON_PATH = os.path.join(BASE_DIR, "leader_meetings.json")
 GEMINI_KEY = os.path.expanduser("~/CCProject/.secrets/gemini_key.txt")
-DEEPSEEK_KEY = os.path.expanduser("~/CCProject/.secrets/deepseek_key.txt")
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
+OPENCODE_GO_URL = f"{OPENCODE_GO_BASE_URL}/chat/completions"
 GEMINI_MODELS = ("gemini-2.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview")
 _exhausted: set[str] = set()           # 本程序已回 429 的模型，不必再試
 TELEGRAM_TOKEN = os.path.expanduser("~/CCProject/.secrets/telegram_token.txt")
@@ -107,17 +112,17 @@ def _read_key(path: str) -> str | None:
 
 
 def _ask_llm(prompt: str) -> str:
-    """Gemini 為主（免費額度），DeepSeek 當備援（有餘額時才輪得到）。"""
+    """Gemini 為主（免費額度），OpenCode Go（deepseek-v4.1-flash）當備援。"""
     attempts = []
     gkey = _read_key(GEMINI_KEY)
     if gkey:
         attempts += [(GEMINI_URL, gkey, m, {"reasoning_effort": "none"}) for m in GEMINI_MODELS]
-    dkey = _read_key(DEEPSEEK_KEY)
-    if dkey:
-        attempts.append((DEEPSEEK_URL, dkey, "deepseek-chat", {}))
+    gk = _opencode_go_key()
+    if gk:
+        attempts.append((OPENCODE_GO_URL, gk, OPENCODE_GO_MODEL, {}))
 
     if not attempts:
-        raise RuntimeError("沒有可用的 API 金鑰（Gemini／DeepSeek 都讀不到）")
+        raise RuntimeError("沒有可用的 API 金鑰（Gemini／OpenCode Go 都讀不到）")
 
     last = None
     for url, key, model, extra in attempts:
@@ -129,9 +134,10 @@ def _ask_llm(prompt: str) -> str:
             "temperature": 0.1,
             **extra,
         }).encode()
-        req = urllib.request.Request(
-            url, data=body,
-            headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+        if "opencode.ai" in url:
+            headers.update(_opencode_go_headers("scan-leader-meetings"))
+        req = urllib.request.Request(url, data=body, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 resp = json.loads(r.read().decode("utf-8", "replace"))

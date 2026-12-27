@@ -75,41 +75,55 @@ _PLANTS_FILE = f'{_PLANTS_DIR}/plants.json'
 _PLANTS_PHOTOS = f'{_PLANTS_DIR}/photos'
 _PHOTO_EXTS = {'.jpg', '.jpeg', '.png', '.webp', '.gif'}
 _PHOTO_MAX_BYTES = 10 * 1024 * 1024
-_DEEPSEEK_KEY_FILE = f'{sources.CC}/.secrets/deepseek_key.txt'
 _GEMINI_KEY_FILE = f'{sources.CC}/.secrets/gemini_key.txt'
 _GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
 _GEMINI_MODELS = ('gemini-2.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview')
+_OPENCODE_GO_URL = 'https://opencode.ai/zen/go/v1/chat/completions'
+_OPENCODE_GO_MODEL = 'deepseek-v4.1-flash'
+_OPENCODE_GO_SESSION = __import__('hashlib').sha256(b'ccproject-command-center').hexdigest()
+
+
+def _read_opencode_go_key() -> str | None:
+    for name in ('OPENCODE_API_KEY', 'OPENCODE_GO_API_KEY'):
+        v = os.environ.get(name, '').strip()
+        if v:
+            return v
+    try:
+        return open(f'{sources.CC}/.secrets/opencode_go_api_key.txt', encoding='utf-8').read().strip() or None
+    except OSError:
+        return None
 
 
 _exhausted_models: set[str] = set()   # 本程序已回 429 的模型，不必再試
 
 
 def _ai_chat(messages: list[dict], temperature: float = 0.3, timeout: int = 20) -> str:
-    """Gemini 為主（免費額度），DeepSeek 當備援（有餘額時才輪得到）。"""
+    """Gemini 為主（免費額度），OpenCode Go（deepseek-v4.1-flash）當備援。"""
     attempts: list[tuple] = []
-    for key_file, url, models, extra in (
-        (_GEMINI_KEY_FILE, _GEMINI_URL, _GEMINI_MODELS, {'reasoning_effort': 'none'}),
-        (_DEEPSEEK_KEY_FILE, 'https://api.deepseek.com/chat/completions', ('deepseek-chat',), {}),
-    ):
-        try:
-            with open(key_file, encoding='utf-8') as f:
-                key = f.read().strip()
-        except OSError:
-            continue                      # 沒有這把金鑰就跳過該來源
-        attempts += [(url, key, m, extra) for m in models]
+    try:
+        gkey = open(_GEMINI_KEY_FILE, encoding='utf-8').read().strip()
+    except OSError:
+        gkey = ''
+    if gkey:
+        attempts += [(_GEMINI_URL, gkey, m, {'reasoning_effort': 'none'}) for m in _GEMINI_MODELS]
+    go_key = _read_opencode_go_key()
+    if go_key:
+        attempts.append((_OPENCODE_GO_URL, go_key, _OPENCODE_GO_MODEL, {'__headers__': {'x-opencode-session': _OPENCODE_GO_SESSION}}))
 
     if not attempts:
-        raise RuntimeError('沒有可用的 API 金鑰（Gemini／DeepSeek 都讀不到）')
+        raise RuntimeError('沒有可用的 API 金鑰（Gemini／OpenCode Go 都讀不到）')
 
     last = None
     for url, key, model, extra in attempts:
         if model in _exhausted_models:
             continue
+        extra = dict(extra)
+        extra_headers = extra.pop('__headers__', {})
         try:
             res = httpx.post(
                 url,
                 json={'model': model, 'temperature': temperature, 'messages': messages, **extra},
-                headers={'Authorization': f'Bearer {key}'},
+                headers={'Authorization': f'Bearer {key}', **extra_headers},
                 timeout=timeout,
             )
             res.raise_for_status()
@@ -1134,7 +1148,7 @@ def automations_list():
         'com.steven.stock-analyzer': '個股分析 Web 服務。',
         'com.steven.stock-screener-ai': 'AI 選股篩選器 Web 服務。',
         'com.steven.tg-claude': 'Telegram 上的 Claude 機器人服務。',
-        'com.steven.thinking-proxy': 'DeepSeek thinking 節流代理，依需求開關思考以節省 token。',
+        'com.steven.thinking-proxy': '（已停用）原 DeepSeek thinking 代理；LLM 呼叫已改走 OpenCode Go deepseek-v4.1-flash。',
         'com.steven.thread-summarizer': '定時彙整與摘要討論串/對話內容。',
         'com.steven.transcribe': '語音轉逐字稿 Web 服務，支援本機音檔轉錄。',
         'com.steven.triz-solver': 'TRIZ 解題助手 Web 服務，提供矛盾矩陣查表與建議。',

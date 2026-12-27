@@ -40,16 +40,11 @@ import jev_client
 LISTEN_HOST = "127.0.0.1"
 LISTEN_PORT = int(os.environ.get("JEV_COMPACTION_LISTEN_PORT", "8788"))
 
-# 上游＝真正的 LLM 供應商。
-#
-# 接法：ccr 的 deepseek provider 有一個 api_base_url
-# (`https://api.deepseek.com/anthropic`)，把它改成 http://127.0.0.1:8788，
-# ccr 就會把請求送來這裡，我們壓縮後再轉給真正的 DeepSeek。
-# 這樣做不用碰 ccr 管理的 settings.json／wrapper（那些會被覆蓋）。
+# 上游＝真正的 LLM 供應商（預設走 OpenCode Go；可用環境變數覆蓋）。
 UPSTREAM_SCHEME = os.environ.get("JEV_COMPACTION_UPSTREAM_SCHEME", "https")
-UPSTREAM_HOST = os.environ.get("JEV_COMPACTION_UPSTREAM_HOST", "api.deepseek.com")
+UPSTREAM_HOST = os.environ.get("JEV_COMPACTION_UPSTREAM_HOST", "opencode.ai")
 UPSTREAM_PORT = int(os.environ.get("JEV_COMPACTION_UPSTREAM_PORT", "443"))
-UPSTREAM_BASE = os.environ.get("JEV_COMPACTION_UPSTREAM_BASE", "/anthropic")
+UPSTREAM_BASE = os.environ.get("JEV_COMPACTION_UPSTREAM_BASE", "/inference/go/anthropic")
 
 # 額度切換：Abacus（主）→ DeepSeek（備）→ DeepSeek 也用完時再回 Abacus。
 # 冷卻標記記錄「哪一邊最近額度用盡或連線失敗」，冷卻期（PROBE_INTERVAL_S）過後放行一個請求試探。
@@ -57,10 +52,10 @@ PRIMARY_HEALTH = os.environ.get("JEV_COMPACTION_HEALTH_FILE", "")
 FAILOVER_HEALTH = os.environ.get("JEV_COMPACTION_FAILOVER_HEALTH_FILE", "")
 FAILOVER_KEY_FILE = os.environ.get("JEV_COMPACTION_FAILOVER_KEY_FILE", "")
 FAILOVER_SCHEME = os.environ.get("JEV_COMPACTION_FAILOVER_SCHEME", "https")
-FAILOVER_HOST = os.environ.get("JEV_COMPACTION_FAILOVER_HOST", "api.deepseek.com")
+FAILOVER_HOST = os.environ.get("JEV_COMPACTION_FAILOVER_HOST", "opencode.ai")
 FAILOVER_PORT = int(os.environ.get("JEV_COMPACTION_FAILOVER_PORT", "443"))
-FAILOVER_BASE = os.environ.get("JEV_COMPACTION_FAILOVER_BASE", "/anthropic")
-FAILOVER_MODEL = os.environ.get("JEV_COMPACTION_FAILOVER_MODEL", "deepseek-flash")
+FAILOVER_BASE = os.environ.get("JEV_COMPACTION_FAILOVER_BASE", "/inference/go/anthropic")
+FAILOVER_MODEL = os.environ.get("JEV_COMPACTION_FAILOVER_MODEL", "deepseek-v4.1-flash")
 PROBE_INTERVAL_S = float(os.environ.get("JEV_COMPACTION_PROBE_INTERVAL_S", "900"))
 QUOTA_STATUS = {402, 403, 429}
 FAILOVER_STATUS = QUOTA_STATUS | set(range(500, 600))

@@ -16,6 +16,11 @@ import yfinance as yf
 from flask import Flask, jsonify, render_template, request
 from openai import OpenAI
 
+sys.path.insert(0, os.path.expanduser("~/CCProject"))
+from lib.opencode_go import OPENCODE_GO_BASE_URL, OPENCODE_GO_MODEL
+from lib.opencode_go import api_key as _opencode_go_key
+from lib.opencode_go import default_headers as _opencode_go_headers
+
 app = Flask(__name__)
 
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai/"
@@ -35,24 +40,25 @@ _exhausted_models: set[str] = set()   # 本程序已回 429 的模型，不必�
 
 
 def _llm_chat(prompt: str, max_tokens: int) -> str:
-    """Gemini 為主（免費額度），DeepSeek 當備援（有餘額時才輪得到）。"""
+    """Gemini 為主（免費額度），OpenCode Go（deepseek-v4.1-flash）當備援。"""
     attempts = []
     gkey = _read_key("gemini_key.txt")
     if gkey:
         attempts += [(GEMINI_BASE, gkey, m, {"reasoning_effort": "none"}) for m in GEMINI_MODELS]
-    dkey = _read_key("deepseek_key.txt")
-    if dkey:
-        attempts.append(("https://api.deepseek.com", dkey, "deepseek-chat", {}))
+    gk = _opencode_go_key()
+    if gk:
+        attempts.append((OPENCODE_GO_BASE_URL, gk, OPENCODE_GO_MODEL, {}))
 
     if not attempts:
-        raise RuntimeError("沒有可用的 API 金鑰（Gemini／DeepSeek 都讀不到）")
+        raise RuntimeError("沒有可用的 API 金鑰（Gemini／OpenCode Go 都讀不到）")
 
     last = None
     for base, key, model, extra in attempts:
         if model in _exhausted_models:
             continue
         try:
-            client = OpenAI(api_key=key, base_url=base, timeout=20, max_retries=0)
+            client = OpenAI(api_key=key, base_url=base, timeout=20, max_retries=0,
+                            default_headers=_opencode_go_headers('stock-analyzer') if 'opencode.ai' in base else None)
             resp = client.chat.completions.create(
                 model=model, max_tokens=max_tokens,
                 messages=[{"role": "user", "content": prompt}], **extra)
@@ -275,7 +281,7 @@ def fetch_fundamentals(code: str) -> dict:
     }
 
 
-# ── 新聞面（Google News RSS + DeepSeek 情緒）────────────────────
+# ── 新聞面（Google News RSS + OpenCode Go 情緒）────────────────────
 def fetch_news(code: str, name: str, hours: int = 48) -> dict:
     cutoff = datetime.now(UTC) - timedelta(hours=hours)
     queries = [f"{name} {code}", name]
