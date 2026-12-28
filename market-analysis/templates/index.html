@@ -790,20 +790,28 @@ async function loadEcon(force){
   }
 }
 
+function twMarketOpen(){
+  const now = new Date();
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  return now.getDay() !== 0 && now.getDay() !== 6 && minutes >= 535 && minutes <= 815;
+}
+
 loadAnalysis();
 loadLive().then(loadIntraday);
 loadRegionalIntraday();
 loadEcon();
-setInterval(() => loadLive(), 15000);
-setInterval(loadIntraday, 60000);  // 大盤日波圖每 1 分鐘更新
-setInterval(loadRegionalIntraday, 60000);  // 日經/韓股日波圖每 1 分鐘更新
+// 查詢型行情只在台股盤中、分頁可見時更新；背景分頁與盤後不再消耗每日流量。
+setInterval(() => { if (!document.hidden && twMarketOpen()) loadLive(); }, 15000);
+setInterval(() => { if (!document.hidden && twMarketOpen()) loadIntraday(); }, 60000);
+setInterval(() => { if (!document.hidden) loadRegionalIntraday(); }, 60000);
 setInterval(loadEcon, 900000);  // 經濟總覽每 15 分更新
 
-// 分頁長時間留在背景時，瀏覽器會把 setInterval 節流到幾乎不執行，
-// 導致回到分頁時看到的還是很久以前的資料（例如戰爭地緣消息）。
-// 切回分頁時強制刷新一次，確保看到的一定是最新的。
+// 切回分頁時立即刷新，恢復即時資料；背景期間則完全停止台股查詢型行情。
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') loadEcon();
+  if (document.visibilityState === 'visible') {
+    loadEcon();
+    if (twMarketOpen()) loadLive().then(loadIntraday);
+  }
 });
 
 // 手動刷新（🔄 按鈕 / F5）：繞過 30 秒快取抓最新報價

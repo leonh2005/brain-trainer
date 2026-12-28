@@ -30,6 +30,8 @@ def _clean_state(monkeypatch):
     monkeypatch.setattr(gw, "_tick_ring", {})
     monkeypatch.setattr(gw, "_tick_meta", {})
     monkeypatch.setattr(gw, "_tick_clients", {})
+    monkeypatch.setattr(gw, "_bidask_subscribed", {})
+    monkeypatch.setattr(gw, "_bidask_cache", {})
     yield
 
 
@@ -137,6 +139,21 @@ def test_ticks_poll_updates_client_timestamp():
     assert gw._tick_clients["2330"]["tester"] > 0.0
 
 
+def test_ticks_poll_includes_live_bidask_without_sdk_call(monkeypatch):
+    api = _fake_api()
+    monkeypatch.setattr(gw, "_conn", {"api": api})
+    _seed("2330", [1])
+    gw._bidask_subscribed["2330"] = 0.0
+    gw._bidask_cache["2330"] = {
+        "api_id": id(api), "ts": 123.0,
+        "bids": [{"price": 100.0, "volume": 30}],
+        "asks": [{"price": 101.0, "volume": 25}],
+    }
+    d = _client().get("/ticks?codes=2330&after=2330:0&client=tester").get_json()["data"]["2330"]
+    assert d["bidask"] == {"ts": 123.0, "buy_volume": 30, "sell_volume": 25}
+    assert gw._bidask_subscribed["2330"] > 0.0
+
+
 # ── /ticks/subscribe ────────────────────────────────────────────
 
 def _patch_subscribe(monkeypatch, api, sdk_ticks):
@@ -153,6 +170,7 @@ def _patch_subscribe(monkeypatch, api, sdk_ticks):
 
     api.quote = SimpleNamespace(subscribe=fake_subscribe, unsubscribe=fake_unsubscribe)
     api.ticks = lambda **kw: sdk_ticks
+    api.snapshots = lambda contracts, **kw: [SimpleNamespace(yesterday_volume=20000)]
     monkeypatch.setattr(gw, "_run", fake_run)
     monkeypatch.setattr(gw, "_resolve_contract", lambda a, c: _fake_contract(c))
     monkeypatch.setattr(gw, "_conn", {"api": api})
@@ -179,6 +197,7 @@ def test_subscribe_returns_metadata_and_resume_seq(monkeypatch):
     assert d["subscribed"] is True
     assert d["name"] == "台積電"
     assert d["limit_up"] == 1100.0
+    assert d["yesterday_volume"] == 20000
     assert d["resume_seq"] == 0
     assert gw._tick_clients["2330"]["c1"] > 0
 
@@ -262,7 +281,7 @@ def test_subscribe_backfill_failure_still_subscribed(monkeypatch):
     d = _client().get("/ticks/subscribe?codes=2330&client=c1&backfill=1").get_json()["data"]["2330"]
     assert d["subscribed"] is True
     assert d["backfill"] == []
-    assert calls["subscribe"] == 1
+    assert calls["subscribe"] == 2  # 逐筆成交＋五檔，第二次同代號訂閱不重複
     assert gw._tick_clients["2330"]["c1"] > 0
 
 
@@ -281,7 +300,7 @@ def test_subscribe_refcount_two_clients(monkeypatch):
     c = _client()
     c.get("/ticks/subscribe?codes=2330&client=c1&backfill=0")
     c.get("/ticks/subscribe?codes=2330&client=c2&backfill=0")
-    assert calls["subscribe"] == 1
+    assert calls["subscribe"] == 2  # 逐筆成交＋五檔，第二次同代號訂閱不重複
 
 
 def test_unsubscribe_only_at_zero_refcount(monkeypatch):

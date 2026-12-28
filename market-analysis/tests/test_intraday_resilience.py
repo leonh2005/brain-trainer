@@ -35,13 +35,22 @@ class _FakeResp:
 
 
 @pytest.fixture(autouse=True)
-def _reset_cache():
+def _reset_cache(monkeypatch):
+    monkeypatch.setattr(app, '_tw_market_open', lambda: True, raising=False)
     app._intraday_cache["data"] = None
     app._intraday_cache["ts"] = 0
+    app._live_cache["data"] = None
+    app._live_cache["ts"] = 0
+    app._stocks_intraday_cache["data"] = None
+    app._stocks_intraday_cache["ts"] = 0
     app._stocks_last_good.clear()
     yield
     app._intraday_cache["data"] = None
     app._intraday_cache["ts"] = 0
+    app._live_cache["data"] = None
+    app._live_cache["ts"] = 0
+    app._stocks_intraday_cache["data"] = None
+    app._stocks_intraday_cache["ts"] = 0
     app._stocks_last_good.clear()
 
 
@@ -152,3 +161,50 @@ def test_no_data_at_all_still_reports_failure(monkeypatch):
     _fail(monkeypatch)
     result = app._fetch_intraday(force=True)
     assert result["ok"] is False
+
+
+def test_outside_market_reuses_intraday_cache_without_network(monkeypatch):
+    _serve(monkeypatch, {"ok": True, "points": POINTS})
+    app._fetch_intraday(force=True)
+    app._intraday_cache["ts"] = time.time() - 9999
+    monkeypatch.setattr(app, '_tw_market_open', lambda: False)
+    _fail(monkeypatch)
+
+    result = app._fetch_intraday()
+    assert result["ok"] is True
+    assert result["points"] == POINTS
+
+
+def test_outside_market_without_cache_never_calls_gateway(monkeypatch):
+    calls = []
+    monkeypatch.setattr(app, '_tw_market_open', lambda: False)
+    monkeypatch.setattr('urllib.request.urlopen', lambda *a, **k: calls.append(a) or _FakeResp({"ok": True, "points": POINTS}))
+
+    result = app._fetch_intraday()
+    assert result['ok'] is False
+    assert calls == []
+
+
+def test_outside_market_live_uses_yahoo_not_shioaji(monkeypatch):
+    monkeypatch.setattr(app, '_tw_market_open', lambda: False)
+    monkeypatch.setattr(app, '_fetch_via_shioaji', lambda: pytest.fail('盤後無快取也不該打 Shioaji'))
+    monkeypatch.setattr(app, '_fetch_via_yfinance', lambda: {
+        'index': {'price': 100.0, 'change_pct': 0.0, 'change_point': 0.0, '_total_amount': None},
+        'stocks': [], 'source': 'yfinance',
+    })
+    monkeypatch.setattr(app, '_regional_indices', lambda: [])
+    monkeypatch.setattr(app, '_oil_price', lambda: None)
+    monkeypatch.setattr(app, '_fetch_volume_stats', lambda today_amount: {'label_ready': False})
+
+    result = app._fetch_live()
+    assert result['ok'] is True
+    assert result['source'] == 'yfinance'
+
+
+def test_outside_market_reuses_live_cache_without_network(monkeypatch):
+    cached = {"ok": True, "index": {"price": 100.0}, "stocks": [], "updated": "13:30:00"}
+    app._live_cache.update(data=cached, ts=time.time() - 9999)
+    monkeypatch.setattr(app, '_tw_market_open', lambda: False)
+    monkeypatch.setattr(app, '_fetch_via_shioaji', lambda: pytest.fail('盤後不該再打 Shioaji'))
+
+    assert app._fetch_live() == cached

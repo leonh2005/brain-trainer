@@ -18,7 +18,7 @@ jobs.py[AW7M]: F:白名單任務執行器：subprocess 與 launchctl kickstart�
 jobs.py.bak-20261217[AW3M]: F:2026-12-17 的白名單任務執行器歷史備份，不是目前入口 | R:code:command-center/app.py | A:JOBS、任務 run/stop/status 快照 | S:-
 pytest.ini[FQ3T]: F:pytest 设定（测试路径与选项） | R:- | A:- | S:仅影响 command-center 测试，不含其他子项目。
 route_planner.py[DN7L]: F:台湾大众运输路线规划：地址地理编码、transitous 查询、台铁班表降级与步行接驳 | R:code:command-center/app.py | A:plan, geocode_tw_address | S:无 API key；transitous 失败自动降级台铁班表并标注来源；buffer 限 0-60 分钟；未给起点时默认住家地址。
-sources.py[DA9L]: F:匯集各服務只讀資料與訊號；首頁波段卡由 spec-live 六策略狀態轉成摘要，舊四本帳保留供歷史頁使用 | R:code:command-center/support.py,code:command-center/app.py,code:command-center/jobs.py | A:SIGNALS, _wrap, spec_paper, paper, swing, pullback | S:所有卡片信號須經 _wrap 回傳 {ok,data,updated}；spec_paper 唯讀 tw-spec-backtest/reports/live_state.json；舊紙上帳 state 仍在 /Volumes/1TOWC。
+sources.py[DA9L]: F:汇集各服务只读数据与信号；首页波段卡投影六策略，盘中结构仅在交易时段使用 Shioaji 备用分钟K | R:code:command-center/support.py,code:command-center/app.py,code:command-center/jobs.py | A:SIGNALS, _wrap, spec_paper, paper, _gateway_market_open, _gateway_structure | S:所有卡片信号须经 _wrap 回传 {ok,data,updated}；spec_paper 唯读 tw-spec-backtest/reports/live_state.json；旧纸上账 state 仍在 /Volumes/1TOWC；gateway 备用分钟K限交易日08:55–13:35，盘后或休市回退 TWSE/stale。
 sources.py.bak-20261217[DA3L]: F:2026-12-17 的主控台唯讀資料源歷史備份，不是執行入口 | R:code:command-center/support.py | A:SIGNALS、_wrap 與行情摘要歷史快照 | S:-
 sources.py.bak-20261218[DA3L]: F:2026-12-18 的主控台唯讀資料源歷史備份，不是執行入口 | R:code:command-center/support.py | A:SIGNALS、_wrap 與行情摘要歷史快照 | S:-
 sources.py.bak-20261219[DA3L]: F:2026-12-19 的主控台唯讀資料源歷史備份，不是執行入口 | R:code:command-center/support.py | A:SIGNALS、_wrap 與行情摘要歷史快照 | S:-
@@ -41,6 +41,7 @@ swing_history.html[AU4S]: F:隔日冲候选命中历史页面 | R:code:command-c
 youtube_channels.html[AU4S]: F:YouTube 追踪频道清单管理页面 | R:code:command-center/app.py | A:/youtube-channels | S:与 youtube-monitor 共用频道清单，改这里影响每日监控范围。
 
 ===/<repository>/command-center/tests/===
+test_market_structure_traffic.py[TR4T]: F:验证盘中结构备用行情的时间 guard，盘后与休市不得请求 Shioaji | R:code:command-center/sources.py | A:pytest, _gateway_market_open, _gateway_structure | S:以 mock _proxy 断言盘后零上游调用，参数覆盖08:55、13:35、周末与休市日。
 test_route_planner.py[TQ4M]: F:路线规划单元测试：地址解析、外部失败降级、排序与时间计算 | R:code:command-center/route_planner.py | A:pytest | S:以 monkeypatch 隔离外部 API，不打真实服务。
 test_signals_contract.py[TQ4T]: F:SIGNALS 回傳契約測試，涵蓋 _wrap 信封與首頁六策略 paper 投影 | R:code:command-center/sources.py | A:pytest, SIGNALS wrapper contract, spec_paper mapping | S:新增訊號若漏 @_wrap，前端 loadCard 會顯示讀取失敗；需跑此測試。
 test_signals_contract.py.bak-20261217[TQ2T]: F:2026-12-17 的 SIGNALS 契約測試歷史備份，不是目前測試入口 | R:code:command-center/sources.py | A:pytest 測試快照 | S:-

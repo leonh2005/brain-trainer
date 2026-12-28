@@ -36,6 +36,14 @@ _stocks_intraday_cache = {"data": None, "ts": 0}
 _stocks_last_good = {}    # code -> 上一筆成功的 points（gateway 中斷時沿用）
 INTRADAY_CACHE_TTL = 55  # 前端每 60 秒刷新一次，快取略短於刷新間隔
 
+
+def _tw_market_open(now=None):
+    """台股盤中才更新 Shioaji 查詢型行情；盤後沿用收盤快取，避免 24 小時輪詢。"""
+    current = now or datetime.now().astimezone()
+    is_trading_day, minutes = _market_clock(current)
+    return is_trading_day and 8 * 60 + 55 <= minutes <= 13 * 60 + 35
+
+
 _volume_cache = {"data": None, "ts": 0}
 VOLUME_CACHE_TTL = 300  # 盤中每 5 分鐘更新一次估算值
 
@@ -430,11 +438,14 @@ def _price_volume_label(change_pct, vol_ratio):
 
 def _fetch_live(force=False):
     now = time.time()
-    if not force and _live_cache["data"] is not None and now - _live_cache["ts"] < CACHE_TTL:
+    market_open = _tw_market_open()
+    if not force and _live_cache["data"] is not None and (
+            now - _live_cache["ts"] < CACHE_TTL or not market_open):
         return _live_cache["data"]
 
     try:
-        result = _fetch_via_shioaji()
+        # 盤後無快取也只抓 Yahoo 收盤資料一次；正常盤後請求不得再試 Shioaji。
+        result = _fetch_via_shioaji() if market_open or force else _fetch_via_yfinance()
     except Exception:
         try:
             result = _fetch_via_yfinance()
@@ -492,6 +503,9 @@ def _intraday_fallback(reason, now):
 def _fetch_intraday(force=False):
     now = time.time()
     cached = _intraday_cache["data"]
+    if not force and not _tw_market_open():
+        # 無成功快取也不能繼續打上游；否則空流量日會每分鐘重試一整天。
+        return cached if cached is not None else {"ok": False, "error": "非台股交易時段"}
     if not force and cached is not None and now - _intraday_cache["ts"] < INTRADAY_CACHE_TTL:
         return cached
 
@@ -518,6 +532,9 @@ def _fetch_intraday(force=False):
 def _fetch_stocks_intraday(force=False):
     """六大權值股當日 1 分鐘走勢（走 Shioaji gateway，跟大盤 /intraday 同一支端點）。"""
     now = time.time()
+    if not force and not _tw_market_open():
+        cached = _stocks_intraday_cache["data"]
+        return cached if cached is not None else {"ok": False, "error": "非台股交易時段", "stocks": []}
     if not force and _stocks_intraday_cache["data"] is not None and now - _stocks_intraday_cache["ts"] < INTRADAY_CACHE_TTL:
         return _stocks_intraday_cache["data"]
 

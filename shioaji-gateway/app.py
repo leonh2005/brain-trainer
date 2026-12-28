@@ -1012,7 +1012,9 @@ def market_snapshot():
                         continue
         if not items:
             # 不可把空清單當成功回傳：呼叫端會誤判成「市場沒資料」而非「抓取失敗」
-            raise RuntimeError('全市場快照為空（session 失效或非交易日）')
+            # 空結果常見於每日流量耗盡或非交易日，不是 session 斷線；ValueError 會讓
+            # _run 歸類為業務錯誤，避免「空快照→重登→再空快照」的重登風暴。
+            raise ValueError('全市場快照為空（請查 usage，可能為流量耗盡或非交易日）')
         return items, partial
     try:
         items, partial = _run(work, priority=1, op="market_snapshot",
@@ -1095,6 +1097,7 @@ def ticks_subscribe():
                 marker = _tick_seq.get(code, 0)
                 meta["first_live_ts"] = None
                 meta["gen"] = generation
+            bidask_error = None
             if not (already and gen_ok):
                 # 失敗直接往外丟：此時還沒登記 client，不會留下孤兒訂閱
                 _run(lambda api, contract=contract: api.quote.subscribe(
@@ -1102,6 +1105,17 @@ def ticks_subscribe():
                         quote_type=sj.constant.QuoteType.Tick,
                         version=sj.constant.QuoteVersion.v1),
                      priority=2, op="tick_sub", budget_s=10)
+                # 五檔也由 callback 推送，供 client 每 5 秒讀掛單量；五檔失敗不讓 tick 訂閱跟著報銷。
+                try:
+                    _run(lambda api, contract=contract: api.quote.subscribe(
+                            contract,
+                            quote_type=sj.constant.QuoteType.BidAsk,
+                            version=sj.constant.QuoteVersion.v1),
+                         priority=2, op="bidask_sub", budget_s=6)
+                    _bidask_subscribed[code] = time.time()
+                except Exception as e:
+                    bidask_error = redact(e)
+                    print(f"[tick] {code} 五檔訂閱失敗（tick 維持有效）: {bidask_error}", flush=True)
             # 訂閱成功後、回補前才登記：回補期間若重登，resubscribe 才看得到這檔
             with _tick_lock:
                 _tick_clients.setdefault(code, {})[client] = time.time()
@@ -1124,10 +1138,23 @@ def ticks_subscribe():
                     # 訂閱已成立：回補失敗不影響即時 tick；明確標記讓客戶端不要推進游標
                     backfill_error = redact(e)
                     print(f"[tick] {code} 回補失敗（訂閱仍有效）: {backfill_error}", flush=True)
+            # 昨量屬於低頻靜態資料，只在訂閱時補一次；高頻價量由 tick callback 提供。
+            yesterday_volume = None
+            try:
+                snapshots = _run(lambda api, contract=contract: api.snapshots(
+                                     [contract], timeout=_sdk_timeout_ms(SNAPSHOT_TIMEOUT_MS)),
+                                 priority=2, op="tick_meta", budget_s=8,
+                                 retry=False, mark_down_on_timeout=False)
+                if snapshots:
+                    yesterday_volume = int(getattr(snapshots[0], "yesterday_volume", 0) or 0)
+            except Exception as e:
+                print(f"[tick] {code} 昨量補取失敗（由 client 日K補齊）: {redact(e)}", flush=True)
             with _tick_lock:
                 out[code] = {
                     "subscribed": True,
                     "name": getattr(contract, "name", "") or code,
+                    "yesterday_volume": yesterday_volume,
+                    "bidask_error": bidask_error,
                     "reference": float(contract.reference)
                     if getattr(contract, "reference", None) is not None else None,
                     "limit_up": float(contract.limit_up)
@@ -1188,6 +1215,21 @@ def ticks_poll():
             }
             if subscribed:
                 _tick_clients[code][client] = now
+    # 五檔與 tick 共用同一次本地 poll；只讀 callback 快取，不呼叫 SDK，也順便續訂閱租約。
+    current_api = _conn["api"]
+    for code in codes:
+        if code not in _bidask_subscribed:
+            continue
+        _bidask_subscribed[code] = now
+        cached = _bidask_cache.get(code)
+        if current_api is None or not cached or cached.get("api_id") != id(current_api):
+            continue
+        bids, asks = cached.get("bids") or [], cached.get("asks") or []
+        data[code]["bidask"] = {
+            "ts": cached.get("ts"),
+            "buy_volume": int(bids[0]["volume"]) if bids else 0,
+            "sell_volume": int(asks[0]["volume"]) if asks else 0,
+        }
     with _state_cv:
         generation = _login_state["generation"]
     return jsonify({"ok": True, "boot_id": BOOT_ID, "generation": generation,

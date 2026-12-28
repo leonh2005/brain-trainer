@@ -298,6 +298,7 @@ def test_market_snapshot_aborts_after_consecutive_failures(monkeypatch):
     assert r.status_code == 200
     assert r.get_json()["ok"] is False
     assert calls["n"] == 3, "連續 3 批失敗就要放棄，不能跑滿整個市場"
+    assert gw._conn["api"] is api, "空快照是查詢結果，不可誤判 session 斷線並觸發重登"
 
 
 def test_market_snapshot_keeps_partial_data(monkeypatch):

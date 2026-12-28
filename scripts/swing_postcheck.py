@@ -78,13 +78,16 @@ def screener_status(today):
                 markers.append(line.rstrip())
     if not markers:
         return 'fail', f'log 找不到 {today} 的選股紀錄（排程沒跑？）'
-    joined = '\n'.join(markers)
-    if '選股失敗' in joined:
-        return 'fail', '選股失敗（見 screener.log）'
-    if '跳過選股' in joined:
-        return 'skip', '大盤跌逾 1%，今日跳過選股'
-    if '選股完成' not in joined:
+    # 同一天可能因故障重跑多次；只能採用最後一次結果，不能讓早期失敗蓋掉後續成功。
+    outcomes = [line for line in markers if any(
+        key in line for key in ('選股完成', '跳過選股', '選股失敗'))]
+    if not outcomes:
         return 'fail', 'log 只有開始沒有完成（執行中斷）'
+    latest = outcomes[-1]
+    if '選股失敗' in latest:
+        return 'fail', '選股失敗（見 screener.log）'
+    if '跳過選股' in latest:
+        return 'skip', '大盤跌逾 1%，今日跳過選股'
 
     # 取深度篩選耗時
     secs = None

@@ -1242,12 +1242,31 @@ def _leader_quotes():
     return out
 
 
+def _gateway_market_open(now=None):
+    """只在台股盤中允許查詢型 gateway 分鐘 K；週末與休市日也不打。"""
+    current = now or datetime.now().astimezone()
+    if current.weekday() >= 5:
+        return False
+    try:
+        with open(f'{CC}/data/tw_market_holidays.json', encoding='utf-8') as f:
+            raw = json.load(f)
+        holidays = {d for year in raw.values() for d in year.get('days', [])}
+    except (OSError, ValueError):
+        holidays = set()
+    if current.date().isoformat() in holidays:
+        return False
+    minutes = current.hour * 60 + current.minute
+    return 8 * 60 + 55 <= minutes <= 13 * 60 + 35
+
+
 def _gateway_structure(today):
     """用 shioaji-gateway（IX0001 加權指數 1 分 K）組出與 _market_structure 相同的結構。
 
     2026-12-10：證交所 5 分鐘資料盤中常常還沒就緒（is_today=False），
     日內控盤檢查因此整天被跳過、從未推播。盤中改用 shioaji 即時 1 分 K。
     """
+    if not _gateway_market_open():
+        return None
     try:
         d = _proxy('http://localhost:5455/intraday?code=IX0001', timeout=20, ttl=30)
     except Exception:

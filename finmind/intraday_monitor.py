@@ -76,7 +76,7 @@ SWING_EXIT_STATE  = '/Users/steven/CCProject/logs/swing_exit_state.json'
 UNIVERSE_SIZE     = 25
 MIN_TURNOVER      = 5e8       # 成交金額門檻（元）
 MIN_CHG_PCT       = 2.0       # |漲跌幅| 門檻（%）
-SCAN_INTERVAL     = 60        # 名單重掃秒數
+SCAN_INTERVAL     = 300       # 名單每 5 分鐘重掃；每分鐘抓全市場會大量消耗每日行情流量
 MAX_NEW_PER_SCAN  = 5         # 每輪最多新訂閱檔數，避免瞬時大量回補
 DROP_STREAK       = 2         # 連續幾次未入選才淘汰
 MIN_RESIDENCE_MIN = 15        # 新加入後最短停留分鐘數
@@ -127,6 +127,9 @@ TW_HOLIDAYS = {
 # 執行期狀態（由 sync_universe() 動態維護）
 _universe: dict = {}          # code -> name
 _universe_max_chg: dict = {}  # code -> 順勢門檻（%），依合約漲停幅度換算
+_universe_ref: dict = {}      # code -> 昨收參考價（計算即時漲跌幅）
+_universe_yday_vol: dict = {} # code -> 昨日總量（訂閱時補一次）
+_universe_bidask: dict = {}   # code -> 五檔 callback 的最新委買／委賣量
 _universe_joined: dict = {}   # code -> 加入時間
 _universe_missed: dict = {}   # code -> 連續未入選次數
 _swing_exit_positions: dict = {}  # code -> {name, baseline, baseline_date}
@@ -149,6 +152,8 @@ _snapshot_health = {'fail_streak': 0} # 快照連續失敗次數（gateway 異�
 SESSION = requests.Session()
 CLIENT_ID = 'intraday_monitor'
 SNAPSHOT_TIMEOUT = 12
+SNAPSHOT_CACHE_TTL = 30      # volume_check 每 5 秒執行；快照最多每 30 秒抓一次
+_snapshot_cache = {'ts': 0.0, 'key': None, 'data': {}}
 SUBSCRIBE_TIMEOUT = 30
 TICKS_TIMEOUT = 8
 DAILY_TIMEOUT = 15
@@ -348,6 +353,7 @@ def trading_days_ago(n):
 # ── 資料取得（訂閱制 tick 累積）─────────────────────────────────────────────
 # {code: [(ts, close, volume, tick_type), ...]}；callback 在 Shioaji 執行緒，需加鎖
 _tick_store: dict = {}
+_tick_total_vol: dict = {}      # code -> 當日累積成交量；append 時增量更新，5 秒計算不必重掃整天
 _tick_lock = threading.Lock()
 
 
@@ -368,6 +374,7 @@ def _append_ticks(code: str, rows: list, label: str = None) -> int:
         kept = [r for r in rows if last_ts is None or r[0] > last_ts]
         if kept:
             _tick_store[code] = streamed + kept
+            _tick_total_vol[code] = _tick_total_vol.get(code, 0) + sum(r[2] for r in kept)
     if kept and label:
         print(f'[{label}] {code}: 回補 {len(kept)} 筆（至 {max(r[0] for r in kept)}）')
     return len(kept)
@@ -397,6 +404,7 @@ def poll_ticks() -> list:
     if data.get('boot_id') != _gateway_boot_id:
         _gateway_boot_id = data.get('boot_id')
         _tick_cursor.clear()
+        _universe_bidask.clear()        # 舊 gateway session 的掛單不可當目前資料
         return list(_universe)          # gateway 重啟：全部重訂閱
     need, batch = [], {}
     for code, d in (data.get('data') or {}).items():
@@ -407,6 +415,12 @@ def poll_ticks() -> list:
                 _tick_cursor[code] = 0
             need.append(code)
             continue
+        quote = d.get('bidask')
+        if quote:
+            _universe_bidask[code] = {
+                'buy_volume': int(quote.get('buy_volume') or 0),
+                'sell_volume': int(quote.get('sell_volume') or 0),
+            }
         rows = _decode_ticks(d.get('ticks') or [])
         if rows:
             batch[code] = rows
@@ -485,6 +499,8 @@ def _subscribe(code: str, name: str, now: datetime, keep_ticks: bool = False) ->
     if not keep_ticks:
         with _tick_lock:
             _tick_store.pop(code, None)  # 重新加入時清空，避免舊資料漏掉淘汰期間的 tick
+            _tick_total_vol[code] = 0
+    _universe_bidask.pop(code, None)     # 等目前 session 的五檔 callback，不沿用舊掛單
     _last_bar_signals.pop(code, None)
     _merge_backfill(code, _decode_ticks(info.get('backfill') or []))
     if info.get('backfill_error'):
@@ -501,6 +517,11 @@ def _subscribe(code: str, name: str, now: datetime, keep_ticks: bool = False) ->
     # 無漲跌幅限制的標的 shioaji 用 9999.95 當哨兵，這種要退回預設值，
     # 否則會算出數萬 % 的門檻讓追高過濾器完全失效。
     ref = info.get('reference') or 0
+    _universe_ref[code] = float(ref or 0)
+    if info.get('yesterday_volume') is not None:
+        _universe_yday_vol[code] = int(info['yesterday_volume'] or 0)
+    else:
+        _universe_yday_vol.setdefault(code, 0)
     limit_up = info.get('limit_up') or 0
     limit_pct = (limit_up - ref) / ref * 100 if ref and limit_up else 0
     _universe_max_chg[code] = (
@@ -520,6 +541,10 @@ def _unsubscribe(code: str) -> None:
         print(f'[unsubscribe] {code} 失敗: {redact(e)}')
     _universe.pop(code, None)
     _universe_max_chg.pop(code, None)
+    _universe_ref.pop(code, None)
+    _universe_yday_vol.pop(code, None)
+    _universe_bidask.pop(code, None)
+    _tick_total_vol.pop(code, None)
     _universe_joined.pop(code, None)
     _universe_missed.pop(code, None)
     _last_bar_signals.pop(code, None)
@@ -661,20 +686,66 @@ def _parse_snaps(payload: dict) -> dict:
 
 
 def get_snapshot(codes: list) -> dict:
-    """批次取指定股票即時快照（走 gateway）；失敗重試一次以抗 gateway 瞬時忙碌"""
+    """批次取指定股票快照；同一名單 30 秒內共用結果，失敗也短暫熔斷避免打爆流量。"""
+    key = tuple(sorted(codes))
+    now = time.monotonic()
+    if _snapshot_cache['key'] == key and now - _snapshot_cache['ts'] < SNAPSHOT_CACHE_TTL:
+        return _snapshot_cache['data']
+
     last_err = None
     for attempt in (1, 2):
         try:
             data = _get_json('/snapshot', {'codes': ','.join(codes)}, SNAPSHOT_TIMEOUT)
+            parsed = _parse_snaps(data.get('data') or {})
             _snapshot_health['fail_streak'] = 0
-            return _parse_snaps(data.get('data') or {})
+            _snapshot_cache.update(ts=now, key=key, data=parsed)
+            return parsed
         except Exception as e:
             last_err = e
             if attempt == 1:
                 time.sleep(2)
     _snapshot_health['fail_streak'] += 1
+    _snapshot_cache.update(ts=time.monotonic(), key=key, data={})
     print(f'[snapshot] 失敗（連續 {_snapshot_health["fail_streak"]} 次）: {redact(last_err)}')
     return {}
+
+
+def get_live_snapshot(codes: list) -> dict:
+    """由本地 tick／五檔 callback 組出與 get_snapshot 相同的欄位。
+
+    有 tick 的標的不打查詢型快照；完全沒有 tick 時才用舊快照函式補資料。
+    """
+    result = {}
+    missing = []
+    with _tick_lock:
+        rows_map = {code: list(_tick_store.get(code) or []) for code in codes}
+        totals = dict(_tick_total_vol)
+    for code in codes:
+        rows = rows_map[code]
+        if not rows:
+            missing.append(code)
+            continue
+        close = float(rows[-1][1])
+        ref = float(_universe_ref.get(code) or 0)
+        chg_pct = round((close / ref - 1) * 100, 2) if ref > 0 else 0.0
+        total_vol = totals.get(code)
+        if total_vol is None:  # 舊狀態／測試直接種 tick_store 時仍能正確計量
+            total_vol = sum(int(r[2]) for r in rows)
+        quote = _universe_bidask.get(code) or {}
+        result[code] = {
+            'name': _universe.get(code) or code,
+            'close': close,
+            'chg_pct': chg_pct,
+            'total_vol': int(total_vol),
+            'yday_vol': int(_universe_yday_vol.get(code) or 0),
+            'buy_volume': int(quote.get('buy_volume') or 0),
+            'sell_volume': int(quote.get('sell_volume') or 0),
+        }
+    if missing:
+        for code, snap in get_snapshot(missing).items():
+            if snap:
+                result[code] = snap
+    return result
 
 
 def _load_avg5_cache() -> dict:
@@ -692,13 +763,15 @@ def _save_avg5_cache(stocks: dict):
         json.dump({'date': str(date.today()), 'stocks': stocks}, f)
 
 def get_avg5_vol(code: str, cache: dict) -> int:
-    if code in cache:
+    if code in cache and _universe_yday_vol.get(code, 0) > 0:
         return cache[code]
     # 當日首次查詢偶發失敗（gateway 暖機），重試一次即可（2408 每日固定中招）
     for attempt in (1, 2):
         try:
             data = _get_json('/daily_ohlcv', {'code': code, 'days': 20}, DAILY_TIMEOUT)
             bars = [b for b in (data.get('bars') or []) if b.get('date') < str(date.today())]
+            if bars and not _universe_yday_vol.get(code):
+                _universe_yday_vol[code] = int(bars[-1].get('volume') or 0)
             if len(bars) < 5:
                 return 0
             result = int(round(sum(b['volume'] for b in bars[-5:]) / 5, 0))
@@ -1351,7 +1424,7 @@ def recompute_technical_cache():
             _last_bar_signals[code] = {'long': long_sigs, 'short': short_sigs}
         if in_vshape and (code in _vshape_watch['long'] or code in _vshape_watch['short']):
             try:
-                snap = get_snapshot([code]).get(code) or {}
+                snap = get_live_snapshot([code]).get(code) or {}
             except Exception:
                 snap = {}
             check_v_shape(code, closed, snap)
@@ -1367,7 +1440,7 @@ def volume_check():
         return
 
     codes     = list(_universe.keys())
-    all_snaps = get_snapshot(codes)
+    all_snaps = get_live_snapshot(codes)
     if not all_snaps:
         return
 
