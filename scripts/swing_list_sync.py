@@ -98,33 +98,35 @@ def ensure_list(name, by_name):
 
 
 def sync_list(name, wanted, holding_id, fallback_id, target_id, current, on_drop='move'):
-    """on_drop='move' 舊名單移到觀察；'delete' 直接移除追蹤（庫存一律不動）。"""
+    """多清單隸屬：只增刪本清單的 membership，不移除其他清單；庫存一律不動。
+
+    on_drop 保留參數名以相容呼叫端：'move'／'delete' 皆只移除本清單隸屬，
+    差別只在日誌措辭（歷史上『只差一項』掉出會移除追蹤，現改為不影響其他清單）。
+    """
     added = moved_in = moved_out = skipped = 0
-    for code, list_id in list(current.items()):
-        if list_id == target_id and code not in wanted:
-            if on_drop == 'delete':
-                call('POST', '/api/stocks/remove', {'code': code})
+    for code, list_ids in list(current.items()):
+        if target_id in list_ids and code not in wanted:
+            call('DELETE', '/api/stocks/lists', {'code': code, 'list_id': target_id})
+            list_ids.discard(target_id)
+            if not list_ids:
                 current.pop(code, None)
-            else:
-                call('PATCH', f'/api/stocks/{code}', {'list_id': fallback_id})
-                current[code] = fallback_id
             moved_out += 1
     for code, stock_name in wanted.items():
-        cur = current.get(code)
-        if cur == holding_id:
+        list_ids = current.get(code)
+        if list_ids and holding_id in list_ids:
             skipped += 1  # 持倉不動，只記數
             continue
-        if cur is None:
-            call('POST', '/api/stocks', {'code': code, 'list_id': target_id})
-            current[code] = target_id
+        if not list_ids:
+            call('POST', '/api/stocks/lists', {'code': code, 'list_id': target_id})
+            current[code] = {target_id}
             added += 1
-        elif cur != target_id:
-            call('PATCH', f'/api/stocks/{code}', {'list_id': target_id})
-            current[code] = target_id
+        elif target_id not in list_ids:
+            call('POST', '/api/stocks/lists', {'code': code, 'list_id': target_id})
+            list_ids.add(target_id)
             moved_in += 1
-    action = '移除' if on_drop == 'delete' else '移到觀察'
+    action = '移除本清單隸屬'
     log.info(f'{name}：今日 {len(wanted)} 檔（新增 {added}／移入 {moved_in}），'
-             f'{action}舊名單 {moved_out} 檔{"，持倉未動 " + str(skipped) + " 檔" if skipped else ""}')
+             f'{action} {moved_out} 檔{"，持倉未動 " + str(skipped) + " 檔" if skipped else ""}')
     return added + moved_in + moved_out
 
 
@@ -148,7 +150,10 @@ def main():
     fallback_id = ensure_list(FALLBACK_LIST, by_name)
 
     data = call('GET', '/api/data')
-    current = {s['code']: lst['id'] for lst in data['lists'] for s in lst['stocks']}
+    current = {}
+    for lst in data['lists']:
+        for s in lst['stocks']:
+            current.setdefault(s['code'], set()).add(lst['id'])
 
     # 隔日沖：掉出名單的移到觀察；只差一項：掉出就移除追蹤，不進觀察
     drop_actions = {'隔日沖': 'move', '只差一項': 'delete'}

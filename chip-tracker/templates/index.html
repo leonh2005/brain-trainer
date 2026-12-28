@@ -695,12 +695,12 @@ async function moveToHolding(code) {
   const holding = (lastData && lastData.lists || []).find(l => l.name === "庫存");
   const msg = document.getElementById("msg");
   if (!holding) { if (msg) msg.textContent = "找不到庫存清單"; return; }
-  if (!confirm(`將 ${code} 移入庫存清單？`)) return;
+  if (!confirm(`將 ${code} 加入庫存清單？（其他清單隸屬會保留）`)) return;
   try {
     const r = await fetch(`/api/stocks/${encodeURIComponent(code)}`, { method: "PATCH",
       headers: {"Content-Type": "application/json"}, body: JSON.stringify({ list_id: holding.id }) });
     const res = await r.json();
-    if (msg) msg.textContent = res.ok ? `${code} 已移入庫存清單` : (res.error || "移入庫存失敗");
+    if (msg) msg.textContent = res.ok ? `${code} 已加入庫存清單` : (res.error || "加入庫存失敗");
   } catch (e) {
     if (msg) msg.textContent = "移入庫存失敗：" + e;
   }

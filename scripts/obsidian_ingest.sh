@@ -47,21 +47,39 @@ if [ "$raw_count" -eq 0 ]; then
   exit 0
 fi
 
-prompt="請照這個 vault 根目錄的 claude.md 說明操作。掃描 Raw/ 資料夾，找出還沒被 Wiki/Sources/ 對應頁面記錄過的文章，照 claude.md 的流程整理進 02_知識庫（建/更新 Concepts、Entities、Sources 頁面），更新 02_知識庫/Index.md，並在 Log/ 寫今天的紀錄。
+prompt="請依照這個 vault 內 .claude/skills/knowledge-vault-ingest/SKILL.md 的流程執行今日 ingest（該檔為唯一流程依據；vault 根目錄沒有 claude.md，也沒有 Raw/ 或 Wiki/ 資料夾）。
+
+步驟：
+1. 在 vault 根目錄執行：/opt/homebrew/bin/python3 -I .claude/skills/knowledge-vault-ingest/scripts/scan_ingest_state.py
+2. 依 SKILL.md 的判定與政策處理；若 verdict 為 NO_NEW_ARTICLES，就只寫「今天沒有新文章」，不碰 Index.md，也不新增或更新任何 Wiki 頁面。
+3. 若 Scan 顯示有新 Raw，才逐一試讀；遇到 dataless / EDEADLK 就照實記在日誌，不要重試 FileProvider 調查，也不要臆測內容。
 
 【安全規則】
 - 只能讀寫這個 vault 目錄（$VAULT）底下的檔案，不要碰其他地方
-- 不要刪除或修改 Raw/ 裡的原始檔案，只能讀取
-- 這是無人值守自動執行，不會有人跟你互動確認
+- 政策排除、不進 Wiki：00_收件匣（含 threads-saved、github-stars、keep）、03_專案/Threads 珍藏日報、05_資源/每週彙整、07_剪藏、09_Keep筆記、10_雜項
+- 不改 01_原始筆記 任何檔案；不刪任何檔案
+- 這是無人值守自動執行，不會有人跟你互動確認；不要呼叫 claude-mem MCP
 
-完成後用繁體中文簡短總結（3行內）：處理了幾篇文章、新增了哪些 Wiki 頁面；如果 Raw 裡沒有新文章要 ingest，就直接說「今天沒有新文章」。"
+完成後用繁體中文簡短總結（3行內）：處理了幾篇文章、新增了哪些 Wiki 頁面；如果沒有新文章要 ingest，就直接說「今天沒有新文章」。"
 
-result=$(cd "$VAULT" && timeout --kill-after=10 3600 claude -p "$prompt" \
-  --permission-mode acceptEdits \
-  --allowedTools "Read,Write,Edit,Bash,Grep,Glob" \
-  --disallowedTools "Agent,Workflow" \
-  --output-format text 2>>"$LOG")
+run_ingest() {
+  local model_flag=("$@")
+  (cd "$VAULT" && timeout --kill-after=10 3600 claude -p "$prompt" \
+    --permission-mode acceptEdits \
+    --allowedTools "Read,Write,Edit,Bash,Grep,Glob" \
+    --disallowedTools "Agent,Workflow" \
+    --output-format text "${model_flag[@]}" 2>>"$LOG")
+}
+
+result=$(run_ingest)
 exit_code=$?
+
+# Go 配額 429 時，改用免費模型重試一次（iceman-contributor-free 為貢獻型免費模型）
+if [ "$exit_code" -ne 0 ] && printf '%s' "$result" | grep -qiE 'usage limit|429|GoUsageLimitError'; then
+  log "detected Go quota limit (exit=$exit_code)，改用免費模型 iceman-contributor-free 重試一次"
+  result=$(run_ingest --model iceman-contributor-free)
+  exit_code=$?
+fi
 
 log "ingest 結果 (exit=$exit_code)：$result"
 

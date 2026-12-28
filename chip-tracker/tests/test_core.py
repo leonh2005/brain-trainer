@@ -36,11 +36,30 @@ def test_add_remove_stock():
     conn = _mem_conn()
     lists = {l["name"]: l["id"] for l in db.list_lists(conn)}
     db.add_stock(conn, "2330", "台積電", lists["庫存"])
-    db.add_stock(conn, "2330", "台積電", lists["觀察"])  # 重複加入 = 改清單
+    db.add_stock(conn, "2330", "台積電", lists["觀察"])  # 多清單：保留兩邊，主清單為庫存
     stocks = db.list_stocks(conn)
-    assert len(stocks) == 1 and stocks[0]["list_id"] == lists["觀察"]
+    assert len(stocks) == 1 and stocks[0]["list_id"] == lists["庫存"]
+    memberships = {r["list_id"] for r in db.list_stock_lists(conn)}
+    assert memberships == {lists["庫存"], lists["觀察"]}
     db.remove_stock(conn, "2330")
     assert db.list_stocks(conn) == []
+    assert db.list_stock_lists(conn) == []
+
+
+def test_multi_list_swing_priority_and_membership_removal():
+    conn = _mem_conn()
+    lists = {l["name"]: l["id"] for l in db.list_lists(conn)}
+    swing = db.add_list(conn, "隔日沖")
+    wave = db.add_list(conn, "波段模擬庫存")
+    lists.update({"隔日沖": swing, "波段模擬庫存": wave})
+    db.add_stock(conn, "5388", "中磊", wave)
+    db.add_stock(conn, "5388", "中磊", swing)
+    assert db.list_stocks(conn)[0]["list_id"] == swing  # 隔日沖優先
+    assert {r["list_id"] for r in db.list_stock_lists(conn)} == {swing, wave}
+    # 移除隔日沖隸屬後，主清單退回波段模擬庫存，且仍保留追蹤
+    assert db.remove_membership(conn, "5388", swing) is True
+    assert db.list_stocks(conn)[0]["list_id"] == wave
+    assert {r["list_id"] for r in db.list_stock_lists(conn)} == {wave}
 
 
 def test_lists():
@@ -60,8 +79,10 @@ def test_lists():
         db.delete_list(conn, holding_id)  # 預設清單不可刪
 
     db.add_stock(conn, "2330", "台積電", new_id)
-    db.delete_list(conn, new_id)  # 清單內有股票：連同股票一併刪除
-    assert db.list_stocks(conn) == []
+    db.add_stock(conn, "2330", "台積電", holding_id)  # 同時屬於庫存
+    db.delete_list(conn, new_id)  # 只移除本清單隸屬，庫存仍保留
+    assert [s["code"] for s in db.list_stocks(conn)] == ["2330"]
+    assert db.list_stocks(conn)[0]["list_id"] == holding_id
     assert {l["name"] for l in db.list_lists(conn)} == {"庫存", "觀察"}
 
 

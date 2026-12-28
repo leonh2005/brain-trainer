@@ -801,6 +801,40 @@ def _append_today_via_yfinance(code, bars):
     return bars
 
 
+@app.get("/kbars_ohlc")
+def kbars_ohlc():
+    """指定日期的完整 1 分 K（含開高低收量）。個股用 code；指數加 kind=index（如 001）。
+    GET /kbars_ohlc?code=2330&date=2026-12-28 -> {ok, bars:[{ts:"HH:MM", open, high, low, close, volume}]}"""
+    code = request.args.get("code", "")
+    target_date = request.args.get("date") or date.today().strftime("%Y-%m-%d")
+    kind = request.args.get("kind", "stock")
+    if not code:
+        return jsonify({"ok": False, "error": "no code"}), 400
+    try:
+        def work(api):
+            if kind == "index":
+                contract = api.Contracts.Indexs.TSE[code]
+            else:
+                contract = _resolve_contract(api, code)
+            kb = api.kbars(contract=contract, start=target_date, end=target_date,
+                           timeout=_sdk_timeout_ms(KBARS_TIMEOUT_MS))
+            bars = []
+            for ts, o, h, l, c, v in zip(kb.ts, kb.Open, kb.High, kb.Low, kb.Close, kb.Volume):
+                if c is None:
+                    continue
+                t = datetime.fromtimestamp(ts / 1e9, tz=UTC)
+                bars.append({
+                    "ts": t.strftime("%Y-%m-%d %H:%M"),
+                    "open": float(o), "high": float(h), "low": float(l),
+                    "close": float(c), "volume": int(v),
+                })
+            return bars
+        return jsonify({"ok": True, "bars": _run(
+            work, op="kbars_ohlc", budget_s=12, mark_down_on_timeout=False)})
+    except Exception as e:
+        return jsonify({"ok": False, "error": redact(e)})
+
+
 @app.get("/intraday")
 def intraday():
     code = request.args.get("code", "")

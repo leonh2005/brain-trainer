@@ -218,8 +218,10 @@ def api_data():
         lists = db.list_lists(conn)
         dispositions = _current_dispositions()
         stocks_by_list = {}
-        for s in db.list_stocks(conn):
-            stocks_by_list.setdefault(s["list_id"], []).append(_stock_payload(conn, s, dispositions))
+        for s in db.list_stock_lists(conn):
+            payload = _stock_payload(conn, s, dispositions)
+            payload["primary_list_id"] = s["primary_list_id"]
+            stocks_by_list.setdefault(s["list_id"], []).append(payload)
         list_payloads = [
             {"id": l["id"], "name": l["name"], "stocks": stocks_by_list.get(l["id"], [])}
             for l in lists
@@ -324,26 +326,60 @@ def api_add_stock():
 
 @app.patch("/api/stocks/<code>")
 def api_move_stock(code):
-    """換清單用（隔日沖每日同步）：只改 list_id，不重跑回補。"""
+    """加入/確保清單隸屬（多清單相容）；主清單依優先序（隔日沖 > 庫存）自動決定。"""
     code = code.upper().strip()
     data = request.get_json(force=True)
     list_id = data.get("list_id")
     conn = db.get_conn()
     try:
-        if not conn.execute("SELECT 1 FROM stocks WHERE code = ?", (code,)).fetchone():
-            return jsonify({"ok": False, "error": "不在追蹤清單"}), 404
-        if list_id not in {l["id"] for l in db.list_lists(conn)}:
+        valid = {l["id"] for l in db.list_lists(conn)}
+        if list_id not in valid:
             return jsonify({"ok": False, "error": "清單不存在"}), 400
-        conn.execute("UPDATE stocks SET list_id = ? WHERE code = ?", (list_id, code))
-        conn.commit()
-        return jsonify({"ok": True, "code": code, "list_id": list_id})
+        row = conn.execute("SELECT name FROM stocks WHERE code = ?", (code,)).fetchone()
+        db.add_membership(conn, code, list_id, row["name"] if row else "")
+        primary = conn.execute("SELECT list_id FROM stocks WHERE code = ?", (code,)).fetchone()["list_id"]
+        return jsonify({"ok": True, "code": code, "list_id": primary, "added_list_id": list_id})
+    finally:
+        conn.close()
+
+
+@app.post("/api/stocks/lists")
+def api_add_membership():
+    """明確加入某清單的隸屬（不影響其他清單）；可選 primary=true 強制設為主清單。"""
+    data = request.get_json(force=True)
+    code = str(data.get("code", "")).strip().upper()
+    list_id = data.get("list_id")
+    set_primary = bool(data.get("primary", False))
+    conn = db.get_conn()
+    try:
+        valid = {l["id"] for l in db.list_lists(conn)}
+        if not code or list_id not in valid:
+            return jsonify({"ok": False, "error": "請輸入代碼與有效清單"}), 400
+        row = conn.execute("SELECT name FROM stocks WHERE code = ?", (code,)).fetchone()
+        db.add_membership(conn, code, list_id, row["name"] if row else "", set_primary=set_primary)
+        primary = conn.execute("SELECT list_id FROM stocks WHERE code = ?", (code,)).fetchone()["list_id"]
+        return jsonify({"ok": True, "code": code, "list_id": primary, "added_list_id": list_id})
+    finally:
+        conn.close()
+
+
+@app.delete("/api/stocks/lists")
+def api_remove_membership():
+    """只移除單一清單的隸屬，其他清單不受影響。"""
+    data = request.get_json(force=True)
+    code = str(data.get("code", "")).strip().upper()
+    list_id = data.get("list_id")
+    conn = db.get_conn()
+    try:
+        removed = db.remove_membership(conn, code, list_id)
+        return jsonify({"ok": True, "code": code, "list_id": list_id, "removed": removed})
     finally:
         conn.close()
 
 
 @app.post("/api/stocks/remove")
 def api_remove_stock():
-    """移除股票：庫存刪除時自動改列觀察（保留追蹤），其餘清單移除才是真的移除。"""
+    """移除整檔股票；若在庫存則改列觀察（保留追蹤）。"""
     data = request.get_json(force=True)
     code = str(data.get("code", "")).strip().upper()
     conn = db.get_conn()
@@ -355,7 +391,7 @@ def api_remove_stock():
         if row and row["list_name"] == "庫存":
             watch = conn.execute("SELECT id FROM lists WHERE name = '觀察'").fetchone()
             if watch:
-                db.add_stock(conn, code, row["name"], watch["id"])
+                db.add_membership(conn, code, watch["id"], row["name"])
                 return jsonify({"ok": True, "moved_to_watch": True})
         db.remove_stock(conn, code)
         return jsonify({"ok": True, "moved_to_watch": False})

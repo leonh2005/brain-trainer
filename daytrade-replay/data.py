@@ -16,6 +16,19 @@ from datetime import date, datetime, timedelta
 from datetime import time as _time
 
 import pandas as pd
+import requests
+from types import SimpleNamespace
+
+# 行情一律走 shioaji-gateway（單一永豐連線）。本程式不再自行 login，
+# 否則第二組 session 會把 gateway 踢掉。
+GATEWAY = 'http://127.0.0.1:5455'
+CLIENT_ID = 'daytrade_replay'
+
+
+def _gw_get(path: str, params: dict, timeout: int = 15) -> dict:
+    resp = requests.get(GATEWAY + path, params=params, timeout=timeout)
+    resp.raise_for_status()
+    return resp.json()
 
 
 class RealTimeFeed:
@@ -147,7 +160,6 @@ def _is_trading_time() -> bool:
 
 def _auto_subscribe_worker() -> None:
     """背景執行緒：每天 09:00 自動訂閱上次股票。"""
-    import shioaji as sj  # noqa: F401 (確認 import 可用)
     print('[auto-sub] 背景排程執行緒啟動')
     last_subscribed_day: date | None = None
     last_stock: str | None = None
@@ -352,39 +364,32 @@ def _sj_stock_1min(stock_id: str, date_str: str) -> list:
         with open(cache_path) as f:
             return json.load(f)
     try:
-        api = _get_sj()
-        contract = api.Contracts.Stocks[stock_id]
-        if contract is None:
-            return []
-        with ThreadPoolExecutor(max_workers=1) as ex:
-            try:
-                kb = ex.submit(api.kbars, contract, start=date_str, end=date_str).result(timeout=8)
-            except FutureTimeoutError:
-                print(f'[sj] kbars timeout {stock_id} {date_str}，跳過')
-                return []
-        df = pd.DataFrame({**kb})
-        if df.empty:
-            return []
-        df['ts'] = pd.to_datetime(df['ts'])
-        # Shioaji 時戳為開盤時間（start-time），不需偏移
-        t_open  = pd.Timestamp('09:00').time()
-        t_close = pd.Timestamp('13:30').time()
-        df = df[(df['ts'].dt.time >= t_open) & (df['ts'].dt.time <= t_close)]
-        if df.empty:
-            return []
-        result = [{'ts':     row['ts'].strftime('%Y-%m-%d %H:%M'),
-                   'open':   round(float(row['Open']),   2),
-                   'high':   round(float(row['High']),   2),
-                   'low':    round(float(row['Low']),    2),
-                   'close':  round(float(row['Close']),  2),
-                   'volume': int(row['Volume'])} for _, row in df.iterrows()]
-        if date_str != today_str:
-            with open(cache_path, 'w') as f:
-                json.dump(result, f, ensure_ascii=False)
-        return result
+        return _gw_kbars(stock_id, date_str, 'stock', cache_path, today_str)
     except Exception as e:
-        print(f'[sj] stock kbar {stock_id} {date_str} 失敗: {e}')
+        print(f'[gw] stock kbar {stock_id} {date_str} 失敗: {e}')
         return []
+
+
+def _gw_kbars(code: str, date_str: str, kind: str, cache_path: str, today_str: str) -> list:
+    """經 gateway /kbars_ohlc 取單日 1 分K（09:00~13:30），格式與原本一致。"""
+    j = _gw_get('/kbars_ohlc', {'code': code, 'date': date_str, 'kind': kind}, timeout=20)
+    if not j.get('ok'):
+        print(f'[gw] kbars {code} {date_str} 失敗: {j.get("error")}')
+        return []
+    result = []
+    for b in j.get('bars', []):
+        hhmm = b['ts'][11:16]
+        if '09:00' <= hhmm <= '13:30':
+            result.append({'ts': b['ts'][:16],
+                           'open': round(float(b['open']), 2),
+                           'high': round(float(b['high']), 2),
+                           'low': round(float(b['low']), 2),
+                           'close': round(float(b['close']), 2),
+                           'volume': int(b['volume'])})
+    if result and date_str != today_str:
+        with open(cache_path, 'w') as f:
+            json.dump(result, f, ensure_ascii=False)
+    return result
 
 
 def get_1min_kbars(stock_id: str, date_str: str) -> list:
@@ -542,99 +547,22 @@ _sj_last_check: float = 0   # 上次 heartbeat 時間戳（time.time()）
 _SJ_CHECK_INTERVAL = 300    # 每 5 分鐘才做一次 heartbeat，避免 FD 洩漏
 _SJ_TOKEN_TTL = 22 * 3600   # JWT 24h 過期，提前 2h 主動重登（22h）
 
-def _get_sj():
-    global _sj_api, _sj_login_time, _sj_last_check
-    import shioaji as sj
-    from dotenv import load_dotenv
-
-    def _login():
-        global _sj_login_time, _sj_last_check
-        load_dotenv(os.path.join(os.path.dirname(__file__), '../finmind/.env'))
-        api = None
-        try:
-            api = sj.Shioaji(simulation=False)
-            api.login(
-                api_key=os.environ['SHIOAJI_API_KEY'],
-                secret_key=os.environ['SHIOAJI_SECRET_KEY'],
-            )
-            now = time.time()
-            _sj_login_time = now
-            _sj_last_check = now
-            print('[sj] 永豐 API 登入成功')
-
-            # 登記 tick callback（per-api-instance，重連後必須重新登記）
-            @api.on_tick_stk_v1()
-            def _on_tick_stk(exchange, tick):
-                _realtime_feed.on_tick(tick)
-
-            print('[sj] tick callback 已登記')
-            return api
-        except BaseException:
-            # 登入失敗（451 / P2P Closed）時 SDK 可能已開 Solace 連線；
-            # 不 logout 這個半登入的 api 就會連線洩漏（2026-11-16 gateway 事故同因）。
-            if api is not None:
-                try:
-                    api.logout()
-                except Exception:
-                    pass
-            raise
-
-    now = time.time()
-
-    # JWT token 快到期（22h）→ 主動重登
-    if _sj_api is not None and (now - _sj_login_time) >= _SJ_TOKEN_TTL:
-        print('[sj] token 即將過期，主動重新登入...')
-        try:
-            _sj_api.logout()
-        except Exception:
-            pass
-        _sj_api = None
-
-    if _sj_api is None:
-        _sj_api = _login()
-        return _sj_api
-
-    # 每 5 分鐘才做一次 heartbeat，避免每次呼叫都開 FD
-    if now - _sj_last_check >= _SJ_CHECK_INTERVAL:
-        try:
-            _sj_api.list_accounts()
-            _sj_last_check = now
-        except Exception:
-            print('[sj] session 失效，重新登入...')
-            try:
-                _sj_api.logout()
-            except Exception:
-                pass
-            _sj_api = None
-            _sj_api = _login()
-
-    return _sj_api
-
-
 _stock_index: list[dict] | None = None  # [{code, name}] 全庫快取
 
 
-def _build_stock_index() -> list[dict]:
-    """從 Shioaji 合約庫建立代號+名稱索引（只建一次）"""
-    global _stock_index
-    if _stock_index is not None:
-        return _stock_index
-    api = _get_sj()
-    idx = []
-    for exchange in api.Contracts.Stocks:
-        for contract in exchange:
-            try:
-                idx.append({'code': contract.code, 'name': contract.name})
-            except Exception:
-                pass
-    _stock_index = idx
-    print(f'[search] 股票索引建立完成，共 {len(idx)} 檔')
-    return _stock_index
+def _build_stock_index(query: str) -> list[dict]:
+    """經 gateway /stock_search 取候選（代號或名稱含 query），不再遍歷全部合約。"""
+    try:
+        j = _gw_get('/stock_search', {'q': query, 'limit': 50})
+        return [{'code': r['code'], 'name': r['name']} for r in j.get('results', [])] if j.get('ok') else []
+    except Exception as e:
+        print(f'[search] gateway 搜尋失敗: {e}')
+        return []
 
 
 def search_stocks(query: str, limit: int = 8) -> list[dict]:
     """搜尋股票：代號前綴或名稱包含 query，一般股（4位代號）優先"""
-    idx = _build_stock_index()
+    idx = _build_stock_index(query)
     seen = set()
 
     def _add(bucket, s):
@@ -661,41 +589,84 @@ def search_stocks(query: str, limit: int = 8) -> list[dict]:
     return ordered[:limit]
 
 
+_tick_poll_state = {'code': None, 'seq': 0, 'boot_id': None}
+_tick_poll_lock = threading.Lock()
+
+
+def _parse_tick_ts(ts: str) -> datetime:
+    return datetime.fromisoformat(ts)
+
+
+def _tick_poll_worker() -> None:
+    """背景執行緒：每秒向 gateway /ticks 拉增量逐筆，餵給 _realtime_feed（取代 SDK callback）。"""
+    while True:
+        try:
+            with _tick_poll_lock:
+                code = _tick_poll_state['code']
+                after_seq = _tick_poll_state['seq']
+            if code:
+                j = _gw_get('/ticks', {'codes': code, 'client': CLIENT_ID,
+                                       'after': f'{code}:{after_seq}'}, timeout=5)
+                d = (j.get('data') or {}).get(code)
+                if d:
+                    with _tick_poll_lock:
+                        if j.get('boot_id') != _tick_poll_state['boot_id']:
+                            _tick_poll_state['boot_id'] = j.get('boot_id')
+                        if d.get('reset') or d.get('truncated'):
+                            print(f'[feed] gateway 游標重置，重新訂閱 {code}')
+                            _tick_poll_state['seq'] = 0
+                            _gw_get('/ticks/subscribe', {'codes': code, 'client': CLIENT_ID, 'backfill': '1'}, timeout=15)
+                        else:
+                            _tick_poll_state['seq'] = int(d.get('seq', after_seq))
+                    for ts, close, volume, _tick_type in d.get('ticks', []):
+                        _realtime_feed.on_tick(SimpleNamespace(
+                            code=code, datetime=_parse_tick_ts(ts),
+                            close=close, volume=volume))
+        except Exception as e:
+            print(f'[feed] gateway tick 拉取失敗: {e}')
+        time.sleep(1)
+
+
+_tick_poller_started = False
+
+
+def _ensure_tick_poller() -> None:
+    global _tick_poller_started
+    if not _tick_poller_started:
+        threading.Thread(target=_tick_poll_worker, daemon=True, name='gw-tick-poll').start()
+        _tick_poller_started = True
+
+
 def subscribe_realtime(stock_id: str) -> None:
     """
-    對指定股票開始 Shioaji tick 訂閱。
-    切換股票時自動取消舊訂閱再訂新的。
-    只在今日盤中才需要呼叫。
-    訂閱失敗時會 raise Exception，由呼叫端處理。
+    對指定股票開始 tick 訂閱（經 gateway）。切換股票時先取消舊訂閱。
+    只在今日盤中才需要呼叫。訂閱失敗時會 raise Exception，由呼叫端處理。
     """
-    import shioaji as sj
-    api = _get_sj()
-
+    _ensure_tick_poller()
     old_id = _realtime_feed.current_stock()
-    # 取消舊訂閱（不同股票才需要，失敗不影響後續訂閱）
     if old_id and old_id != stock_id:
         try:
-            old_contract = api.Contracts.Stocks[old_id]
-            api.quote.unsubscribe(
-                old_contract,
-                quote_type=sj.constant.QuoteType.Tick,
-                version=sj.constant.QuoteVersion.v1,
-            )
-            print(f'[sj] 取消訂閱 {old_id}')
+            _gw_get('/ticks/unsubscribe', {'codes': old_id, 'client': CLIENT_ID}, timeout=10)
+            print(f'[gw] 取消訂閱 {old_id}')
         except Exception as e:
-            print(f'[sj] 取消訂閱失敗（繼續）: {e}')
+            print(f'[gw] 取消訂閱失敗（繼續）: {e}')
 
-    # 切換 feed 的目標股票（清空舊 bars）
     _realtime_feed.set_stock(stock_id)
 
-    # 訂閱新股票（失敗時 raise）
-    contract = api.Contracts.Stocks[stock_id]
-    api.quote.subscribe(
-        contract,
-        quote_type=sj.constant.QuoteType.Tick,
-        version=sj.constant.QuoteVersion.v1,
-    )
-    print(f'[sj] 訂閱 {stock_id} tick 成功')
+    j = _gw_get('/ticks/subscribe', {'codes': stock_id, 'client': CLIENT_ID, 'backfill': '1'}, timeout=15)
+    if not j.get('ok'):
+        raise RuntimeError(f'gateway 訂閱失敗: {j.get("error")}')
+    info = (j.get('data') or {}).get(stock_id) or {}
+    if not info.get('subscribed', True):
+        raise RuntimeError(f'gateway 未訂閱 {stock_id}: {info}')
+    for ts, close, volume, _tick_type in info.get('backfill', []):
+        _realtime_feed.on_tick(SimpleNamespace(
+            code=stock_id, datetime=_parse_tick_ts(ts), close=close, volume=volume))
+    with _tick_poll_lock:
+        _tick_poll_state['code'] = stock_id
+        _tick_poll_state['seq'] = int(info.get('resume_seq', 0))
+        _tick_poll_state['boot_id'] = j.get('boot_id')
+    print(f'[gw] 訂閱 {stock_id} tick 成功（經 gateway）')
     _save_last_stock(stock_id)
 
 
@@ -758,29 +729,11 @@ def _sj_index_1min(tse_code: str, date_str: str) -> list:
         with open(cache_path) as f:
             return json.load(f)
     try:
-        api = _get_sj()
-        contract = api.Contracts.Indexs.TSE[tse_code]
-        with ThreadPoolExecutor(max_workers=1) as ex:
-            try:
-                kb = ex.submit(api.kbars, contract, start=date_str, end=date_str).result(timeout=8)
-            except FutureTimeoutError:
-                print(f'[sj] index kbars timeout {tse_code} {date_str}，跳過')
-                return []
-        df = pd.DataFrame({**kb})
-        if df.empty:
-            return []
-        df['ts'] = pd.to_datetime(df['ts'])
-        # Shioaji 時戳為開盤時間（start-time），不需偏移
-        t_open  = pd.Timestamp('09:00').time()
-        t_close = pd.Timestamp('13:30').time()
-        df = df[(df['ts'].dt.time >= t_open) & (df['ts'].dt.time <= t_close)]
-        result = [{'ts': row['ts'].strftime('%Y-%m-%d %H:%M'), 'close': round(float(row['Close']), 2)}
-                  for _, row in df.iterrows()]
-        with open(cache_path, 'w') as f:
-            json.dump(result, f)
-        return result
+        # gateway 的指數代碼格式為 IX + 4 碼（001 → IX0001）
+        bars = _gw_kbars('IX' + tse_code.zfill(4), date_str, 'stock', cache_path, today_str)
+        return [{'ts': b['ts'], 'close': b['close']} for b in bars]
     except Exception as e:
-        print(f'[sj] index {tse_code} {date_str} 失敗: {e}')
+        print(f'[gw] index {tse_code} {date_str} 失敗: {e}')
         return []
 
 
