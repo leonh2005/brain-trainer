@@ -68,6 +68,16 @@ def load_holidays() -> tuple[set[str], set[int]]:
     return days, years
 
 
+def missing_holiday_years(today: date, years: set[int], lookahead: int = LOOKAHEAD) -> list[int]:
+    """今天到 lookahead 天內跨到的年份，有哪幾年不在假日檔裡。
+
+    年底（12 月）的 lookahead 會看到明年，只檢查 today.year 會漏掉明年的元旦
+    （2026-12-29 曾因此把 2027-01-01 當成交易日，連假守衛顯示「近期無連假」）。
+    """
+    end = today + timedelta(days=lookahead)
+    return sorted(y for y in range(today.year, end.year + 1) if y not in years)
+
+
 def is_trading_day(day: date, holidays: set[str]) -> bool:
     return day.weekday() < 5 and day.isoformat() not in holidays
 
@@ -588,9 +598,11 @@ def main() -> None:
     holidays, years = load_holidays()
     today = date.today()
 
-    if today.year not in years:
-        send_telegram(f"⚠️ holiday-guard：假日檔缺 {today.year} 年資料，連假判定停用，請更新 data/tw_market_holidays.json")
-        print(f"假日檔缺 {today.year} 年資料")
+    missing_years = missing_holiday_years(today, years)
+    if missing_years:
+        miss_txt = "、".join(str(y) for y in missing_years)
+        send_telegram(f"⚠️ holiday-guard：假日檔缺 {miss_txt} 年資料，連假判定停用，請更新 data/tw_market_holidays.json")
+        print(f"假日檔缺 {miss_txt} 年資料")
         return
 
     if not is_trading_day(today, holidays):

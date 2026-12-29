@@ -462,7 +462,11 @@ def main() -> None:
     today = date.today()
     # 開休市日曆：只用來判斷「最近交易日」與資料是否落後；取不到就按工作日算
     holidays: set[str] = set()
-    for year in (today.year, today.year - 1):
+    # 年底要先把明年日曆抓進來：連假 lookahead 會跨到明年（2026-12-29 曾因缺 2027 資料）
+    fetch_years = [today.year, today.year - 1]
+    if today.month >= 11:
+        fetch_years.append(today.year + 1)
+    for year in fetch_years:
         try:
             holidays |= fetch_holidays(year)
         except Exception as e:

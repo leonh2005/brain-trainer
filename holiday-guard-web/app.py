@@ -91,9 +91,11 @@ def build_status() -> dict:
 
     holidays, years = hg.load_holidays()
     today = date.today()
-    t1 = hg.find_t1(today, holidays) if today.year in years else None
+    missing_years = hg.missing_holiday_years(today, years)
+    t1 = hg.find_t1(today, holidays) if not missing_years else None
     holiday = {"t1": None, "resume": None, "offset": None,
-               "days_to_t1": None, "status": "unknown"}
+               "days_to_t1": None, "status": "unknown",
+               "years_missing": missing_years}
     events: list[str] = []
     calendar: list[dict] = []
     calendar_status = "ok"
@@ -364,6 +366,10 @@ function render(d) {
     hBar.style.background = active ? 'var(--warn)' : 'var(--accent)';
     hHint.textContent = (active ? d.holiday.status + ' 進行中 ／ ' : '')
       + `距 T-1 ${d.holiday.days_to_t1} 天 ／ ${d.holiday.resume ? d.holiday.resume.slice(5) + ' 開市' : ''}`;
+  } else if (d.holiday.years_missing && d.holiday.years_missing.length) {
+    hEl.textContent = '--';
+    hBar.style.width = '0';
+    hHint.textContent = '假日檔缺 ' + d.holiday.years_missing.join('、') + ' 年資料';
   } else {
     hEl.textContent = '--';
     hBar.style.width = '0';

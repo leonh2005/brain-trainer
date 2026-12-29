@@ -1324,6 +1324,8 @@ function renderHolidayGuard(d){
   if(d.holiday&&d.holiday.t1){
     box.appendChild(line('下次連假 T-1', d.holiday.t1.slice(5), 'inherit'));
     box.appendChild(line('距 T-1', d.holiday.days_to_t1+' 天', 'inherit'));
+  }else if(d.holiday&&d.holiday.years_missing&&d.holiday.years_missing.length){
+    box.appendChild(line('下次連假', '假日檔缺 '+d.holiday.years_missing.join('、')+' 年', 'var(--amber)'));
   }else{
     box.appendChild(line('下次連假', '近期無', 'var(--muted)'));
   }

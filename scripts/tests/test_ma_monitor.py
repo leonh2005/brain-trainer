@@ -25,20 +25,22 @@ def test_tw_holidays_match_open_data(mm):
     """TW_HOLIDAYS 必須等於人事行政總處行事曆的「週間休市日」。
 
     防隔年手改又抄錯 —— 曾把 2025 春節(1/26-1/30)誤植為 2026，並漏掉
-    真正的 2026 農曆春節(2/16-2/20)。無網路時自動 skip。
+    真正的 2026 農曆春節(2/16-2/20)。逐年在 TW_HOLIDAYS 出現的年份比對
+    （跨年清單含 2027）。無網路時自動 skip。
     """
-    url = "https://cdn.jsdelivr.net/gh/ruyut/TaiwanCalendar/data/2026.json"
-    try:
-        data = json.loads(urllib.request.urlopen(url, timeout=15).read())
-    except Exception as e:
-        pytest.skip(f"取得行事曆開放資料失敗：{e}")
-
-    expected = {
-        x["date"] for x in data
-        if x.get("isHoliday")
-        and x["date"].startswith("2026")
-        and datetime.date.fromisoformat(x["date"]).weekday() < 5
-    }
+    expected: set[str] = set()
+    for year in sorted({d[:4] for d in mm.TW_HOLIDAYS}):
+        url = f"https://cdn.jsdelivr.net/gh/ruyut/TaiwanCalendar/data/{year}.json"
+        try:
+            data = json.loads(urllib.request.urlopen(url, timeout=15).read())
+        except Exception as e:
+            pytest.skip(f"取得 {year} 行事曆開放資料失敗：{e}")
+        expected |= {
+            x["date"] for x in data
+            if x.get("isHoliday")
+            and x["date"].startswith(year)
+            and datetime.date.fromisoformat(x["date"]).weekday() < 5
+        }
     mine = {d.replace("-", "") for d in mm.TW_HOLIDAYS}
     assert mine == expected, (
         f"與開放資料不符  漏列={sorted(expected - mine)}  多列={sorted(mine - expected)}"
