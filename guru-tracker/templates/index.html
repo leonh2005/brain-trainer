@@ -63,7 +63,7 @@
   <h1>📊 投資大老持股追蹤</h1>
   <button id="refreshBtn" class="refresh-btn" type="button">🔄 手動更新</button>
 </div>
-<div class="sub">13F 申報資料落後（季度結束後最長45天+），木頭姐(ARK)為每日資料。點卡片看詳細持股與族群分類。</div>
+<div class="sub">13F 申報資料落後（季度結束後最長45天+），木頭姐(ARK)為每日資料。點卡片看詳細持股與族群分類。<br>「季末以來」= 各檔（申報季末隱含均價 → 現價）按權重加權的報酬（非大老真實成本，13F 沒有成本價；ARK 以最近季末日為基準）。</div>
 <div id="dataStatus" class="data-status">資料狀態載入中…</div>
 <div id="refreshMsg" class="refresh-msg"></div>
 
@@ -149,6 +149,7 @@ async function load() {
     <a class="card ${h.type === 'virtual' ? 'virtual' : ''}" href="/holder/${h.id}" style="--accent:${ACCENTS[h.id] || '#7d8798'}">
       <div class="name">${h.name_zh}<span class="name-en">${h.name}</span></div>
       <div class="meta">${h.latest_period ? '資料期別 ' + h.latest_period : '無資料'} · 共 ${h.holding_count} 檔${fmtAssets(h.total_value_usd) ? ' · 總資產 ' + fmtAssets(h.total_value_usd) : ''}${fullnessInfo}</div>
+      ${h.ret_pct != null ? `<div class="meta">季末以來 <b style="color:${h.ret_pct >= 0 ? 'var(--red)' : 'var(--green)'}">${h.ret_pct >= 0 ? '+' : ''}${h.ret_pct}%</b>${h.ret_coverage_pct != null && h.ret_coverage_pct < 95 ? `（覆蓋 ${h.ret_coverage_pct}% 權重）` : ''}</div>` : ''}
       <div class="top3">
         ${h.top3.map(t => `<span class="chip">${t.ticker} ${t.weight_pct}%</span>`).join('') || '<span class="chip">—</span>'}
       </div>

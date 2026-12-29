@@ -62,10 +62,79 @@ def _next_13f_deadline(today: date | None = None) -> dict:
 
 
 
-def _holder_summary(conn, holder: dict) -> dict:
+def _quarter_end_on_or_before(day_str: str):
+    """回傳 <= day_str 的最近一個季末日（YYYY-MM-DD）字串。"""
+    try:
+        y, m, d = map(int, day_str.split("-"))
+        cur = date(y, m, d)
+    except Exception:
+        return None
+    ends = [date(cur.year, 3, 31), date(cur.year, 6, 30),
+            date(cur.year, 9, 30), date(cur.year, 12, 31)]
+    cand = [e for e in ends if e <= cur]
+    return cand[-1].isoformat() if cand else None
+
+
+def _return_base(conn, holder: dict, latest_period, latest_snapshot: list):
+    """「季末以來報酬」基準期：13F 用最新申報期別（季末）；ARK 每日資料用最近一個季末日快照。"""
+    if holder.get("type") != "ark" or not latest_period:
+        return latest_period, latest_snapshot
+    qe = _quarter_end_on_or_before(latest_period)
+    if qe and qe != latest_period:
+        snap = db.get_snapshot(conn, holder["id"], qe)
+        if snap:
+            return qe, snap
+    return latest_period, latest_snapshot
+
+
+def _returns_for_holder(conn, holder: dict, latest_period, latest_snapshot: list,
+                        prices: dict) -> dict:
+    """季末以來報酬：每檔「基準期隱含均價 → 現價」的報酬，以最新一期 weight_pct 加權。
+
+    13F 沒有成本價，隱含均價 = 基準期 value_usd ÷ shares（季末收盤價的推算）。
+    回傳 {weighted_ret_pct, coverage_pct, base_period, per_ticker}
+    """
+    base_period, base_snapshot = _return_base(conn, holder, latest_period, latest_snapshot)
+    base_map = {r["ticker"]: r for r in base_snapshot}
+    per = {}
+    acc = 0.0
+    covered_w = 0.0
+    total_w = 0.0
+    for r in latest_snapshot:
+        w = r["weight_pct"] or 0
+        if w:
+            total_w += w
+        b = base_map.get(r["ticker"])
+        p = prices.get(r["ticker"]) if prices else None
+        implied = None
+        if b and b.get("shares") and b.get("value_usd"):
+            implied = b["value_usd"] / b["shares"]
+        last = p["price"] if p else None
+        ret = None
+        if implied and implied > 0 and last:
+            ret = (last / implied - 1) * 100
+        per[r["ticker"]] = {
+            "implied_price": round(implied, 2) if implied else None,
+            "last_price": round(last, 2) if last else None,
+            "price_date": p["price_date"] if p else None,
+            "ret_pct": round(ret, 2) if ret is not None else None,
+        }
+        if ret is not None and w:
+            acc += ret * w
+            covered_w += w
+    weighted = round(acc / covered_w, 2) if covered_w else None
+    coverage = round(covered_w / total_w * 100, 1) if total_w else 0.0
+    return {"weighted_ret_pct": weighted, "coverage_pct": coverage,
+            "base_period": base_period, "per_ticker": per}
+
+
+def _holder_summary(conn, holder: dict, prices: dict | None = None) -> dict:
     periods = db.latest_periods(conn, holder["id"], limit=1)
     latest_period = periods[0] if periods else None
     snapshot = db.get_snapshot(conn, holder["id"], latest_period) if latest_period else []
+    if prices is None:
+        prices = db.get_price_map(conn)
+    ret = _returns_for_holder(conn, holder, latest_period, snapshot, prices)
     top3 = snapshot[:3]
     total_value_usd = sum(r["value_usd"] for r in snapshot if r["value_usd"]) or None
 
@@ -92,6 +161,9 @@ def _holder_summary(conn, holder: dict) -> dict:
         "holding_count": len(snapshot),
         "total_value_usd": total_value_usd,
         "fullness_pct": fullness_pct,
+        "ret_pct": ret["weighted_ret_pct"],
+        "ret_coverage_pct": ret["coverage_pct"],
+        "ret_base_period": ret["base_period"],
         "top3": [{"ticker": r["ticker"], "weight_pct": round(r["weight_pct"] or 0, 2)} for r in top3],
     }
 
@@ -102,6 +174,8 @@ def _holder_detail(conn, holder: dict) -> dict:
     prev = db.get_snapshot(conn, holder["id"], periods[1]) if len(periods) >= 2 else []
     prev_map = {r["ticker"]: r for r in prev}
     prev_filed_date = prev[0]["filed_date"] if prev else None
+    prices = db.get_price_map(conn)
+    ret_info = _returns_for_holder(conn, holder, periods[0] if periods else None, latest, prices)
 
     sector_totals: dict = {}
     holdings = []
@@ -136,6 +210,10 @@ def _holder_detail(conn, holder: dict) -> dict:
             "change_pct": weight_change,
             "status": status,
             "filed_date": r["filed_date"],
+            "implied_price": ret_info["per_ticker"].get(r["ticker"], {}).get("implied_price"),
+            "last_price": ret_info["per_ticker"].get(r["ticker"], {}).get("last_price"),
+            "price_date": ret_info["per_ticker"].get(r["ticker"], {}).get("price_date"),
+            "ret_pct": ret_info["per_ticker"].get(r["ticker"], {}).get("ret_pct"),
         })
 
     exited = []
@@ -165,6 +243,9 @@ def _holder_detail(conn, holder: dict) -> dict:
         "prev_filed_date": prev_filed_date,
         "holdings": holdings[:10],
         "total_holding_count": total_holding_count,
+        "weighted_ret_pct": ret_info["weighted_ret_pct"],
+        "ret_coverage_pct": ret_info["coverage_pct"],
+        "ret_base_period": ret_info["base_period"],
         "exited": exited,
         "sector_breakdown": [{"sector": s, "weight_pct": round(w, 2)} for s, w in
                              sorted(sector_totals.items(), key=lambda x: -x[1])],
@@ -300,11 +381,12 @@ def api_holders():
     try:
         holders = [h for h in db.list_holders(conn) if h["type"] != "virtual"]
         virtual = [h for h in db.list_holders(conn) if h["type"] == "virtual"]
-        holder_summaries = [_holder_summary(conn, h) for h in holders]
+        prices = db.get_price_map(conn)
+        holder_summaries = [_holder_summary(conn, h, prices) for h in holders]
         holder_summaries.sort(key=lambda s: s["total_value_usd"] or 0, reverse=True)  # 總資產由大到小
         return jsonify({
             "holders": holder_summaries,
-            "steven_zhou": [_holder_summary(conn, h) for h in virtual],
+            "steven_zhou": [_holder_summary(conn, h, prices) for h in virtual],
         })
     finally:
         conn.close()

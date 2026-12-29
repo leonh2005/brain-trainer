@@ -39,6 +39,12 @@ CREATE TABLE IF NOT EXISTS holdings_snapshot (
     UNIQUE(holder_id, ticker, period)
 );
 CREATE TABLE IF NOT EXISTS config (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS price_cache (
+    ticker     TEXT PRIMARY KEY,
+    price      REAL,
+    price_date TEXT,
+    updated_at TEXT
+);
 """
 
 
@@ -185,3 +191,27 @@ def set_config(conn: sqlite3.Connection, key: str, value: str) -> None:
         (key, value),
     )
     conn.commit()
+
+
+def upsert_price(conn: sqlite3.Connection, ticker: str, price: float,
+                 price_date: str, updated_at: str) -> None:
+    """寫入/更新現價快取（fetch_prices.py 每日抓一次）。"""
+    conn.execute(
+        "INSERT INTO price_cache (ticker, price, price_date, updated_at) VALUES (?, ?, ?, ?) "
+        "ON CONFLICT(ticker) DO UPDATE SET price=excluded.price, "
+        "price_date=excluded.price_date, updated_at=excluded.updated_at",
+        (ticker, price, price_date, updated_at),
+    )
+
+
+def get_price_map(conn: sqlite3.Connection) -> dict:
+    """回傳 {ticker: {price, price_date, updated_at}}。"""
+    rows = conn.execute("SELECT ticker, price, price_date, updated_at FROM price_cache").fetchall()
+    return {
+        r["ticker"]: {
+            "price": r["price"],
+            "price_date": r["price_date"],
+            "updated_at": r["updated_at"],
+        }
+        for r in rows
+    }

@@ -358,6 +358,12 @@ def main():
 
         update_sectors(conn)
         compute_steven_zhou(conn)
+        # 現價快取（季末以來報酬用）；失敗不影響持股資料
+        try:
+            import fetch_prices
+            fetch_prices.update_prices(conn)
+        except Exception as e:
+            log.warning(f"現價更新失敗（不影響持股）：{e}")
         log.info("本次 updater 執行完成")
     finally:
         conn.close()

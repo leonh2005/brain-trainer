@@ -49,6 +49,7 @@
 <a class="back" href="/">← 回總覽</a>
 <h1 id="title">載入中...</h1>
 <div class="sub" id="sub"></div>
+<div class="sub" style="margin-top:-0.9rem">隱含均價 = 申報季末市值 ÷ 股數（季末收盤推算，非成本價）；季末以來 = 現價 vs 隱含均價。13F 沒有成本價，非大老真實損益。</div>
 <div class="layout">
   <div class="card"><canvas id="sectorChart"></canvas></div>
   <div class="card">
@@ -56,7 +57,9 @@
       <thead><tr>
         <th>Ticker</th><th>族群</th>
         <th class="num">股數</th><th class="num">股數變動</th><th class="num">變動%</th>
-        <th class="num sortable" id="thWeight">占比 <span class="arrow"></span></th><th>資料日期</th><th>近兩年持倉走勢</th>
+        <th class="num sortable" id="thWeight">占比 <span class="arrow"></span></th>
+        <th class="num">隱含均價</th><th class="num">現價</th><th class="num">季末以來</th>
+        <th>資料日期</th><th>近兩年持倉走勢</th>
       </tr></thead>
       <tbody id="holdingsBody"><tr><td colspan="8" class="empty">載入中...</td></tr></tbody>
     </table>
@@ -87,7 +90,8 @@ async function load() {
     `資料來源：${d.source} ｜ 資料期別：${d.latest_period || '—'}` +
     (d.prev_period ? ` ｜ 對比上期：${d.prev_period}` : '') +
     (d.updated_at ? ` ｜ 更新於 ${d.updated_at.slice(0,16).replace('T',' ')}` : '') +
-    ` ｜ 顯示前10大（共 ${d.total_holding_count ?? d.holdings.length} 檔）`;
+    ` ｜ 顯示前10大（共 ${d.total_holding_count ?? d.holdings.length} 檔）` +
+    (d.weighted_ret_pct != null ? ` ｜ 季末以來 ${d.weighted_ret_pct >= 0 ? '+' : ''}${d.weighted_ret_pct}%（加權平均，覆蓋 ${d.ret_coverage_pct}% 權重，基準 ${d.ret_base_period}）` : '');
 
   document.getElementById('thWeight').onclick = () => {
     weightSortDir = weightSortDir === 'desc' ? 'asc' : 'desc';
@@ -127,6 +131,7 @@ async function load() {
 }
 
 const fmtShares = n => (n === null || n === undefined) ? '—' : Math.round(n).toLocaleString();
+const fmtPrice = n => (n === null || n === undefined) ? '—' : '$' + Number(n).toFixed(2);
 const fmtPct = (n, withSign) => (n === null || n === undefined) ? '—'
   : `${withSign && n >= 0 ? '+' : ''}${n}%`;
 const yahooUrl = ticker => `https://finance.yahoo.com/quote/${encodeURIComponent(ticker.replace(/\//g, '-'))}`;
@@ -141,7 +146,7 @@ function renderHoldings(holdings) {
 
   const body = document.getElementById('holdingsBody');
   if (!sorted.length) {
-    body.innerHTML = '<tr><td colspan="8" class="empty">尚無持股資料</td></tr>';
+    body.innerHTML = '<tr><td colspan="11" class="empty">尚無持股資料</td></tr>';
   } else {
     body.innerHTML = sorted.map(h => {
       const newBadge = h.status === 'new' ? '<span class="badge new">新進</span>' : '';
@@ -157,6 +162,9 @@ function renderHoldings(holdings) {
         <td class="num">${sharesChangeTxt}</td>
         <td class="num">${pctChangeTxt}</td>
         <td class="num">${h.weight_pct}%</td>
+        <td class="num">${fmtPrice(h.implied_price)}</td>
+        <td class="num">${fmtPrice(h.last_price)}</td>
+        <td class="num">${(h.ret_pct === null || h.ret_pct === undefined) ? '—' : `<span class="${h.ret_pct >= 0 ? 'up' : 'down'}">${h.ret_pct >= 0 ? '+' : ''}${h.ret_pct.toFixed(2)}%</span>`}</td>
         <td>${h.filed_date || '—'}</td>
         <td><canvas id="${canvasId}" width="130" height="34"></canvas></td>
       </tr>`;
