@@ -85,6 +85,45 @@ def _screener_strategies() -> dict:
     return out
 
 
+SPEC_LIVE_STATE = os.path.join(BASE_DIR, '..', 'tw-spec-backtest', 'reports', 'live_state.json')
+_SPEC_CACHE = {'key': None, 'map': {}}
+_SPEC_LABELS = {'SNR': 'SNR-A', 'JINHYUNG': '金亨俊', 'TURTLE': '海龜',
+                'RESONANCE_W3': '共振W3', 'VWAP': 'VWAP', 'SNR_B': 'SNR-B'}
+
+
+def _spec_scores() -> dict:
+    """code -> [{book, label, total, items}]：六策略今日訊號的利多／利空加權總分。
+
+    來源 tw-spec-backtest/reports/live_state.json（5950 六策略同一份）；
+    檔案 mtime/size 變了才重讀，讀不到就回空 dict（fail-open）。
+    """
+    try:
+        st = os.stat(SPEC_LIVE_STATE)
+    except OSError:
+        return {}
+    key = (st.st_mtime, st.st_size)
+    if _SPEC_CACHE['key'] == key:
+        return _SPEC_CACHE['map']
+    out = {}
+    try:
+        with open(SPEC_LIVE_STATE, encoding='utf-8') as f:
+            d = json.load(f)
+        for book, b in (d.get('books') or {}).items():
+            if book == 'TURTLE_ORIG':
+                continue
+            for sg in b.get('today_signals') or []:
+                if sg.get('total_score') is None:
+                    continue
+                out.setdefault(str(sg['code']), []).append({
+                    'book': book, 'label': _SPEC_LABELS.get(book, book),
+                    'total': sg['total_score'], 'items': sg.get('score_items') or [],
+                })
+    except (OSError, ValueError):
+        out = {}
+    _SPEC_CACHE.update(key=key, map=out)
+    return out
+
+
 def _amount_yi(volume, close) -> float | None:
     """成交額（億元）= 成交量(股) × 收盤價。"""
     if volume is None or close is None:
@@ -162,6 +201,7 @@ def _stock_payload(conn, s: dict, dispositions: dict) -> dict:
         "price_streak_pct": price_streak_pct,
         "patterns": stock_patterns,
         "strategies": _screener_strategies().get(code, []),
+        "spec_scores": _spec_scores().get(code, []),
         "amount": _amount_yi(price_row.get("volume"), price_row.get("close")),
         "vol_score": vol,
         "inst_date": inst_row.get("date"),

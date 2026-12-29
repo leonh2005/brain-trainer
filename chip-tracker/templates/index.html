@@ -148,6 +148,7 @@ table.strat tr.grp td { background: rgba(59,130,246,0.08); font-weight: 600; }
     <option value="resonance-desc">共振數量多→少</option>
     <option value="amount-desc">成交額高→低</option>
     <option value="bull-desc">利多指標高→低</option>
+    <option value="spec-desc">六策略總分高→低</option>
   </select>
 </div>
 
@@ -443,6 +444,17 @@ function stockHtml(s, listName, listId) {
   const volLine = vs && vs.score != null
     ? `<div class="pattern-line"><span class="badge vol-score vol-${vs.score >= 3 ? "hi" : vs.score >= 2 ? "mid" : "lo"}" title="${esc((vs.items || []).map(i => `${i.hit ? "✔" : "✘"} ${i.label}（${i.value}）`).join("\n"))}">波動 ${vs.score}/${vs.max}</span></div>`
     : "";
+  const spec = s.spec_scores || [];
+  const specLine = spec.length
+    ? spec.map(e => {
+        const bits = (e.items || []).map(x => {
+          const up = x.kind === "利多";
+          const w = (up ? "+" : "−") + x.weight;
+          return `<span class="${up ? "up" : "down"}" title="${esc(x.kind + " " + x.label + "（" + w + "）")}">${up ? "🟢" : "🔴"}${esc(x.label)}</span>`;
+        }).join(" ");
+        return `<div class="pattern-line" style="font-size:.72rem"><span class="badge" style="background:rgba(115,103,240,.22);color:#c8c4ff">🎯 六策略 總分 ${e.total} <span style="opacity:.7">${esc(e.label)}</span></span> ${bits}</div>`;
+      }).join("")
+    : "";
   const dispositionBadge = s.disposition
     ? `<span class="badge disposition" title="${esc(s.disposition.reason || "")}">處置中 ${md(s.disposition.start)}~${md(s.disposition.end)}</span>`
     : "";
@@ -454,6 +466,7 @@ function stockHtml(s, listName, listId) {
       ${streakP ? `<div class="streak-line">${streakP}</div>` : ""}
       ${patternLine}
       ${volLine}
+      ${specLine}
       <div class="name"><a href="https://tw.stock.yahoo.com/quote/${esc(s.code)}.TW" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">${esc(s.name)}</a></div>
       <div class="price" id="price-${s.code}">${price} ${chg}${liveBadge}</div>
       <div class="volume">量 ${fmtVolume(s.volume)}</div>
@@ -593,6 +606,13 @@ const SORTERS = {
                        + ((s.inst_7d ?? 0) > 0 ? 1 : 0)
                        + ((s.inst_10d ?? 0) > 0 ? 1 : 0);
     return (score(b) - score(a)) || (b.amount ?? -Infinity) - (a.amount ?? -Infinity);
+  },
+  "spec-desc": (a, b) => {
+    const t = s => {
+      const xs = (s.spec_scores || []).map(e => e.total);
+      return xs.length ? Math.max(...xs) : -Infinity;
+    };
+    return (t(b) - t(a)) || (b.amount ?? -Infinity) - (a.amount ?? -Infinity);
   },
 };
 
