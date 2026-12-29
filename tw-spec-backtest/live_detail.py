@@ -11,7 +11,7 @@ document.querySelectorAll('table').forEach(tb => {
   ths.forEach((th, idx) => {
     th.style.cursor = 'pointer'; th.style.userSelect = 'none'; th.title = '點擊排序';
     th.addEventListener('click', () => {
-      const rows = [...tb.querySelectorAll('tr')].slice(1).filter(r => r.cells.length === ths.length);
+      const rows = [...tb.querySelectorAll('tr')].slice(1).filter(r => r.cells.length === ths.length && !r.classList.contains('total'));
       if (!rows.length) return;
       const dir = th.dataset.dir === 'asc' ? -1 : 1;
       ths.forEach(h => { delete h.dataset.dir; h.textContent = h.textContent.replace(/ [▲▼]$/, ''); });
@@ -25,6 +25,8 @@ document.querySelectorAll('table').forEach(tb => {
         return x.localeCompare(y, 'zh-Hant') * dir;
       });
       rows.forEach(r => tb.appendChild(r));
+      const tot = tb.querySelector('tr.total');
+      if (tot) tb.appendChild(tot);
     });
   });
 });
@@ -73,9 +75,11 @@ def write_detail_pages(out, labels):
                     'border:1px solid #e5e7eb;border-radius:10px;font-size:.86rem;margin:10px 0 22px}'
                     'th,td{padding:7px 8px;border-bottom:1px solid #e5e7eb;text-align:left}th{background:#f0fdfa;cursor:pointer;user-select:none}'
                     'a{color:#0f766e}'
+                    '.pos{color:#166534}.neg{color:#b91c1c}'
                     'h2 .hint{font-size:.78rem;font-weight:400;color:#6b7280;margin-left:8px}'
                     'details.lot summary{cursor:pointer;color:#0f766e}'
                     'details.lot .lots{font-size:.78rem;color:#374151;margin-top:4px;white-space:nowrap}'
+                    'tr.total td{background:#f9fafb;font-weight:600;border-top:1px solid #d1d5db}'
                     '</style></head><body><div class="wrap">'
                     '<p><a href="/paper">← 回 /paper 總覽</a></p>'
                     f'<h1>{H.escape(labels.get(name, name))}</h1>')
@@ -120,6 +124,11 @@ def write_detail_pages(out, labels):
                         f"<td>{p['units']}</td><td>{p['unrealized']:+,.0f}</td></tr>")
         if not b['open_positions']:
             rows.append('<tr><td colspan="9">目前無持倉</td></tr>')
+        else:
+            total_un = sum(float(p.get('unrealized') or 0) for p in b['open_positions'])
+            cls = 'pos' if total_un >= 0 else 'neg'
+            rows.append('<tr class="total"><td>未實現合計</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>'
+                        f'<td class="{cls}">{total_un:+,.0f}</td></tr>')
         rows.append(f'</table><h2>今日訊號（{latest} 收盤後，下一交易日開盤模擬進場）<span class="hint">進場狀態依 10 檔上限／已持倉不重複規則</span></h2><table><tr><th>代號</th><th>名稱</th><th>原始策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th><th>進場狀態</th></tr>')
         for s, status in signal_statuses(b):
             tg = ','.join(str(x) for x in (s.get('targets') or [])) or '—'

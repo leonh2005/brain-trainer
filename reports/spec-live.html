@@ -8,7 +8,7 @@
 th,td{padding:7px 8px;border-bottom:1px solid #e5e7eb;text-align:left}th{background:#f0fdfa}
 .big{font-size:1.35rem;font-weight:700}.pos{color:#166534}.neg{color:#b91c1c}a{color:#0f766e}</style></head><body><div class="wrap">
 <h1>📈 規格策略模擬上線（日線版）</h1>
-<div class="sub">資料：yfinance 還原日線（2015 起）· 最新交易日 2026-12-28 · 產生時間 2026-12-29 11:59:25 ·
+<div class="sub">資料：yfinance 還原日線（2015 起）· 最新交易日 2026-12-28 · 產生時間 2026-12-29 12:10:42 ·
 <a href="http://stevenmac-mini:5950/reports/spec-live.html">重新整理</a> · <a href="/paper">舊四本帳</a></div>
 <div class="grid">
 <div class="card" style="border-top:4px solid #0f766e">
@@ -236,7 +236,7 @@ document.querySelectorAll('table').forEach(tb => {
   ths.forEach((th, idx) => {
     th.style.cursor = 'pointer'; th.style.userSelect = 'none'; th.title = '點擊排序';
     th.addEventListener('click', () => {
-      const rows = [...tb.querySelectorAll('tr')].slice(1).filter(r => r.cells.length === ths.length);
+      const rows = [...tb.querySelectorAll('tr')].slice(1).filter(r => r.cells.length === ths.length && !r.classList.contains('total'));
       if (!rows.length) return;
       const dir = th.dataset.dir === 'asc' ? -1 : 1;
       ths.forEach(h => { delete h.dataset.dir; h.textContent = h.textContent.replace(/ [▲▼]$/, ''); });
@@ -250,6 +250,8 @@ document.querySelectorAll('table').forEach(tb => {
         return x.localeCompare(y, 'zh-Hant') * dir;
       });
       rows.forEach(r => tb.appendChild(r));
+      const tot = tb.querySelector('tr.total');
+      if (tot) tb.appendChild(tot);
     });
   });
 });

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>策略共振（W=3 日） 模擬帳</title><style>body{font-family:-apple-system,"Noto Sans TC",sans-serif;background:#f6f7f9;color:#1f2937;margin:0;padding:20px}.wrap{max-width:1000px;margin:auto}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e7eb;border-radius:10px;font-size:.86rem;margin:10px 0 22px}th,td{padding:7px 8px;border-bottom:1px solid #e5e7eb;text-align:left}th{background:#f0fdfa;cursor:pointer;user-select:none}a{color:#0f766e}h2 .hint{font-size:.78rem;font-weight:400;color:#6b7280;margin-left:8px}details.lot summary{cursor:pointer;color:#0f766e}details.lot .lots{font-size:.78rem;color:#374151;margin-top:4px;white-space:nowrap}</style></head><body><div class="wrap"><p><a href="/paper">← 回 /paper 總覽</a></p><h1>策略共振（W=3 日）</h1>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>策略共振（W=3 日） 模擬帳</title><style>body{font-family:-apple-system,"Noto Sans TC",sans-serif;background:#f6f7f9;color:#1f2937;margin:0;padding:20px}.wrap{max-width:1000px;margin:auto}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e7eb;border-radius:10px;font-size:.86rem;margin:10px 0 22px}th,td{padding:7px 8px;border-bottom:1px solid #e5e7eb;text-align:left}th{background:#f0fdfa;cursor:pointer;user-select:none}a{color:#0f766e}.pos{color:#166534}.neg{color:#b91c1c}h2 .hint{font-size:.78rem;font-weight:400;color:#6b7280;margin-left:8px}details.lot summary{cursor:pointer;color:#0f766e}details.lot .lots{font-size:.78rem;color:#374151;margin-top:4px;white-space:nowrap}tr.total td{background:#f9fafb;font-weight:600;border-top:1px solid #d1d5db}</style></head><body><div class="wrap"><p><a href="/paper">← 回 /paper 總覽</a></p><h1>策略共振（W=3 日）</h1>
 <p>最新交易日 2026-12-28 · 權益 15,028,600 (+651.43%) · 交易 983 · 勝率 29.8% · 平均R 0.56 · 最大回撤 69.87% · PF 1.29</p>
 <h2>今日進場標的（2026-12-28 開盤）</h2><table><tr><th>代號</th><th>名稱</th><th>進場日</th><th>進場價</th><th>股數</th><th>原始策略</th><th>批次</th></tr>
 <tr><td colspan="7">今日無進場</td></tr>
@@ -14,6 +14,7 @@
 <tr><td><details class="lot"><summary><b>6150</b></summary><div class="lots">2026-12-09　80.4 元　8,064 股</div></details></td><td>撼訊</td><td>2026-12-09</td><td>80.4</td><td>85.0</td><td>+5.72%</td><td>8064</td><td>1</td><td>+37,094</td></tr>
 <tr><td><details class="lot"><summary><b>4174</b></summary><div class="lots">2026-12-10　93.1 元　3,467 股</div></details></td><td>浩鼎</td><td>2026-12-10</td><td>93.1</td><td>114.5</td><td>+22.99%</td><td>3467</td><td>1</td><td>+74,194</td></tr>
 <tr><td><details class="lot"><summary><b>2359</b></summary><div class="lots">2026-12-21　116.5 元　4,119 股</div></details></td><td>所羅門</td><td>2026-12-21</td><td>116.5</td><td>122.5</td><td>+5.15%</td><td>4119</td><td>1</td><td>+24,714</td></tr>
+<tr class="total"><td>未實現合計</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="pos">+4,543,040</td></tr>
 </table><h2>今日訊號（2026-12-28 收盤後，下一交易日開盤模擬進場）<span class="hint">進場狀態依 10 檔上限／已持倉不重複規則</span></h2><table><tr><th>代號</th><th>名稱</th><th>原始策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th><th>進場狀態</th></tr>
 <tr><td><b>7765</b></td><td>中華資安</td><td>RANDOM+TURTLE</td><td>643.0</td><td>535.86</td><td>857.29</td><td>100.0</td><td>2</td><td>已持倉</td></tr>
 <tr><td><b>2316</b></td><td>楠梓電</td><td>SNR+TURTLE</td><td>157.5</td><td>147.5</td><td>179.0</td><td>100.0</td><td>2</td><td>滿倉擋下</td></tr>
@@ -85,7 +86,7 @@ document.querySelectorAll('table').forEach(tb => {
   ths.forEach((th, idx) => {
     th.style.cursor = 'pointer'; th.style.userSelect = 'none'; th.title = '點擊排序';
     th.addEventListener('click', () => {
-      const rows = [...tb.querySelectorAll('tr')].slice(1).filter(r => r.cells.length === ths.length);
+      const rows = [...tb.querySelectorAll('tr')].slice(1).filter(r => r.cells.length === ths.length && !r.classList.contains('total'));
       if (!rows.length) return;
       const dir = th.dataset.dir === 'asc' ? -1 : 1;
       ths.forEach(h => { delete h.dataset.dir; h.textContent = h.textContent.replace(/ [▲▼]$/, ''); });
@@ -99,6 +100,8 @@ document.querySelectorAll('table').forEach(tb => {
         return x.localeCompare(y, 'zh-Hant') * dir;
       });
       rows.forEach(r => tb.appendChild(r));
+      const tot = tb.querySelector('tr.total');
+      if (tot) tb.appendChild(tot);
     });
   });
 });
