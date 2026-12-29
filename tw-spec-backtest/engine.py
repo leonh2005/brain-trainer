@@ -21,6 +21,12 @@ def _tick(p):
     return config.tick_size(p)
 
 
+def _round_tick(p):
+    """價格對齊台股 tick（與 signals._round_tick 相同）。"""
+    t = _tick(p)
+    return round(round(p / t) * t, 2)
+
+
 class Position:
     __slots__ = ('code', 'strategy', 'signal_date', 'entry_date', 'entry_idx', 'entry_price',
                  'init_price', 'init_stop', 'init_shares', 'stop', 'targets', 'shares', 'units',
@@ -73,6 +79,35 @@ def run_experiment(signals, dates, conn, table=None):
             bars_cache[code] = bars
             idx_cache[code] = {b[0]: k for k, b in enumerate(bars)}
         return bars_cache[code]
+
+    def turtle_add(pos, high, d, cash):
+        """原始海龜加碼（Curtis Faith, Original Turtle Rules）：
+        ・每 +½N 加一單位，關卡以上一筆實際成交價為基準
+        ・最多 4 單位（pos.max_units）
+        ・同一天可連續加（原版：波動快時單日可加滿 4 單位）
+        ・加碼後停損上移到「最新單位成交價 − 2N」
+        回傳更新後的現金。
+        """
+        n = float(pos.meta.get('N') or 0)
+        while pos.next_add is not None and pos.units < pos.max_units and high >= pos.next_add:
+            add_px = pos.next_add + config.SLIPPAGE_TICKS * _tick(pos.next_add)
+            unit_shares = pos.init_shares
+            add_cost = unit_shares * add_px
+            add_fee = _fee(add_cost)
+            if add_cost + add_fee > cash:
+                pos.next_add = None
+                break
+            cash -= add_cost + add_fee
+            pos.cost_total += add_cost + add_fee
+            old_val = pos.entry_price * pos.shares
+            pos.units += 1
+            pos.shares += unit_shares
+            pos.entry_price = (old_val + add_px * unit_shares) / pos.shares
+            pos.next_add = round(add_px + pos.add_step, 2)
+            pos.lots.append({'date': d, 'price': round(add_px, 2), 'shares': unit_shares})
+            if n > 0:
+                pos.stop = _round_tick(add_px - config.TT_STOP_N * n)
+        return cash
 
     cash = config.CAPITAL
     positions = {}
@@ -135,6 +170,9 @@ def run_experiment(signals, dates, conn, table=None):
                 continue
             o_, h_, l_, c_ = bars[bidx][1], bars[bidx][2], bars[bidx][3], bars[bidx][4]
             if bidx <= pos.entry_idx:
+                # 原版海龜：進場當天若繼續走高，也照 ½N 間隔加碼（停損檢查仍從次日才開始）
+                if pos.exit_rule == 'turtle':
+                    cash = turtle_add(pos, h_, d, cash)
                 last_close[code] = c_
                 pos.mfe = max(pos.mfe, (h_ - pos.entry_price) * pos.shares)
                 pos.mae = min(pos.mae, (l_ - pos.entry_price) * pos.shares)
@@ -147,20 +185,7 @@ def run_experiment(signals, dates, conn, table=None):
                 exit_px = min(o_, pos.stop) - config.SLIPPAGE_TICKS * _tick(pos.stop)
                 reason = 'stop'
             elif pos.exit_rule == 'turtle':
-                if pos.next_add is not None and pos.units < pos.max_units and h_ >= pos.next_add:
-                    add_px = pos.next_add + config.SLIPPAGE_TICKS * _tick(pos.next_add)
-                    unit_shares = pos.init_shares
-                    add_cost = unit_shares * add_px; add_fee = _fee(add_cost)
-                    if add_cost + add_fee <= cash:
-                        cash -= add_cost + add_fee
-                        pos.cost_total += add_cost + add_fee
-                        old_val = pos.entry_price * pos.shares
-                        pos.units += 1; pos.shares += unit_shares
-                        pos.entry_price = (old_val + add_px * unit_shares) / pos.shares
-                        pos.next_add += pos.add_step
-                        pos.lots.append({'date': d, 'price': round(add_px, 2), 'shares': unit_shares})
-                    else:
-                        pos.next_add = None
+                cash = turtle_add(pos, h_, d, cash)
                 td = pos.trail_days
                 if td > 0 and bidx - td >= 0:
                     trail_low = min(x[3] for x in bars[bidx - td:bidx])
