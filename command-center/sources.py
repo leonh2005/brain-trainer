@@ -7,6 +7,7 @@ import time
 import urllib.request
 from datetime import date, datetime, timedelta
 
+import disposition_predict as disp_predict
 import support as support_mod
 
 CC = '/Users/steven/CCProject'
@@ -868,6 +869,81 @@ def _next_trading_day(iso_date: str) -> str:
     return d.isoformat()
 
 
+def _tw_trading_holidays() -> set:
+    """data/tw_market_holidays.json → ISO 休市日集合。"""
+    try:
+        with open(f'{CC}/data/tw_market_holidays.json', encoding='utf-8') as f:
+            raw = json.load(f)
+        return {d for year in raw.values() for d in year.get('days', [])}
+    except (OSError, ValueError):
+        return set()
+
+
+def _latest_trading_day(iso: str, holidays: set) -> str:
+    d = date.fromisoformat(iso)
+    while d.weekday() >= 5 or d.isoformat() in holidays:
+        d -= timedelta(days=1)
+    return d.isoformat()
+
+
+def _add_intraday_estimates(danger: list, today_iso: str) -> None:
+    """連續 2 日第一款的個股：用現價估今日 6 日累積漲跌幅是否 ≥25%（只在盤中呼叫）。"""
+    codes = [x['code'] for x in danger]
+    if not codes:
+        return
+    snap = _proxy('http://localhost:5455/snapshot?codes=' + ','.join(codes), timeout=20, ttl=30)
+    data = (snap or {}).get('data') or {}
+    for x in danger:
+        s = data.get(x['code']) or {}
+        live = s.get('close')
+        if not live:
+            continue
+        try:
+            bars = _proxy(f'http://localhost:5455/daily_ohlcv?code={x["code"]}&days=12&priority=low',
+                          timeout=40, ttl=900).get('bars') or []
+        except Exception:
+            continue
+        closes = [float(b['close']) for b in bars
+                  if b.get('date', '') < today_iso and b.get('close')]
+        if len(closes) < 6:
+            continue
+        est = disp_predict.six_day_estimate(closes[-6:], float(live))
+        x['est_pct'] = est
+        x['est_hit'] = abs(est) >= disp_predict.SIX_DAY_THRESHOLD
+        x['live_price'] = float(live)
+        x['live_change_pct'] = s.get('change_rate')
+
+
+def _disposition_forecast(current_items: dict, today_iso: str) -> dict:
+    """處置股預測（規則見 disposition_predict.py）：今晚將被處置＋連續 2 日高危。
+
+    注意股清單收盤後才公布，盤中查當日是空的：asof 還是前一交易日，
+    danger 名單照算，並在盤中用現價估 est_pct 看今日會不會達門檻。
+    """
+    holidays = _tw_trading_holidays()
+    start_iso = (date.fromisoformat(today_iso) - timedelta(days=60)).isoformat()
+    url = ('https://www.twse.com.tw/rwd/zh/announcement/notice?response=json'
+           f'&startDate={start_iso.replace("-", "")}&endDate={today_iso.replace("-", "")}')
+    rows = (_proxy(url, timeout=45, ttl=600) or {}).get('data') or []
+    items = disp_predict.parse_notice_rows(rows, start_iso=start_iso, end_iso=today_iso)
+    asof = max((x['date'] for x in items), default=None)
+    if not asof:
+        return {'asof': None, 'today_notice': False, 'tonight': [], 'danger': []}
+    disposed = {it['code'] for it in current_items.values()
+                if it.get('start') and it.get('end') and it['start'] <= asof <= it['end']}
+    out = disp_predict.predict(items, disposed, holidays)
+    # 卡片只列一般股票（4 碼，可含特別股字母），權證/可轉債雜訊太多
+    out['tonight'] = [x for x in out['tonight'] if _STOCK_CODE_RE.match(x['code'])]
+    out['danger'] = [x for x in out['danger'] if _STOCK_CODE_RE.match(x['code'])]
+    latest_td = _latest_trading_day(today_iso, holidays)
+    out['today_notice'] = asof >= latest_td        # 已含最近交易日的注意股清單
+    mins = datetime.now().hour * 60 + datetime.now().minute
+    if (today_iso == latest_td and not out['today_notice'] and out['danger']
+            and 9 * 60 <= mins <= 13 * 60 + 35):
+        _add_intraday_estimates(out['danger'], today_iso)
+    return out
+
+
 @_wrap
 def disposition():
     """未來7天內仍處置中股票 + 明日真出關股（TWSE + TPEx 官方資料，30分鐘快取）
@@ -934,7 +1010,12 @@ def disposition():
         key=lambda v: v['exit_date']
     )
 
-    return {'recent': still_in, 'tomorrow_exit': tomorrow_exit}, datetime.now().strftime('%Y-%m-%d %H:%M')
+    try:
+        predict = _disposition_forecast(current, date.today().isoformat())
+    except Exception:
+        predict = {'asof': None, 'today_notice': False, 'tonight': [], 'danger': []}
+    return ({'recent': still_in, 'tomorrow_exit': tomorrow_exit, 'predict': predict},
+            datetime.now().strftime('%Y-%m-%d %H:%M'))
 
 
 @_wrap

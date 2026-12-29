@@ -1278,10 +1278,36 @@ function appendExpandableRows(box, items, limit, rowFn){
 function renderDisposition(d){
   const exit=(d&&d.tomorrow_exit)||[];
   const recent=(d&&d.recent)||[];
+  const pr=(d&&d.predict)||{};
+  const tonight=pr.tonight||[];
+  const danger=pr.danger||[];
   const box=el('div');
-  if(!exit.length&&!recent.length){
+  if(!exit.length&&!recent.length&&!tonight.length&&!danger.length){
     box.appendChild(el('div','empty','近7天無處置股'));
     return box;
+  }
+  if(tonight.length){
+    const head=el('div','mini');
+    head.style.cssText='font-weight:600;color:var(--down);margin-bottom:4px';
+    head.textContent=`⛔ 今晚將被處置（${tonight.length}）— 連續 3 日達注意標準，明起分盤撮合`;
+    box.appendChild(head);
+    appendExpandableRows(box, tonight, 8, x=>{
+      const row=el('div','row');
+      row.innerHTML=`${tkLink(x.name,x.code)}${supportBtn(x.code)}<span class="spacer"></span><span class="mini">連續 ${x.streak} 日第一款（${x.date.slice(5)}）</span>`;
+      return row;
+    });
+  }
+  if(danger.length){
+    const head=el('div','mini');
+    head.style.cssText=`font-weight:600;color:var(--amber);margin:${tonight.length?10:0}px 0 4px;${tonight.length?'padding-top:8px;border-top:1px solid var(--border)':''}`;
+    head.textContent=`⚠️ 連續 2 日注意（${danger.length}）— 明天再達標就處置`;
+    box.appendChild(head);
+    appendExpandableRows(box, danger, 8, x=>{
+      const row=el('div','row');
+      const est=x.est_pct==null?'':`<span class="mini" style="color:${x.est_hit?'var(--down)':'var(--muted)'}">盤中估 6 日 ${x.est_pct>0?'+':''}${x.est_pct}%${x.est_hit?'（已達門檻）':''}</span>`;
+      row.innerHTML=`${tkLink(x.name,x.code)}${supportBtn(x.code)}<span class="spacer"></span>${est}<span class="mini" style="margin-left:8px">連續 2 日（${x.date.slice(5)}）</span>`;
+      return row;
+    });
   }
   if(exit.length){
     const head=el('div','mini');
