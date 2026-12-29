@@ -16,6 +16,7 @@ import jobs
 import patterns
 import rank
 import requests
+import score as score_mod
 import support as support_mod
 import updater
 import volatility
@@ -87,15 +88,14 @@ def _screener_strategies() -> dict:
 
 SPEC_LIVE_STATE = os.path.join(BASE_DIR, '..', 'tw-spec-backtest', 'reports', 'live_state.json')
 _SPEC_CACHE = {'key': None, 'map': {}}
-_SPEC_LABELS = {'SNR': 'SNR-A', 'JINHYUNG': '金亨俊', 'TURTLE': '海龜',
-                'RESONANCE_W3': '共振W3', 'VWAP': 'VWAP', 'SNR_B': 'SNR-B'}
 
 
-def _spec_scores() -> dict:
-    """code -> [{book, label, total, items}]：六策略今日訊號的利多／利空加權總分。
+def _spec_passes() -> dict:
+    """code -> [book, ...]：今天通過六策略（live_state.json 今日訊號）的策略代號。
 
     來源 tw-spec-backtest/reports/live_state.json（5950 六策略同一份）；
     檔案 mtime/size 變了才重讀，讀不到就回空 dict（fail-open）。
+    對照組 TURTLE_ORIG 不列。
     """
     try:
         st = os.stat(SPEC_LIVE_STATE)
@@ -112,12 +112,10 @@ def _spec_scores() -> dict:
             if book == 'TURTLE_ORIG':
                 continue
             for sg in b.get('today_signals') or []:
-                if sg.get('total_score') is None:
-                    continue
-                out.setdefault(str(sg['code']), []).append({
-                    'book': book, 'label': _SPEC_LABELS.get(book, book),
-                    'total': sg['total_score'], 'items': sg.get('score_items') or [],
-                })
+                code = str(sg.get('code'))
+                books = out.setdefault(code, [])
+                if book not in books:
+                    books.append(book)
     except (OSError, ValueError):
         out = {}
     _SPEC_CACHE.update(key=key, map=out)
@@ -179,6 +177,18 @@ def _stock_payload(conn, s: dict, dispositions: dict) -> dict:
     vol_bars = list(reversed(daily))  # 舊到新
     vol = volatility.score(vol_bars)
 
+    # 總分：原利多指標（型態／波段策略／法人 3·7·10 日）＋六策略通過 − 利空（score.py）
+    close_series = [d["close"] for d in daily if d.get("close") is not None]
+    ma20 = sum(close_series[:20]) / 20 if len(close_series) >= 20 else None
+    vol_series = [d["volume"] for d in daily if d.get("volume") is not None]
+    vol20 = sum(vol_series[1:21]) / len(vol_series[1:21]) if len(vol_series[1:21]) >= 5 else None
+    spec_books = _spec_passes().get(code, [])
+    stock_score = score_mod.evaluate(
+        patterns=stock_patterns, strategies=_screener_strategies().get(code, []),
+        spec_books=spec_books, inst_3d=inst_3d, inst_7d=inst_7d, inst_10d=inst_10d,
+        close=price_row.get("close"), ma20=ma20,
+        volume=price_row.get("volume"), vol20=vol20)
+
     w_latest = weekly[0] if weekly else {}
     w_prev = weekly[1] if len(weekly) >= 2 else {}
     whale_change = None
@@ -201,7 +211,9 @@ def _stock_payload(conn, s: dict, dispositions: dict) -> dict:
         "price_streak_pct": price_streak_pct,
         "patterns": stock_patterns,
         "strategies": _screener_strategies().get(code, []),
-        "spec_scores": _spec_scores().get(code, []),
+        "spec_books": spec_books,
+        "score_total": stock_score["total"],
+        "score_items": stock_score["items"],
         "amount": _amount_yi(price_row.get("volume"), price_row.get("close")),
         "vol_score": vol,
         "inst_date": inst_row.get("date"),
