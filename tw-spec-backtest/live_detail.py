@@ -39,6 +39,27 @@ def _lots_of(p):
     return [{'date': p.get('entry_date'), 'price': p.get('entry_price'), 'shares': p.get('shares')}]
 
 
+def signal_statuses(book):
+    """依引擎下一交易日開盤的進場規則，標註今日訊號會怎麼處理。
+
+    回傳 [(sig, 狀態)]：狀態為 可進場／已持倉／滿倉擋下。
+    `today_signals` 已依 engine.priority_key 排好 → 依序消耗可用名額。
+    引擎規則：同代號已有持倉不重複進場；持倉數 >= config.MAX_POSITIONS 時新訊號全部擋下。
+    """
+    held = {p['code'] for p in book.get('open_positions') or []}
+    slots = max(0, config.MAX_POSITIONS - len(held))
+    out = []
+    for s in book.get('today_signals') or []:
+        if s['code'] in held:
+            out.append((s, '已持倉'))
+        elif slots <= 0:
+            out.append((s, '滿倉擋下'))
+        else:
+            out.append((s, '可進場'))
+            slots -= 1
+    return out
+
+
 def write_detail_pages(out, labels):
     latest = out['latest_date']
     for name, b in out['books'].items():
@@ -95,14 +116,14 @@ def write_detail_pages(out, labels):
                         f"<td>{p['units']}</td><td>{p['unrealized']:+,.0f}</td></tr>")
         if not b['open_positions']:
             rows.append('<tr><td colspan="9">目前無持倉</td></tr>')
-        rows.append(f'</table><h2>今日訊號（{latest} 收盤後，下一交易日開盤模擬進場）</h2><table><tr><th>代號</th><th>名稱</th><th>原始策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th></tr>')
-        for s in b['today_signals']:
+        rows.append(f'</table><h2>今日訊號（{latest} 收盤後，下一交易日開盤模擬進場）<span class="hint">進場狀態依 10 檔上限／已持倉不重複規則</span></h2><table><tr><th>代號</th><th>名稱</th><th>原始策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th><th>進場狀態</th></tr>')
+        for s, status in signal_statuses(b):
             tg = ','.join(str(x) for x in (s.get('targets') or [])) or '—'
             rows.append(f"<tr><td><b>{H.escape(str(s['code']))}</b></td><td>{H.escape(str(s.get('name','')))}</td>"
                         f"<td>{H.escape(str(s['strategy']))}</td><td>{s['entry_ref']}</td><td>{s['stop_ref']}</td><td>{tg}</td>"
-                        f"<td>{s.get('score')}</td><td>{s.get('res_count')}</td></tr>")
+                        f"<td>{s.get('score')}</td><td>{s.get('res_count')}</td><td>{H.escape(status)}</td></tr>")
         if not b['today_signals']:
-            rows.append('<tr><td colspan="8">今日無新訊號</td></tr>')
+            rows.append('<tr><td colspan="9">今日無新訊號</td></tr>')
         rows.append('</table><h2>最近已出場（最多 60 筆）<span class="hint">點欄位標題排序</span></h2><table><tr><th>代號</th><th>名稱</th><th>進場日</th><th>進場價</th><th>出場日</th><th>出場價</th><th>原因</th><th>損益</th><th>R</th></tr>')
         for t in reversed(b.get('recent_closed') or []):
             rows.append(f"<tr><td>{H.escape(str(t['symbol']))}</td><td>{H.escape(str(t.get('name','')))}</td>"

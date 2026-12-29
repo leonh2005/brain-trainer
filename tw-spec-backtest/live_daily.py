@@ -248,12 +248,13 @@ th,td{{padding:7px 8px;border-bottom:1px solid #e5e7eb;text-align:left}}th{{back
 <div class="sub">權益 {config.CAPITAL*(1+ret/100):,.0f} · 交易 {m['trades']} 筆 · 勝率 {m['win_rate']}% · 平均R {m['avg_r']}</div>
 <div>持倉 {m['open_positions']} 檔 · 最大回撤 {m['max_drawdown_pct']}% · PF {m['profit_factor']}</div>
 <div>未實現 {m['open_unrealized']:+,.0f} 元</div></div>''')
+    import live_detail
     html.append(f'</div><h2 style="margin:22px 0 0;font-size:1.05rem">今日新訊號（{latest} 收盤後，次一交易日開盤模擬進場）</h2>')
-    html.append('<table><tr><th>策略</th><th>標的</th><th>訊號策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th></tr>')
+    html.append('<table><tr><th>策略</th><th>標的</th><th>訊號策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th><th>進場狀態</th></tr>')
     for name in ('SNR', 'JINHYUNG', 'TURTLE', 'RESONANCE_W3', 'VWAP', 'SNR_B'):
-        for s in out['books'][name]['today_signals']:
+        for s, status in live_detail.signal_statuses(out['books'][name]):
             tg = ','.join(str(x) for x in (s.get('targets') or [])) or '—'
-            html.append(f"<tr><td>{labels[name]}</td><td><a href='/reports/spec-live-{name}.html'><b>{s['code']} {s.get('name','')}</b></a></td><td>{s['strategy']}</td><td>{s['entry_ref']}</td><td>{s['stop_ref']}</td><td>{tg}</td><td>{s['score']}</td><td>{s['res_count']}</td></tr>")
+            html.append(f"<tr><td>{labels[name]}</td><td><a href='/reports/spec-live-{name}.html'><b>{s['code']} {s.get('name','')}</b></a></td><td>{s['strategy']}</td><td>{s['entry_ref']}</td><td>{s['stop_ref']}</td><td>{tg}</td><td>{s['score']}</td><td>{s['res_count']}</td><td>{status}</td></tr>")
     html.append('</table>')
     html.append('<h2 style="margin:22px 0 0;font-size:1.05rem">目前持倉</h2><table><tr><th>策略</th><th>標的</th><th>進場日</th><th>進場價</th><th>現價</th><th>報酬%</th><th>股數</th><th>未實現</th></tr>')
     for name in ('SNR', 'JINHYUNG', 'TURTLE', 'RESONANCE_W3', 'VWAP', 'SNR_B'):
