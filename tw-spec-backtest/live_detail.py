@@ -3,7 +3,6 @@
 import html as H
 
 import config
-import signal_score
 
 SORT_JS = r"""<script>
 document.querySelectorAll('table').forEach(tb => {
@@ -133,16 +132,14 @@ def write_detail_pages(out, labels):
             cls = 'pos' if total_un >= 0 else 'neg'
             rows.append('<tr class="total"><td>未實現合計</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>'
                         f'<td class="{cls}">{total_un:+,.0f}</td></tr>')
-        rows.append(f'</table><h2>今日訊號（{latest} 收盤後，下一交易日開盤模擬進場）<span class="hint">進場狀態依 10 檔上限／已持倉不重複規則；🟢利多（加分）／🔴利空（扣分），總分＝利多權重和−利空權重和（滑過圖示看權重）</span></h2><table><tr><th>代號</th><th>名稱</th><th>原始策略</th><th>參考價</th><th>停損</th><th>目標</th><th>利多/利空</th><th>總分</th><th>共振數</th><th>進場狀態</th></tr>')
+        rows.append(f'</table><h2>今日訊號（{latest} 收盤後，下一交易日開盤模擬進場）<span class="hint">進場狀態依 10 檔上限／已持倉不重複規則</span></h2><table><tr><th>代號</th><th>名稱</th><th>原始策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th><th>進場狀態</th></tr>')
         for s, status in signal_statuses(b):
             tg = ','.join(str(x) for x in (s.get('targets') or [])) or '—'
-            icons = signal_score.icons_html(s, H.escape)
-            total = '—' if s.get('total_score') is None else s['total_score']
             rows.append(f"<tr><td><b>{H.escape(str(s['code']))}</b></td><td>{H.escape(str(s.get('name','')))}</td>"
                         f"<td>{H.escape(str(s['strategy']))}</td><td>{s['entry_ref']}</td><td>{s['stop_ref']}</td><td>{tg}</td>"
-                        f"<td style='font-size:.78rem'>{icons}</td><td><b>{total}</b></td><td>{s.get('res_count')}</td><td>{H.escape(status)}</td></tr>")
+                        f"<td>{s.get('score')}</td><td>{s.get('res_count')}</td><td>{H.escape(status)}</td></tr>")
         if not b['today_signals']:
-            rows.append('<tr><td colspan="10">今日無新訊號</td></tr>')
+            rows.append('<tr><td colspan="9">今日無新訊號</td></tr>')
         rows.append('</table><h2>最近已出場（最多 60 筆）<span class="hint">點欄位標題排序</span></h2><table><tr><th>代號</th><th>名稱</th><th>進場日</th><th>進場價</th><th>出場日</th><th>出場價</th><th>原因</th><th>損益</th><th>R</th></tr>')
         for t in reversed(b.get('recent_closed') or []):
             rows.append(f"<tr><td>{H.escape(str(t['symbol']))}</td><td>{H.escape(str(t.get('name','')))}</td>"

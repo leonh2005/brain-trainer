@@ -5,7 +5,6 @@
   reports/live_state.json
   ~/CCProject/reports/spec-live.html  （5950：/reports/spec-live.html）
 """
-import html as H
 import json
 import os
 import sqlite3
@@ -18,7 +17,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import engine
 import minute_strategies
-import signal_score
 import signals
 from run_backtest import build_resonance
 
@@ -237,7 +235,6 @@ def main():
         'data_update': update_info,
         'books': {},
     }
-    bars_cache = {}
     for name, sigs in exps.items():
         met, trades, eq, opens = engine.run_experiment(
             sigs, dates, conn, turtle_mode='orig' if name == 'TURTLE_ORIG' else 'user')
@@ -247,19 +244,9 @@ def main():
             if s['code'] in seen:
                 continue
             seen.add(s['code'])
-            # 利多／利空因子＋加權總分（signal_score.py）；TURTLE_ORIG 是對照組不算
-            sc = None
-            if name != 'TURTLE_ORIG':
-                bars = bars_cache.get(s['code'])
-                if bars is None:
-                    bars = signal_score.load_bars(conn, s['code'], latest)
-                    bars_cache[s['code']] = bars
-                sc = signal_score.evaluate(bars, s, s.get('res_count', 1))
             today_sigs.append({'code': s['code'], 'name': NAMES.get(s['code'], ''), 'strategy': s['strategy'], 'entry_ref': s['entry_ref'],
                                'stop_ref': s['stop_ref'], 'targets': s.get('targets'),
-                               'score': s.get('score'), 'res_count': s.get('res_count', 1),
-                               'total_score': sc['total'] if sc else None,
-                               'score_items': sc['items'] if sc else None})
+                               'score': s.get('score'), 'res_count': s.get('res_count', 1)})
         for p in opens:
             p['name'] = NAMES.get(p['code'], '')
             p['pct'] = round((p['last'] - p['entry_price']) / p['entry_price'] * 100, 2) if p['entry_price'] else 0.0
@@ -302,15 +289,12 @@ th,td{{padding:7px 8px;border-bottom:1px solid #e5e7eb;text-align:left}}th{{back
                 f'報酬 {c["total_return_pct"]:+.2f}% · 交易 {c["trades"]} · 勝率 {c["win_rate"]}% · 平均R {c["avg_r"]} · '
                 f'最大回撤 {c["max_drawdown_pct"]}% · PF {c["profit_factor"]}</p>')
     html.append(f'<h2 style="margin:22px 0 0;font-size:1.05rem">今日新訊號（{latest} 收盤後，次一交易日開盤模擬進場）</h2>')
-    html.append('<table><tr><th>策略</th><th>標的</th><th>訊號策略</th><th>參考價</th><th>停損</th><th>目標</th><th>利多/利空</th><th>總分</th><th>共振數</th><th>進場狀態</th></tr>')
+    html.append('<table><tr><th>策略</th><th>標的</th><th>訊號策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th><th>進場狀態</th></tr>')
     for name in ('SNR', 'JINHYUNG', 'TURTLE', 'RESONANCE_W3', 'VWAP', 'SNR_B'):
         for s, status in live_detail.signal_statuses(out['books'][name]):
             tg = ','.join(str(x) for x in (s.get('targets') or [])) or '—'
-            icons = signal_score.icons_html(s, H.escape)
-            total = '—' if s.get('total_score') is None else s['total_score']
-            html.append(f"<tr><td>{labels[name]}</td><td><a href='/reports/spec-live-{name}.html'><b>{s['code']} {s.get('name','')}</b></a></td><td>{s['strategy']}</td><td>{s['entry_ref']}</td><td>{s['stop_ref']}</td><td>{tg}</td><td style='font-size:.78rem'>{icons}</td><td><b>{total}</b></td><td>{s['res_count']}</td><td>{status}</td></tr>")
+            html.append(f"<tr><td>{labels[name]}</td><td><a href='/reports/spec-live-{name}.html'><b>{s['code']} {s.get('name','')}</b></a></td><td>{s['strategy']}</td><td>{s['entry_ref']}</td><td>{s['stop_ref']}</td><td>{tg}</td><td>{s['score']}</td><td>{s['res_count']}</td><td>{status}</td></tr>")
     html.append('</table>')
-    html.append('<p style="font-size:.78rem;color:#6b7280;margin:-8px 0 4px">🟢 利多（加分）／🔴 利空（扣分）：依合理性給權重（滑過看權重）；總分＝利多權重和 − 利空權重和。</p>')
     html.append('<h2 style="margin:22px 0 0;font-size:1.05rem">目前持倉</h2><table><tr><th>策略</th><th>標的</th><th>進場日</th><th>進場價</th><th>現價</th><th>報酬%</th><th>股數</th><th>未實現</th></tr>')
     for name in ('SNR', 'JINHYUNG', 'TURTLE', 'RESONANCE_W3', 'VWAP', 'SNR_B'):
         for p in out['books'][name]['open_positions']:
