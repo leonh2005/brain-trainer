@@ -1,12 +1,8 @@
 {
- "latest_date": "2026-12-24",
- "generated_at": "2026-12-25 16:41:53",
+ "latest_date": "2026-12-28",
+ "generated_at": "2026-12-29 10:56:39",
  "data_update": {
-  "status": "partial",
-  "codes_total": 1965,
-  "codes_with_rows": 211,
-  "codes_with_latest_day": 0,
-  "failed_batches": 31
+  "status": "not_requested"
  },
  "books": {
   "SNR": {
@@ -18,12 +14,12 @@
     "avg_loss": -6845.0,
     "profit_factor": 0.68,
     "total_pnl": -1445520.0,
-    "total_return_pct": -72.36,
+    "total_return_pct": -72.27,
     "max_drawdown_pct": 75.12,
     "avg_hold_bars": 5.8,
     "costs_total": 783059.0,
-    "open_positions": 1,
-    "open_unrealized": -1672.0
+    "open_positions": 2,
+    "open_unrealized": 210.0
    },
    "open_positions": [
     {
@@ -37,17 +33,29 @@
      "unrealized": -1672.0,
      "name": "旭隼",
      "pct": -4.69
+    },
+    {
+     "code": "1597",
+     "strategy": "SNR",
+     "entry_date": "2026-12-28",
+     "entry_price": 124.5,
+     "last": 132.0,
+     "shares": 251,
+     "units": 1,
+     "unrealized": 1882.0,
+     "name": "直得",
+     "pct": 6.02
     }
    ],
    "today_signals": [
     {
-     "code": "1597",
-     "name": "直得",
+     "code": "2316",
+     "name": "楠梓電",
      "strategy": "SNR",
-     "entry_ref": 124.0,
-     "stop_ref": 113.5,
+     "entry_ref": 157.5,
+     "stop_ref": 147.5,
      "targets": [
-      149.0
+      179.0
      ],
      "score": 100.0,
      "res_count": 1
@@ -718,19 +726,19 @@
   },
   "JINHYUNG": {
    "metrics": {
-    "trades": 2700,
-    "win_rate": 40.9,
-    "avg_r": -0.075,
+    "trades": 2701,
+    "win_rate": 40.8,
+    "avg_r": -0.076,
     "avg_win": 7729.0,
-    "avg_loss": -6199.0,
+    "avg_loss": -6197.0,
     "profit_factor": 0.86,
-    "total_pnl": -1374887.0,
-    "total_return_pct": -68.72,
+    "total_pnl": -1378175.0,
+    "total_return_pct": -69.02,
     "max_drawdown_pct": 71.14,
     "avg_hold_bars": 8.5,
-    "costs_total": 1274088.0,
-    "open_positions": 8,
-    "open_unrealized": 858.0
+    "costs_total": 1274212.0,
+    "open_positions": 9,
+    "open_unrealized": -1645.0
    },
    "open_positions": [
     {
@@ -738,12 +746,12 @@
      "strategy": "JINHYUNG",
      "entry_date": "2026-12-09",
      "entry_price": 62.3,
-     "last": 62.0,
+     "last": 60.2,
      "shares": 582,
      "units": 1,
-     "unrealized": -175.0,
+     "unrealized": -1222.0,
      "name": "凌群",
-     "pct": -0.48
+     "pct": -3.37
     },
     {
      "code": "6140",
@@ -806,92 +814,57 @@
      "pct": -0.89
     },
     {
-     "code": "2471",
-     "strategy": "JINHYUNG",
-     "entry_date": "2026-12-23",
-     "entry_price": 101.5,
-     "last": 94.3,
-     "shares": 285,
-     "units": 1,
-     "unrealized": -2052.0,
-     "name": "資通",
-     "pct": -7.09
-    },
-    {
      "code": "6782",
      "strategy": "JINHYUNG",
      "entry_date": "2026-12-23",
      "entry_price": 347.5,
-     "last": 359.0,
+     "last": 349.5,
      "shares": 165,
      "units": 1,
-     "unrealized": 1898.0,
+     "unrealized": 330.0,
      "name": "視陽",
-     "pct": 3.31
+     "pct": 0.58
+    },
+    {
+     "code": "2049",
+     "strategy": "JINHYUNG",
+     "entry_date": "2026-12-28",
+     "entry_price": 387.5,
+     "last": 384.5,
+     "shares": 125,
+     "units": 1,
+     "unrealized": -375.0,
+     "name": "上銀",
+     "pct": -0.77
+    },
+    {
+     "code": "2412",
+     "strategy": "JINHYUNG",
+     "entry_date": "2026-12-28",
+     "entry_price": 170.0,
+     "last": 169.0,
+     "shares": 1565,
+     "units": 1,
+     "unrealized": -1565.0,
+     "name": "中華電",
+     "pct": -0.59
     }
    ],
    "today_signals": [
     {
-     "code": "6416",
-     "name": "瑞祺電通",
+     "code": "4961",
+     "name": "天鈺",
      "strategy": "JINHYUNG",
-     "entry_ref": 177.0,
-     "stop_ref": 154.5,
+     "entry_ref": 184.0,
+     "stop_ref": 177.5,
      "targets": [
-      222.5
+      197.5
      ],
-     "score": 88.4,
-     "res_count": 1
-    },
-    {
-     "code": "2049",
-     "name": "上銀",
-     "strategy": "JINHYUNG",
-     "entry_ref": 394.5,
-     "stop_ref": 362.5,
-     "targets": [
-      458.5
-     ],
-     "score": 70.6,
-     "res_count": 1
-    },
-    {
-     "code": "2412",
-     "name": "中華電",
-     "strategy": "JINHYUNG",
-     "entry_ref": 170.0,
-     "stop_ref": 168.0,
-     "targets": [
-      174.0
-     ],
-     "score": 57.7,
-     "res_count": 1
-    },
-    {
-     "code": "2597",
-     "name": "潤弘",
-     "strategy": "JINHYUNG",
-     "entry_ref": 202.0,
-     "stop_ref": 184.0,
-     "targets": [
-      238.0
-     ],
-     "score": 43.3,
+     "score": 54.4,
      "res_count": 1
     }
    ],
    "recent_closed": [
-    {
-     "symbol": "6133",
-     "entry_time": "2026-09-30",
-     "entry_price": 29.45,
-     "exit_time": "2026-10-15",
-     "exit_price": 24.8,
-     "exit_reason": "stop",
-     "net_pnl": -4342.0,
-     "r_multiple": -1.16,
-     "name": "金橋"
-    },
     {
      "symbol": "3653",
      "entry_time": "2026-10-02",
@@ -1540,6 +1513,17 @@
      "net_pnl": 7578.0,
      "r_multiple": 2.48,
      "name": "中華資安"
+    },
+    {
+     "symbol": "2471",
+     "entry_time": "2026-12-23",
+     "entry_price": 101.5,
+     "exit_time": "2026-12-28",
+     "exit_price": 90.4,
+     "exit_reason": "stop",
+     "net_pnl": -3288.0,
+     "r_multiple": -1.05,
+     "name": "資通"
     }
    ]
   },
@@ -1552,12 +1536,12 @@
     "avg_loss": -28924.0,
     "profit_factor": 1.46,
     "total_pnl": 8522780.0,
-    "total_return_pct": 540.38,
+    "total_return_pct": 531.48,
     "max_drawdown_pct": 60.71,
     "avg_hold_bars": 28.4,
     "costs_total": 1369534.0,
     "open_positions": 10,
-    "open_unrealized": 2293624.0
+    "open_unrealized": 2115613.0
    },
    "open_positions": [
     {
@@ -1565,24 +1549,24 @@
      "strategy": "TURTLE",
      "entry_date": "2026-09-16",
      "entry_price": 144.0,
-     "last": 170.0,
+     "last": 169.0,
      "shares": 19319,
      "units": 1,
-     "unrealized": 502294.0,
+     "unrealized": 482975.0,
      "name": "中華電",
-     "pct": 18.06
+     "pct": 17.36
     },
     {
      "code": "2466",
      "strategy": "TURTLE",
      "entry_date": "2026-10-28",
      "entry_price": 307.0,
-     "last": 365.0,
+     "last": 388.5,
      "shares": 1127,
      "units": 1,
-     "unrealized": 65366.0,
+     "unrealized": 91850.0,
      "name": "冠西電",
-     "pct": 18.89
+     "pct": 26.55
     },
     {
      "code": "6199",
@@ -1613,48 +1597,48 @@
      "strategy": "TURTLE",
      "entry_date": "2026-11-26",
      "entry_price": 291.0,
-     "last": 688.0,
+     "last": 643.0,
      "shares": 3001,
      "units": 1,
-     "unrealized": 1191397.0,
+     "unrealized": 1056352.0,
      "name": "中華資安",
-     "pct": 136.43
+     "pct": 120.96
     },
     {
      "code": "2597",
      "strategy": "TURTLE",
      "entry_date": "2026-11-26",
      "entry_price": 194.5,
-     "last": 202.0,
+     "last": 199.0,
      "shares": 4270,
      "units": 1,
-     "unrealized": 32025.0,
+     "unrealized": 19215.0,
      "name": "潤弘",
-     "pct": 3.86
+     "pct": 2.31
     },
     {
      "code": "1477",
      "strategy": "TURTLE",
      "entry_date": "2026-11-27",
      "entry_price": 233.5,
-     "last": 292.0,
+     "last": 289.0,
      "shares": 3719,
      "units": 1,
-     "unrealized": 217562.0,
+     "unrealized": 206404.0,
      "name": "聚陽",
-     "pct": 25.05
+     "pct": 23.77
     },
     {
      "code": "6782",
      "strategy": "TURTLE",
      "entry_date": "2026-11-27",
      "entry_price": 320.16,
-     "last": 359.0,
+     "last": 349.5,
      "shares": 2754,
      "units": 2,
-     "unrealized": 106965.0,
+     "unrealized": 80802.0,
      "name": "視陽",
-     "pct": 12.13
+     "pct": 9.16
     },
     {
      "code": "4174",
@@ -1683,11 +1667,21 @@
    ],
    "today_signals": [
     {
-     "code": "7765",
-     "name": "中華資安",
+     "code": "2379",
+     "name": "瑞昱",
      "strategy": "TURTLE",
-     "entry_ref": 688.0,
-     "stop_ref": 594.0,
+     "entry_ref": 890.0,
+     "stop_ref": 797.0,
+     "targets": [],
+     "score": 100.0,
+     "res_count": 1
+    },
+    {
+     "code": "3036",
+     "name": "文曄",
+     "strategy": "TURTLE",
+     "entry_ref": 224.0,
+     "stop_ref": 206.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
@@ -1696,58 +1690,38 @@
      "code": "5388",
      "name": "中磊",
      "strategy": "TURTLE",
-     "entry_ref": 109.5,
-     "stop_ref": 101.5,
+     "entry_ref": 112.5,
+     "stop_ref": 103.5,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "2548",
-     "name": "華固",
+     "code": "4540",
+     "name": "全球傳動",
      "strategy": "TURTLE",
-     "entry_ref": 117.5,
-     "stop_ref": 110.5,
+     "entry_ref": 71.9,
+     "stop_ref": 62.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "6214",
-     "name": "精誠",
+     "code": "1229",
+     "name": "聯華",
      "strategy": "TURTLE",
-     "entry_ref": 235.5,
-     "stop_ref": 215.0,
+     "entry_ref": 42.8,
+     "stop_ref": 41.05,
      "targets": [],
      "score": 100.0,
-     "res_count": 1
-    },
-    {
-     "code": "2254",
-     "name": "巨鎧精密-創",
-     "strategy": "TURTLE",
-     "entry_ref": 141.0,
-     "stop_ref": 137.0,
-     "targets": [],
-     "score": 100.0,
-     "res_count": 1
-    },
-    {
-     "code": "2382",
-     "name": "廣達",
-     "strategy": "TURTLE",
-     "entry_ref": 296.0,
-     "stop_ref": 279.0,
-     "targets": [],
-     "score": 80.0,
      "res_count": 1
     },
     {
      "code": "2316",
      "name": "楠梓電",
      "strategy": "TURTLE",
-     "entry_ref": 157.0,
-     "stop_ref": 133.5,
+     "entry_ref": 157.5,
+     "stop_ref": 134.0,
      "targets": [],
      "score": 80.0,
      "res_count": 1
@@ -1756,8 +1730,8 @@
      "code": "2851",
      "name": "中再保",
      "strategy": "TURTLE",
-     "entry_ref": 46.1,
-     "stop_ref": 42.55,
+     "entry_ref": 50.7,
+     "stop_ref": 46.8,
      "targets": [],
      "score": 80.0,
      "res_count": 1
@@ -2428,32 +2402,44 @@
   },
   "RESONANCE_W3": {
    "metrics": {
-    "trades": 942,
-    "win_rate": 31.1,
-    "avg_r": 0.64,
-    "avg_win": 133179.0,
-    "avg_loss": -41408.0,
-    "profit_factor": 1.45,
-    "total_pnl": 12147741.0,
-    "total_return_pct": 933.59,
-    "max_drawdown_pct": 67.94,
-    "avg_hold_bars": 22.4,
-    "costs_total": 2104606.0,
-    "open_positions": 9,
-    "open_unrealized": 6536202.0
+    "trades": 983,
+    "win_rate": 29.8,
+    "avg_r": 0.56,
+    "avg_win": 130649.0,
+    "avg_loss": -43168.0,
+    "profit_factor": 1.29,
+    "total_pnl": 8494419.0,
+    "total_return_pct": 651.43,
+    "max_drawdown_pct": 69.87,
+    "avg_hold_bars": 21.8,
+    "costs_total": 2276233.0,
+    "open_positions": 10,
+    "open_unrealized": 4543040.0
    },
    "open_positions": [
+    {
+     "code": "2466",
+     "strategy": "JINHYUNG+TURTLE",
+     "entry_date": "2026-10-23",
+     "entry_price": 265.96,
+     "last": 388.5,
+     "shares": 3532,
+     "units": 2,
+     "unrealized": 432794.0,
+     "name": "冠西電",
+     "pct": 46.07
+    },
     {
      "code": "2468",
      "strategy": "JINHYUNG+TURTLE",
      "entry_date": "2026-11-03",
-     "entry_price": 61.9,
-     "last": 66.4,
-     "shares": 7441,
-     "units": 1,
-     "unrealized": 33485.0,
+     "entry_price": 64.9,
+     "last": 59.8,
+     "shares": 21556,
+     "units": 4,
+     "unrealized": -109936.0,
      "name": "華經",
-     "pct": 7.27
+     "pct": -7.86
     },
     {
      "code": "6148",
@@ -2461,9 +2447,9 @@
      "entry_date": "2026-11-11",
      "entry_price": 49.95,
      "last": 43.75,
-     "shares": 8265,
+     "shares": 6081,
      "units": 1,
-     "unrealized": -51243.0,
+     "unrealized": -37702.0,
      "name": "驊宏資",
      "pct": -12.41
     },
@@ -2471,49 +2457,49 @@
      "code": "7765",
      "strategy": "JINHYUNG+TURTLE",
      "entry_date": "2026-11-26",
-     "entry_price": 305.83,
-     "last": 688.0,
-     "shares": 15464,
+     "entry_price": 305.84,
+     "last": 643.0,
+     "shares": 11472,
      "units": 4,
-     "unrealized": 5909800.0,
+     "unrealized": 3867957.0,
      "name": "中華資安",
-     "pct": 124.96
+     "pct": 110.24
     },
     {
      "code": "6782",
      "strategy": "JINHYUNG+TURTLE",
      "entry_date": "2026-11-27",
-     "entry_price": 324.65,
-     "last": 359.0,
-     "shares": 5295,
-     "units": 3,
-     "unrealized": 181866.0,
+     "entry_price": 320.16,
+     "last": 349.5,
+     "shares": 2602,
+     "units": 2,
+     "unrealized": 76343.0,
      "name": "視陽",
-     "pct": 10.58
+     "pct": 9.16
     },
     {
      "code": "8415",
      "strategy": "JINHYUNG+TURTLE",
      "entry_date": "2026-12-02",
-     "entry_price": 47.13,
+     "entry_price": 46.56,
      "last": 52.2,
-     "shares": 63748,
-     "units": 4,
-     "unrealized": 323043.0,
+     "shares": 36936,
+     "units": 3,
+     "unrealized": 208196.0,
      "name": "大國鋼",
-     "pct": 10.76
+     "pct": 12.11
     },
     {
      "code": "6140",
      "strategy": "JINHYUNG+TURTLE",
      "entry_date": "2026-12-03",
-     "entry_price": 40.83,
+     "entry_price": 39.05,
      "last": 34.85,
-     "shares": 28617,
-     "units": 3,
-     "unrealized": -171225.0,
+     "shares": 7289,
+     "units": 1,
+     "unrealized": -30614.0,
      "name": "訊達",
-     "pct": -14.65
+     "pct": -10.76
     },
     {
      "code": "6150",
@@ -2521,9 +2507,9 @@
      "entry_date": "2026-12-09",
      "entry_price": 80.4,
      "last": 85.0,
-     "shares": 10625,
+     "shares": 8064,
      "units": 1,
-     "unrealized": 48875.0,
+     "unrealized": 37094.0,
      "name": "撼訊",
      "pct": 5.72
     },
@@ -2531,48 +2517,48 @@
      "code": "4174",
      "strategy": "JINHYUNG+TURTLE",
      "entry_date": "2026-12-10",
-     "entry_price": 97.05,
+     "entry_price": 93.1,
      "last": 114.5,
-     "shares": 13560,
-     "units": 3,
-     "unrealized": 236622.0,
+     "shares": 3467,
+     "units": 1,
+     "unrealized": 74194.0,
      "name": "浩鼎",
-     "pct": 17.98
+     "pct": 22.99
     },
     {
-     "code": "7767",
-     "strategy": "JINHYUNG+TURTLE",
-     "entry_date": "2026-12-16",
-     "entry_price": 87.6,
-     "last": 92.9,
-     "shares": 4713,
+     "code": "2359",
+     "strategy": "RANDOM+TURTLE",
+     "entry_date": "2026-12-21",
+     "entry_price": 116.5,
+     "last": 122.5,
+     "shares": 4119,
      "units": 1,
-     "unrealized": 24979.0,
-     "name": "仁大資訊",
-     "pct": 6.05
+     "unrealized": 24714.0,
+     "name": "所羅門",
+     "pct": 5.15
     }
    ],
    "today_signals": [
     {
-     "code": "2049",
-     "name": "上銀",
-     "strategy": "JINHYUNG+TURTLE",
-     "entry_ref": 394.5,
-     "stop_ref": 362.5,
+     "code": "7765",
+     "name": "中華資安",
+     "strategy": "RANDOM+TURTLE",
+     "entry_ref": 643.0,
+     "stop_ref": 535.86,
      "targets": [
-      458.5
+      857.29
      ],
      "score": 100.0,
      "res_count": 2
     },
     {
-     "code": "1597",
-     "name": "直得",
+     "code": "2316",
+     "name": "楠梓電",
      "strategy": "SNR+TURTLE",
-     "entry_ref": 124.0,
-     "stop_ref": 113.5,
+     "entry_ref": 157.5,
+     "stop_ref": 147.5,
      "targets": [
-      149.0
+      179.0
      ],
      "score": 100.0,
      "res_count": 2
@@ -2580,169 +2566,48 @@
    ],
    "recent_closed": [
     {
-     "symbol": "1711",
-     "entry_time": "2026-03-24",
-     "entry_price": 40.95,
-     "exit_time": "2026-04-20",
-     "exit_price": 52.5,
-     "exit_reason": "target",
-     "net_pnl": 84019.0,
-     "r_multiple": 1.28,
-     "name": "永光"
-    },
-    {
-     "symbol": "3036",
-     "entry_time": "2026-03-05",
-     "entry_price": 201.08,
-     "exit_time": "2026-04-23",
-     "exit_price": 199.79,
-     "exit_reason": "trail",
-     "net_pnl": -15568.0,
-     "r_multiple": -0.28,
-     "name": "文曄"
-    },
-    {
-     "symbol": "2313",
-     "entry_time": "2026-01-14",
-     "entry_price": 135.16,
-     "exit_time": "2026-04-24",
-     "exit_price": 211.88,
-     "exit_reason": "trail",
-     "net_pnl": 255413.0,
-     "r_multiple": 4.69,
-     "name": "華通"
-    },
-    {
-     "symbol": "6187",
-     "entry_time": "2026-04-21",
-     "entry_price": 1328.18,
-     "exit_time": "2026-04-27",
-     "exit_price": 1040.0,
-     "exit_reason": "stop",
-     "net_pnl": -83304.0,
-     "r_multiple": -1.04,
-     "name": "萬潤"
-    },
-    {
-     "symbol": "3293",
-     "entry_time": "2026-04-01",
-     "entry_price": 738.81,
-     "exit_time": "2026-05-04",
-     "exit_price": 707.26,
-     "exit_reason": "time",
-     "net_pnl": -59489.0,
-     "r_multiple": -0.97,
-     "name": "鈊象"
-    },
-    {
-     "symbol": "3665",
-     "entry_time": "2026-04-24",
-     "entry_price": 2819.17,
-     "exit_time": "2026-05-14",
-     "exit_price": 2225.46,
-     "exit_reason": "stop",
-     "net_pnl": -281791.0,
-     "r_multiple": -3.6,
-     "name": "貿聯-KY"
-    },
-    {
-     "symbol": "8046",
-     "entry_time": "2026-04-28",
-     "entry_price": 936.04,
-     "exit_time": "2026-05-15",
-     "exit_price": 800.0,
-     "exit_reason": "stop",
-     "net_pnl": -78496.0,
-     "r_multiple": -1.04,
-     "name": "南電"
-    },
-    {
-     "symbol": "3105",
-     "entry_time": "2026-03-30",
-     "entry_price": 379.47,
-     "exit_time": "2026-05-18",
-     "exit_price": 448.12,
-     "exit_reason": "trail",
-     "net_pnl": 176753.0,
-     "r_multiple": 2.69,
-     "name": "穩懋"
-    },
-    {
-     "symbol": "4958",
-     "entry_time": "2026-05-05",
-     "entry_price": 427.58,
-     "exit_time": "2026-05-18",
-     "exit_price": 377.42,
-     "exit_reason": "stop",
-     "net_pnl": -99596.0,
-     "r_multiple": -1.15,
-     "name": "臻鼎-KY"
-    },
-    {
-     "symbol": "8021",
-     "entry_time": "2025-08-05",
-     "entry_price": 69.62,
-     "exit_time": "2026-05-20",
-     "exit_price": 359.05,
-     "exit_reason": "trail",
-     "net_pnl": 1153675.0,
-     "r_multiple": 35.04,
-     "name": "尖點"
-    },
-    {
-     "symbol": "3006",
-     "entry_time": "2026-05-18",
-     "entry_price": 242.36,
-     "exit_time": "2026-05-20",
-     "exit_price": 218.5,
-     "exit_reason": "stop",
-     "net_pnl": -84615.0,
-     "r_multiple": -1.07,
-     "name": "晶豪科"
-    },
-    {
-     "symbol": "2344",
-     "entry_time": "2026-05-19",
-     "entry_price": 123.24,
-     "exit_time": "2026-05-20",
-     "exit_price": 114.0,
-     "exit_reason": "stop",
-     "net_pnl": -86839.0,
-     "r_multiple": -1.12,
-     "name": "華邦電"
-    },
-    {
      "symbol": "6683",
      "entry_time": "2026-02-03",
-     "entry_price": 711.99,
+     "entry_price": 697.91,
      "exit_time": "2026-06-08",
      "exit_price": 1482.44,
      "exit_reason": "trail",
-     "net_pnl": 1442670.0,
-     "r_multiple": 26.24,
+     "net_pnl": 518293.0,
+     "r_multiple": 13.36,
      "name": "雍智科技"
     },
     {
-     "symbol": "2379",
-     "entry_time": "2026-06-09",
-     "entry_price": 570.77,
-     "exit_time": "2026-06-10",
-     "exit_price": 630.0,
-     "exit_reason": "target",
-     "net_pnl": 223295.0,
-     "r_multiple": 2.71,
-     "name": "瑞昱"
+     "symbol": "3450",
+     "entry_time": "2026-06-02",
+     "entry_price": 564.88,
+     "exit_time": "2026-06-08",
+     "exit_price": 449.6,
+     "exit_reason": "stop",
+     "net_pnl": -173900.0,
+     "r_multiple": -2.53,
+     "name": "聯鈞"
     },
     {
-     "symbol": "2455",
-     "entry_time": "2026-05-21",
-     "entry_price": 407.73,
+     "symbol": "3498",
+     "entry_time": "2026-05-05",
+     "entry_price": 100.28,
      "exit_time": "2026-06-11",
-     "exit_price": 336.0,
+     "exit_price": 115.0,
+     "exit_reason": "trail",
+     "net_pnl": 121999.0,
+     "r_multiple": 2.07,
+     "name": "陽程"
+    },
+    {
+     "symbol": "6147",
+     "entry_time": "2026-05-27",
+     "entry_price": 269.15,
+     "exit_time": "2026-06-11",
+     "exit_price": 220.74,
      "exit_reason": "stop",
-     "net_pnl": -75653.0,
-     "r_multiple": -1.03,
-     "name": "全新"
+     "net_pnl": -72508.0,
+     "r_multiple": -1.04,
+     "name": "頎邦"
     },
     {
      "symbol": "2881",
@@ -2751,42 +2616,31 @@
      "exit_time": "2026-06-17",
      "exit_price": 131.5,
      "exit_reason": "target",
-     "net_pnl": 85734.0,
+     "net_pnl": 61027.0,
      "r_multiple": 1.03,
      "name": "富邦金"
     },
     {
-     "symbol": "4973",
-     "entry_time": "2026-06-11",
-     "entry_price": 195.11,
-     "exit_time": "2026-06-29",
-     "exit_price": 169.5,
+     "symbol": "1319",
+     "entry_time": "2026-06-09",
+     "entry_price": 93.45,
+     "exit_time": "2026-06-22",
+     "exit_price": 88.4,
      "exit_reason": "stop",
-     "net_pnl": -200168.0,
-     "r_multiple": -2.4,
-     "name": "廣穎"
+     "net_pnl": -74382.0,
+     "r_multiple": -1.2,
+     "name": "東陽"
     },
     {
-     "symbol": "3008",
-     "entry_time": "2026-06-18",
-     "entry_price": 5149.84,
-     "exit_time": "2026-06-29",
-     "exit_price": 4505.0,
-     "exit_reason": "stop",
-     "net_pnl": -222649.0,
-     "r_multiple": -2.37,
-     "name": "大立光"
-    },
-    {
-     "symbol": "5347",
-     "entry_time": "2026-06-30",
-     "entry_price": 211.99,
-     "exit_time": "2026-07-02",
-     "exit_price": 191.0,
-     "exit_reason": "stop",
-     "net_pnl": -99481.0,
-     "r_multiple": -1.07,
-     "name": "世界"
+     "symbol": "2059",
+     "entry_time": "2026-06-12",
+     "entry_price": 6975.41,
+     "exit_time": "2026-06-22",
+     "exit_price": 7240.0,
+     "exit_reason": "target",
+     "net_pnl": 13151.0,
+     "r_multiple": 0.22,
+     "name": "川湖"
     },
     {
      "symbol": "6451",
@@ -2795,86 +2649,64 @@
      "exit_time": "2026-07-07",
      "exit_price": 495.75,
      "exit_reason": "trail",
-     "net_pnl": 655972.0,
+     "net_pnl": 460917.0,
      "r_multiple": 10.63,
      "name": "訊芯-KY"
     },
     {
-     "symbol": "2493",
-     "entry_time": "2026-07-03",
-     "entry_price": 310.83,
-     "exit_time": "2026-07-07",
-     "exit_price": 272.4,
-     "exit_reason": "stop",
-     "net_pnl": -107124.0,
-     "r_multiple": -1.16,
-     "name": "揚博"
+     "symbol": "4931",
+     "entry_time": "2026-06-09",
+     "entry_price": 275.56,
+     "exit_time": "2026-07-08",
+     "exit_price": 271.5,
+     "exit_reason": "time",
+     "net_pnl": -5407.0,
+     "r_multiple": -0.09,
+     "name": "新盛力"
     },
     {
      "symbol": "2327",
-     "entry_time": "2026-05-19",
-     "entry_price": 511.41,
-     "exit_time": "2026-07-14",
-     "exit_price": 777.0,
-     "exit_reason": "trail",
-     "net_pnl": 1174214.0,
-     "r_multiple": 15.14,
+     "entry_time": "2026-06-18",
+     "entry_price": 1020.0,
+     "exit_time": "2026-07-13",
+     "exit_price": 828.8,
+     "exit_reason": "stop",
+     "net_pnl": -65024.0,
+     "r_multiple": -1.03,
      "name": "國巨*"
     },
     {
-     "symbol": "2492",
-     "entry_time": "2026-05-21",
-     "entry_price": 262.22,
+     "symbol": "6213",
+     "entry_time": "2026-07-09",
+     "entry_price": 395.5,
+     "exit_time": "2026-07-13",
+     "exit_price": 359.5,
+     "exit_reason": "stop",
+     "net_pnl": -64961.0,
+     "r_multiple": -1.06,
+     "name": "聯茂"
+    },
+    {
+     "symbol": "2454",
+     "entry_time": "2026-04-27",
+     "entry_price": 2539.75,
      "exit_time": "2026-07-14",
-     "exit_price": 389.5,
+     "exit_price": 3655.0,
      "exit_reason": "trail",
-     "net_pnl": 413561.0,
-     "r_multiple": 5.63,
-     "name": "華新科"
-    },
-    {
-     "symbol": "6139",
-     "entry_time": "2026-06-30",
-     "entry_price": 942.03,
-     "exit_time": "2026-07-14",
-     "exit_price": 818.0,
-     "exit_reason": "stop",
-     "net_pnl": -96760.0,
-     "r_multiple": -1.04,
-     "name": "亞翔"
-    },
-    {
-     "symbol": "8016",
-     "entry_time": "2026-07-08",
-     "entry_price": 355.89,
-     "exit_time": "2026-07-14",
-     "exit_price": 315.5,
-     "exit_reason": "stop",
-     "net_pnl": -348556.0,
-     "r_multiple": -4.12,
-     "name": "矽創"
+     "net_pnl": 949522.0,
+     "r_multiple": 18.29,
+     "name": "聯發科"
     },
     {
      "symbol": "3037",
-     "entry_time": "2025-12-09",
-     "entry_price": 221.55,
+     "entry_time": "2026-01-14",
+     "entry_price": 255.48,
      "exit_time": "2026-07-17",
      "exit_price": 793.0,
      "exit_reason": "trail",
-     "net_pnl": 1214825.0,
-     "r_multiple": 25.2,
+     "net_pnl": 885247.0,
+     "r_multiple": 25.47,
      "name": "欣興"
-    },
-    {
-     "symbol": "2337",
-     "entry_time": "2026-02-24",
-     "entry_price": 109.78,
-     "exit_time": "2026-07-17",
-     "exit_price": 124.5,
-     "exit_reason": "trail",
-     "net_pnl": 212627.0,
-     "r_multiple": 3.58,
-     "name": "旺宏"
     },
     {
      "symbol": "2330",
@@ -2883,52 +2715,52 @@
      "exit_time": "2026-07-17",
      "exit_price": 2270.74,
      "exit_reason": "trail",
-     "net_pnl": -1842.0,
+     "net_pnl": -1228.0,
      "r_multiple": -0.02,
      "name": "台積電"
     },
     {
-     "symbol": "3026",
-     "entry_time": "2026-05-21",
-     "entry_price": 425.75,
+     "symbol": "6182",
+     "entry_time": "2026-07-14",
+     "entry_price": 185.5,
      "exit_time": "2026-07-17",
-     "exit_price": 689.0,
-     "exit_reason": "trail",
-     "net_pnl": 209487.0,
-     "r_multiple": 2.85,
-     "name": "禾伸堂"
+     "exit_price": 150.0,
+     "exit_reason": "stop",
+     "net_pnl": -103130.0,
+     "r_multiple": -1.69,
+     "name": "合晶"
     },
     {
      "symbol": "6488",
-     "entry_time": "2026-07-15",
-     "entry_price": 1578.91,
+     "entry_time": "2026-07-14",
+     "entry_price": 1520.56,
      "exit_time": "2026-07-17",
      "exit_price": 1230.0,
      "exit_reason": "stop",
-     "net_pnl": -100467.0,
-     "r_multiple": -1.3,
+     "net_pnl": -177369.0,
+     "r_multiple": -2.9,
      "name": "環球晶"
     },
     {
-     "symbol": "3532",
-     "entry_time": "2026-07-15",
-     "entry_price": 536.0,
-     "exit_time": "2026-07-17",
-     "exit_price": 423.5,
-     "exit_reason": "stop",
-     "net_pnl": -89037.0,
-     "r_multiple": -1.15,
-     "name": "台勝科"
+     "symbol": "6903",
+     "entry_time": "2025-12-18",
+     "entry_price": 215.22,
+     "exit_time": "2026-07-20",
+     "exit_price": 343.5,
+     "exit_reason": "trail",
+     "net_pnl": 234777.0,
+     "r_multiple": 7.36,
+     "name": "巨漢"
     },
     {
      "symbol": "2303",
-     "entry_time": "2026-05-15",
-     "entry_price": 110.62,
+     "entry_time": "2026-05-07",
+     "entry_price": 95.86,
      "exit_time": "2026-07-20",
      "exit_price": 129.5,
      "exit_reason": "trail",
-     "net_pnl": 86790.0,
-     "r_multiple": 1.04,
+     "net_pnl": 127107.0,
+     "r_multiple": 2.1,
      "name": "聯電"
     },
     {
@@ -2938,7 +2770,7 @@
      "exit_time": "2026-07-20",
      "exit_price": 221.5,
      "exit_reason": "stop",
-     "net_pnl": -180420.0,
+     "net_pnl": -140369.0,
      "r_multiple": -2.32,
      "name": "中美晶"
     },
@@ -2949,7 +2781,7 @@
      "exit_time": "2026-07-21",
      "exit_price": 78.3,
      "exit_reason": "stop",
-     "net_pnl": -152135.0,
+     "net_pnl": -118672.0,
      "r_multiple": -2.09,
      "name": "千附"
     },
@@ -2960,20 +2792,9 @@
      "exit_time": "2026-07-23",
      "exit_price": 63.0,
      "exit_reason": "stop",
-     "net_pnl": -74523.0,
+     "net_pnl": -57823.0,
      "r_multiple": -1.04,
      "name": "漢翔"
-    },
-    {
-     "symbol": "1303",
-     "entry_time": "2026-07-15",
-     "entry_price": 221.6,
-     "exit_time": "2026-07-24",
-     "exit_price": 178.5,
-     "exit_reason": "stop",
-     "net_pnl": -177602.0,
-     "r_multiple": -2.28,
-     "name": "南亞"
     },
     {
      "symbol": "6505",
@@ -2982,9 +2803,20 @@
      "exit_time": "2026-07-27",
      "exit_price": 77.2,
      "exit_reason": "stop",
-     "net_pnl": -74931.0,
+     "net_pnl": -58143.0,
      "r_multiple": -1.05,
      "name": "台塑化"
+    },
+    {
+     "symbol": "1303",
+     "entry_time": "2026-06-23",
+     "entry_price": 163.57,
+     "exit_time": "2026-07-29",
+     "exit_price": 141.0,
+     "exit_reason": "trail",
+     "net_pnl": -271514.0,
+     "r_multiple": -4.18,
+     "name": "南亞"
     },
     {
      "symbol": "8039",
@@ -2993,42 +2825,196 @@
      "exit_time": "2026-07-29",
      "exit_price": 179.5,
      "exit_reason": "stop",
-     "net_pnl": -86611.0,
+     "net_pnl": -67208.0,
      "r_multiple": -1.21,
      "name": "台虹"
     },
     {
-     "symbol": "6414",
-     "entry_time": "2026-07-22",
-     "entry_price": 484.09,
-     "exit_time": "2026-07-30",
-     "exit_price": 409.5,
+     "symbol": "5876",
+     "entry_time": "2026-07-30",
+     "entry_price": 44.45,
+     "exit_time": "2026-08-06",
+     "exit_price": 43.25,
      "exit_reason": "stop",
-     "net_pnl": -362388.0,
-     "r_multiple": -5.06,
-     "name": "樺漢"
-    },
-    {
-     "symbol": "2425",
-     "entry_time": "2026-08-04",
-     "entry_price": 48.35,
-     "exit_time": "2026-08-12",
-     "exit_price": 41.55,
-     "exit_reason": "stop",
-     "net_pnl": -88170.0,
-     "r_multiple": -1.24,
-     "name": "承啟"
+     "net_pnl": -62675.0,
+     "r_multiple": -1.22,
+     "name": "上海商銀"
     },
     {
      "symbol": "6669",
-     "entry_time": "2026-08-04",
-     "entry_price": 1994.74,
-     "exit_time": "2026-10-15",
-     "exit_price": 1900.0,
-     "exit_reason": "trail",
-     "net_pnl": -30717.0,
-     "r_multiple": -0.43,
+     "entry_time": "2026-08-07",
+     "entry_price": 2068.5,
+     "exit_time": "2026-08-11",
+     "exit_price": 1985.0,
+     "exit_reason": "stop",
+     "net_pnl": -63744.0,
+     "r_multiple": -1.18,
      "name": "緯穎"
+    },
+    {
+     "symbol": "8050",
+     "entry_time": "2026-08-10",
+     "entry_price": 67.4,
+     "exit_time": "2026-08-12",
+     "exit_price": 60.1,
+     "exit_reason": "stop",
+     "net_pnl": -58529.0,
+     "r_multiple": -1.07,
+     "name": "廣積"
+    },
+    {
+     "symbol": "2377",
+     "entry_time": "2026-08-13",
+     "entry_price": 166.6,
+     "exit_time": "2026-08-17",
+     "exit_price": 148.0,
+     "exit_reason": "stop",
+     "net_pnl": -57681.0,
+     "r_multiple": -1.07,
+     "name": "微星"
+    },
+    {
+     "symbol": "2465",
+     "entry_time": "2026-08-13",
+     "entry_price": 99.2,
+     "exit_time": "2026-08-19",
+     "exit_price": 84.9,
+     "exit_reason": "stop",
+     "net_pnl": -56009.0,
+     "r_multiple": -1.04,
+     "name": "麗臺"
+    },
+    {
+     "symbol": "1590",
+     "entry_time": "2026-08-13",
+     "entry_price": 1595.0,
+     "exit_time": "2026-08-20",
+     "exit_price": 1410.0,
+     "exit_reason": "stop",
+     "net_pnl": -57540.0,
+     "r_multiple": -1.07,
+     "name": "亞德客-KY"
+    },
+    {
+     "symbol": "6187",
+     "entry_time": "2026-08-20",
+     "entry_price": 1325.0,
+     "exit_time": "2026-08-21",
+     "exit_price": 1165.0,
+     "exit_reason": "stop",
+     "net_pnl": -57803.0,
+     "r_multiple": -1.07,
+     "name": "萬潤"
+    },
+    {
+     "symbol": "3008",
+     "entry_time": "2026-08-24",
+     "entry_price": 5625.0,
+     "exit_time": "2026-08-27",
+     "exit_price": 6610.0,
+     "exit_reason": "target",
+     "net_pnl": 108837.0,
+     "r_multiple": 2.05,
+     "name": "大立光"
+    },
+    {
+     "symbol": "3008",
+     "entry_time": "2026-08-28",
+     "entry_price": 7010.0,
+     "exit_time": "2026-09-14",
+     "exit_price": 6190.0,
+     "exit_reason": "stop",
+     "net_pnl": -56090.0,
+     "r_multiple": -1.04,
+     "name": "大立光"
+    },
+    {
+     "symbol": "2059",
+     "entry_time": "2026-06-23",
+     "entry_price": 7686.91,
+     "exit_time": "2026-09-15",
+     "exit_price": 11710.0,
+     "exit_reason": "trail",
+     "net_pnl": 563935.0,
+     "r_multiple": 8.79,
+     "name": "川湖"
+    },
+    {
+     "symbol": "3702",
+     "entry_time": "2026-08-18",
+     "entry_price": 107.27,
+     "exit_time": "2026-09-15",
+     "exit_price": 106.5,
+     "exit_reason": "time",
+     "net_pnl": -4839.0,
+     "r_multiple": -0.09,
+     "name": "大聯大"
+    },
+    {
+     "symbol": "2887",
+     "entry_time": "2026-09-17",
+     "entry_price": 44.5,
+     "exit_time": "2026-09-29",
+     "exit_price": 41.85,
+     "exit_reason": "stop",
+     "net_pnl": -65057.0,
+     "r_multiple": -1.1,
+     "name": "台新新光金"
+    },
+    {
+     "symbol": "3441",
+     "entry_time": "2026-09-16",
+     "entry_price": 170.5,
+     "exit_time": "2026-10-01",
+     "exit_price": 201.0,
+     "exit_reason": "target",
+     "net_pnl": 101783.0,
+     "r_multiple": 1.74,
+     "name": "聯一光"
+    },
+    {
+     "symbol": "2305",
+     "entry_time": "2026-09-30",
+     "entry_price": 70.1,
+     "exit_time": "2026-10-02",
+     "exit_price": 59.6,
+     "exit_reason": "stop",
+     "net_pnl": -72571.0,
+     "r_multiple": -1.25,
+     "name": "全友"
+    },
+    {
+     "symbol": "2409",
+     "entry_time": "2026-10-05",
+     "entry_price": 41.6,
+     "exit_time": "2026-10-12",
+     "exit_price": 34.65,
+     "exit_reason": "stop",
+     "net_pnl": -72124.0,
+     "r_multiple": -1.25,
+     "name": "友達"
+    },
+    {
+     "symbol": "3017",
+     "entry_time": "2026-08-28",
+     "entry_price": 3365.0,
+     "exit_time": "2026-10-15",
+     "exit_price": 3080.0,
+     "exit_reason": "trail",
+     "net_pnl": -38668.0,
+     "r_multiple": -0.71,
+     "name": "奇鋐"
+    },
+    {
+     "symbol": "6668",
+     "entry_time": "2026-10-14",
+     "entry_price": 67.21,
+     "exit_time": "2026-10-22",
+     "exit_price": 53.5,
+     "exit_reason": "stop",
+     "net_pnl": -130962.0,
+     "r_multiple": -2.2,
+     "name": "中揚光"
     },
     {
      "symbol": "3605",
@@ -3037,20 +3023,31 @@
      "exit_time": "2026-10-27",
      "exit_price": 155.5,
      "exit_reason": "trail",
-     "net_pnl": 102431.0,
+     "net_pnl": 80532.0,
      "r_multiple": 1.49,
      "name": "宏致"
     },
     {
-     "symbol": "3406",
-     "entry_time": "2026-10-16",
-     "entry_price": 1125.0,
-     "exit_time": "2026-11-03",
-     "exit_price": 986.0,
+     "symbol": "6426",
+     "entry_time": "2026-09-17",
+     "entry_price": 370.45,
+     "exit_time": "2026-10-30",
+     "exit_price": 297.0,
+     "exit_reason": "trail",
+     "net_pnl": -174177.0,
+     "r_multiple": -2.94,
+     "name": "統新"
+    },
+    {
+     "symbol": "3441",
+     "entry_time": "2026-10-02",
+     "entry_price": 217.43,
+     "exit_time": "2026-10-30",
+     "exit_price": 175.5,
      "exit_reason": "stop",
-     "net_pnl": -86258.0,
-     "r_multiple": -1.04,
-     "name": "玉晶光"
+     "net_pnl": -214920.0,
+     "r_multiple": -3.72,
+     "name": "聯一光"
     },
     {
      "symbol": "2890",
@@ -3059,30 +3056,30 @@
      "exit_time": "2026-11-04",
      "exit_price": 43.1,
      "exit_reason": "trail",
-     "net_pnl": 138048.0,
+     "net_pnl": 97985.0,
      "r_multiple": 1.63,
      "name": "永豐金"
     },
     {
      "symbol": "2603",
-     "entry_time": "2026-11-05",
-     "entry_price": 270.0,
+     "entry_time": "2026-11-02",
+     "entry_price": 271.5,
      "exit_time": "2026-11-06",
      "exit_price": 239.5,
      "exit_reason": "stop",
-     "net_pnl": -223541.0,
-     "r_multiple": -2.75,
+     "net_pnl": -125394.0,
+     "r_multiple": -2.07,
      "name": "長榮"
     },
     {
      "symbol": "2465",
-     "entry_time": "2026-11-05",
-     "entry_price": 125.0,
-     "exit_time": "2026-11-06",
-     "exit_price": 107.5,
-     "exit_reason": "stop",
-     "net_pnl": -117084.0,
-     "r_multiple": -1.44,
+     "entry_time": "2026-11-03",
+     "entry_price": 119.5,
+     "exit_time": "2026-11-10",
+     "exit_price": 135.5,
+     "exit_reason": "target",
+     "net_pnl": 47587.0,
+     "r_multiple": 0.79,
      "name": "麗臺"
     },
     {
@@ -3092,7 +3089,7 @@
      "exit_time": "2026-11-11",
      "exit_price": 226.0,
      "exit_reason": "stop",
-     "net_pnl": -83946.0,
+     "net_pnl": -60049.0,
      "r_multiple": -1.07,
      "name": "泰合"
     },
@@ -3103,19 +3100,19 @@
      "exit_time": "2026-11-17",
      "exit_price": 31.15,
      "exit_reason": "stop",
-     "net_pnl": -83617.0,
+     "net_pnl": -62182.0,
      "r_multiple": -1.04,
      "name": "旺玖"
     },
     {
      "symbol": "2884",
      "entry_time": "2026-07-21",
-     "entry_price": 36.12,
+     "entry_price": 35.9,
      "exit_time": "2026-11-18",
      "exit_price": 42.1,
      "exit_reason": "trail",
-     "net_pnl": 514807.0,
-     "r_multiple": 7.23,
+     "net_pnl": 205320.0,
+     "r_multiple": 3.75,
      "name": "玉山金"
     },
     {
@@ -3125,7 +3122,7 @@
      "exit_time": "2026-11-20",
      "exit_price": 37.55,
      "exit_reason": "trail",
-     "net_pnl": 263828.0,
+     "net_pnl": 204724.0,
      "r_multiple": 3.68,
      "name": "第一金"
     },
@@ -3136,7 +3133,7 @@
      "exit_time": "2026-11-20",
      "exit_price": 46.09,
      "exit_reason": "stop",
-     "net_pnl": -115608.0,
+     "net_pnl": -87705.0,
      "r_multiple": -1.45,
      "name": "競國"
     },
@@ -3147,7 +3144,7 @@
      "exit_time": "2026-11-20",
      "exit_price": 52.6,
      "exit_reason": "stop",
-     "net_pnl": -80575.0,
+     "net_pnl": -61580.0,
      "r_multiple": -1.07,
      "name": "中鼎"
     },
@@ -3158,19 +3155,19 @@
      "exit_time": "2026-11-23",
      "exit_price": 44.85,
      "exit_reason": "trail",
-     "net_pnl": 361830.0,
+     "net_pnl": 282243.0,
      "r_multiple": 4.97,
      "name": "華南金"
     },
     {
      "symbol": "2886",
      "entry_time": "2026-07-21",
-     "entry_price": 46.85,
+     "entry_price": 46.52,
      "exit_time": "2026-11-23",
      "exit_price": 49.9,
      "exit_reason": "trail",
-     "net_pnl": 159385.0,
-     "r_multiple": 2.24,
+     "net_pnl": 68412.0,
+     "r_multiple": 1.25,
      "name": "兆豐金"
     },
     {
@@ -3180,7 +3177,7 @@
      "exit_time": "2026-12-03",
      "exit_price": 66.2,
      "exit_reason": "target",
-     "net_pnl": 111478.0,
+     "net_pnl": 82145.0,
      "r_multiple": 1.56,
      "name": "凌群"
     },
@@ -3191,7 +3188,7 @@
      "exit_time": "2026-12-04",
      "exit_price": 45.0,
      "exit_reason": "stop",
-     "net_pnl": -76570.0,
+     "net_pnl": -58126.0,
      "r_multiple": -1.06,
      "name": "長榮航"
     },
@@ -3202,7 +3199,7 @@
      "exit_time": "2026-12-08",
      "exit_price": 180.5,
      "exit_reason": "time",
-     "net_pnl": 98081.0,
+     "net_pnl": 71071.0,
      "r_multiple": 1.24,
      "name": "天品"
     },
@@ -3213,31 +3210,20 @@
      "exit_time": "2026-12-09",
      "exit_price": 65.0,
      "exit_reason": "stop",
-     "net_pnl": -80609.0,
+     "net_pnl": -62217.0,
      "r_multiple": -1.04,
      "name": "敬鵬"
     },
     {
-     "symbol": "6870",
-     "entry_time": "2026-12-08",
-     "entry_price": 166.25,
-     "exit_time": "2026-12-11",
-     "exit_price": 146.0,
-     "exit_reason": "stop",
-     "net_pnl": -82709.0,
-     "r_multiple": -1.06,
-     "name": ""
-    },
-    {
-     "symbol": "9933",
-     "entry_time": "2026-12-04",
-     "entry_price": 61.6,
-     "exit_time": "2026-12-14",
-     "exit_price": 54.3,
-     "exit_reason": "stop",
-     "net_pnl": -81760.0,
-     "r_multiple": -1.05,
-     "name": "中鼎"
+     "symbol": "6416",
+     "entry_time": "2026-12-10",
+     "entry_price": 124.0,
+     "exit_time": "2026-12-18",
+     "exit_price": 162.9,
+     "exit_reason": "target",
+     "net_pnl": 109231.0,
+     "r_multiple": 1.8,
+     "name": "瑞祺電通"
     }
    ]
   },
@@ -3250,12 +3236,12 @@
     "avg_loss": -4437.0,
     "profit_factor": 0.64,
     "total_pnl": -1756849.0,
-    "total_return_pct": -87.76,
+    "total_return_pct": -87.78,
     "max_drawdown_pct": 88.97,
     "avg_hold_bars": 3.3,
     "costs_total": 869656.0,
     "open_positions": 3,
-    "open_unrealized": 1637.0
+    "open_unrealized": 1263.0
    },
    "open_positions": [
     {
@@ -3287,12 +3273,12 @@
      "strategy": "VWAP",
      "entry_date": "2026-12-21",
      "entry_price": 222.5,
-     "last": 225.0,
+     "last": 223.0,
      "shares": 187,
      "units": 1,
-     "unrealized": 468.0,
+     "unrealized": 94.0,
      "name": "鴻海",
-     "pct": 1.12
+     "pct": 0.22
     }
    ],
    "today_signals": [],

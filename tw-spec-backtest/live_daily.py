@@ -15,8 +15,13 @@ from urllib.request import Request, urlopen
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import config, data, engine, signals, minute_strategies
+import engine
+import minute_strategies
+import signals
 from run_backtest import build_resonance
+
+import config
+import data
 
 DB = os.path.join(HERE, 'yf_market.db')
 OUT_JSON = os.path.join(HERE, 'reports', 'live_state.json')
@@ -243,7 +248,7 @@ th,td{{padding:7px 8px;border-bottom:1px solid #e5e7eb;text-align:left}}th{{back
 <div class="sub">權益 {config.CAPITAL*(1+ret/100):,.0f} · 交易 {m['trades']} 筆 · 勝率 {m['win_rate']}% · 平均R {m['avg_r']}</div>
 <div>持倉 {m['open_positions']} 檔 · 最大回撤 {m['max_drawdown_pct']}% · PF {m['profit_factor']}</div>
 <div>未實現 {m['open_unrealized']:+,.0f} 元</div></div>''')
-    html.append('</div><h2 style="margin:22px 0 0;font-size:1.05rem">今日新訊號（{latest} 收盤後，次一交易日開盤模擬進場）</h2>')
+    html.append(f'</div><h2 style="margin:22px 0 0;font-size:1.05rem">今日新訊號（{latest} 收盤後，次一交易日開盤模擬進場）</h2>')
     html.append('<table><tr><th>策略</th><th>標的</th><th>訊號策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th></tr>')
     for name in ('SNR', 'JINHYUNG', 'TURTLE', 'RESONANCE_W3', 'VWAP', 'SNR_B'):
         for s in out['books'][name]['today_signals']:

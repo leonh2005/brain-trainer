@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """個別策略明細頁（由 live_daily.py 呼叫）：目前持倉、今日訊號、最近出場（含中文名稱）。"""
 import html as H
-import config
 
+import config
 
 SORT_JS = """<script>
 document.querySelectorAll('table').forEach(tb => {
@@ -55,7 +55,7 @@ def write_detail_pages(out, labels):
                         f"<td>{p['units']}</td><td>{p['unrealized']:+,.0f}</td></tr>")
         if not b['open_positions']:
             rows.append('<tr><td colspan="9">目前無持倉</td></tr>')
-        rows.append('</table><h2>今日訊號（下一交易日開盤模擬進場）</h2><table><tr><th>代號</th><th>名稱</th><th>原始策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th></tr>')
+        rows.append(f'</table><h2>今日訊號（{out["latest_date"]} 收盤後，下一交易日開盤模擬進場）</h2><table><tr><th>代號</th><th>名稱</th><th>原始策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th></tr>')
         for s in b['today_signals']:
             tg = ','.join(str(x) for x in (s.get('targets') or [])) or '—'
             rows.append(f"<tr><td><b>{H.escape(str(s['code']))}</b></td><td>{H.escape(str(s.get('name','')))}</td>"
