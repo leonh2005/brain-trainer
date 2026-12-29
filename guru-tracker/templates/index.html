@@ -56,6 +56,18 @@
   .refresh-msg.ok { color: var(--green); }
   .refresh-msg.err { color: var(--red); }
   .refresh-msg.busy { color: var(--text-dim); }
+  .ret-title { font-size: 0.92rem; margin: 0.9rem 0 0.4rem; color: var(--text); }
+  .ret-wrap { overflow-x: auto; }
+  table.ret-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  table.ret-table th, table.ret-table td { padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  table.ret-table th { color: var(--text-dim); font-weight: 500; font-size: 0.72rem; }
+  table.ret-table td.num, table.ret-table th.num { text-align: right; font-family: var(--font-mono); }
+  table.ret-table th.sortable { cursor: pointer; user-select: none; }
+  table.ret-table th.sortable:hover, table.ret-table th.sortable.active { color: var(--text); }
+  table.ret-table td.name-col { font-weight: 600; }
+  .ret-up { color: var(--red); }
+  .ret-down { color: var(--green); }
+  .ret-nil { color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -78,6 +90,19 @@
 </div>
 
 <div id="grid" class="grid"><div class="empty">載入中...</div></div>
+
+<div class="position-card" id="returnsCard" style="margin-top:1.2rem">
+  <h2>年度損益與各季損益</h2>
+  <div class="position-note">
+    以各期持股權重加權的報酬率（<b>非大老真實損益</b>）。
+    13F 大老：每季報酬＝上一季申報持股（權重）→ 本季季末隱含均價的加權報酬；最新一季尚未申報時，以現價接續算「季末以來」（標示為當季）。年度＝該年各季複利，2024 年僅有 Q3～Q4（資料自 2024-Q2 建檔）。
+    木頭姐(ARK) 與 <b>Steven周</b> 為每日資料逐日複利；<b>Steven周自建檔日 2026-08-02 起算</b>，故僅有 2026 年度與 2026-Q3（自 8/2）～Q4。
+  </div>
+  <h3 class="ret-title">年度損益</h3>
+  <div class="ret-wrap"><table class="ret-table" id="annualTable"></table></div>
+  <h3 class="ret-title">各季損益</h3>
+  <div class="ret-wrap"><table class="ret-table" id="quarterTable"></table></div>
+</div>
 
 <script>
 // 每位人物固定一種底色，方便一眼區分卡片
@@ -159,6 +184,59 @@ async function load() {
   }).join('');
 
   if (POSITION_DATA) { drawCardSparklines(); drawArkSparkline(); }
+  loadReturns();
+}
+
+function retCell(v) {
+  if (v === null || v === undefined) return '<span class="ret-nil">—</span>';
+  const cls = v > 0 ? 'ret-up' : (v < 0 ? 'ret-down' : '');
+  return `<span class="${cls}">${v > 0 ? '+' : ''}${v.toFixed(2)}%</span>`;
+}
+
+let RETURNS_DATA = null;
+let annualSort = { key: null, dir: -1 };  // dir: -1 由大到小、1 由小到大
+
+function renderAnnualTable() {
+  const d = RETURNS_DATA;
+  const ann = document.getElementById('annualTable');
+  if (!d || !ann) return;
+  const rows = [...(d.rows || [])];
+  if (annualSort.key) {
+    const k = annualSort.key;
+    rows.sort((a, b) => {
+      const av = a.annual[k], bv = b.annual[k];
+      const an = (av === null || av === undefined), bn = (bv === null || bv === undefined);
+      if (an && bn) return 0;
+      if (an) return 1;   // 沒資料的排最後
+      if (bn) return -1;
+      return (av - bv) * annualSort.dir;
+    });
+  }
+  const arrow = k => (annualSort.key === k ? (annualSort.dir < 0 ? ' ▼' : ' ▲') : '');
+  ann.innerHTML = `<thead><tr><th>大老</th>${d.years.map(y => `<th class="num sortable${annualSort.key === y ? ' active' : ''}" data-year="${y}" onclick="sortAnnual('${y}')" title="點擊依 ${y} 年度損益排序">${y}${y === String(new Date().getFullYear()) ? ' YTD' : ''}${arrow(y)}</th>`).join('')}</tr></thead>`
+    + `<tbody>${rows.map(x => `<tr><td class="name-col">${x.name_zh}</td>${d.years.map(y => `<td class="num">${retCell(x.annual[y])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+
+function sortAnnual(year) {
+  if (annualSort.key === year) annualSort.dir = -annualSort.dir;
+  else { annualSort.key = year; annualSort.dir = -1; }
+  renderAnnualTable();
+}
+
+async function loadReturns() {
+  try {
+    const r = await fetch('/api/returns');
+    const d = await r.json();
+    if (!d.ok) return;
+    RETURNS_DATA = d;
+    const rows = d.rows || [];
+    const qtr = document.getElementById('quarterTable');
+    renderAnnualTable();
+    if (qtr) {
+      qtr.innerHTML = `<thead><tr><th>大老</th>${d.quarters.map(q => `<th class="num">${q}</th>`).join('')}</tr></thead>`
+        + `<tbody>${rows.map(x => `<tr><td class="name-col">${x.name_zh}</td>${d.quarters.map(q => `<td class="num">${retCell(x.quarterly[q])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    }
+  } catch (e) { /* fail-open */ }
 }
 
 function drawArkSparkline() {

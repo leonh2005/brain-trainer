@@ -364,6 +364,12 @@ def main():
             fetch_prices.update_prices(conn)
         except Exception as e:
             log.warning(f"現價更新失敗（不影響持股）：{e}")
+        # 每日型（Steven周）標的的日收盤價歷史（年度／各季損益計算用）
+        try:
+            import fetch_history
+            fetch_history.update_history(conn)
+        except Exception as e:
+            log.warning(f"歷史價格更新失敗（不影響持股）：{e}")
         log.info("本次 updater 執行完成")
     finally:
         conn.close()

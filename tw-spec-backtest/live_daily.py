@@ -39,48 +39,80 @@ STRATEGY_LABELS = {
 
 
 def update_recent_daily():
-    """yfinance 補最近 10 天（失敗不影響既有資料）。"""
+    """yfinance 補最近 10 天（失敗不影響既有資料）。
+
+    台股代碼有上市(.TW)與上櫃(.TWO)兩種後綴：先用 .TW 抓，沒抓到最新交易日的
+    （多半是上櫃股，Yahoo .TW 會回 no data）再用 .TWO 補抓一次。
+    """
     con = None
     try:
         import yfinance as yf
         con = sqlite3.connect(DB, timeout=60)
         codes = [r[0] for r in con.execute('SELECT DISTINCT code FROM daily_adj ORDER BY code')]
-        import pandas as pd
-        got = 0
-        latest_day_count = 0
+        counts = {'got': 0, 'latest': 0}
         failed_batches = 0
         today = time.strftime('%Y-%m-%d')
-        for i in range(0, len(codes), 40):
-            chunk = codes[i:i + 40]
-            for suf, cs in (('.TW', [c for c in chunk if c not in ('',)]),):
+
+        def fetch_batch(suffix, cs):
+            """下載一批、寫入 DB；回傳 (有資料代碼 set, 有最新交易日代碼 set)。"""
+            data_ok, latest_ok = set(), set()
+            try:
+                df = yf.download([c + suffix for c in cs], period='10d', auto_adjust=True,
+                                 progress=False, group_by='ticker', threads=True, timeout=30)
+            except Exception:
+                return data_ok, latest_ok
+            if df is None or not len(df):
+                return data_ok, latest_ok
+            for c in cs:
                 try:
-                    df = yf.download([c + suf for c in cs], period='10d', auto_adjust=True,
-                                     progress=False, group_by='ticker', threads=True, timeout=30)
+                    sub = df[c + suffix]
+                    rows = []
+                    for idx, r in sub.dropna(subset=['Close']).iterrows():
+                        if r['Close'] and r['Close'] > 0:
+                            rows.append((c, idx.strftime('%Y-%m-%d'), round(float(r['Open']), 4),
+                                         round(float(r['High']), 4), round(float(r['Low']), 4),
+                                         round(float(r['Close']), 4), float(r.get('Volume') or 0)))
+                    if rows:
+                        con.executemany('INSERT OR REPLACE INTO daily_adj VALUES (?,?,?,?,?,?,?)', rows)
+                        counts['got'] += 1
+                        data_ok.add(c)
+                        if max(row[1] for row in rows) >= today:
+                            counts['latest'] += 1
+                            latest_ok.add(c)
                 except Exception:
-                    failed_batches += 1
-                    continue
-                if df is None or not len(df):
-                    failed_batches += 1
-                    continue
-                for c in cs:
-                    try:
-                        sub = df[c + suf]
-                        rows = []
-                        for idx, r in sub.dropna(subset=['Close']).iterrows():
-                            if r['Close'] and r['Close'] > 0:
-                                rows.append((c, idx.strftime('%Y-%m-%d'), round(float(r['Open']), 4),
-                                             round(float(r['High']), 4), round(float(r['Low']), 4),
-                                             round(float(r['Close']), 4), float(r.get('Volume') or 0)))
-                        if rows:
-                            con.executemany('INSERT OR REPLACE INTO daily_adj VALUES (?,?,?,?,?,?,?)', rows)
-                            got += 1
-                            if max(row[1] for row in rows) >= today:
-                                latest_day_count += 1
-                    except Exception:
-                        pass
+                    pass
+            return data_ok, latest_ok
+
+        for i in range(0, len(codes), 40):
+            chunk = [c for c in codes[i:i + 40] if c]
+            data_ok, latest_ok = fetch_batch('.TW', chunk)
+            missing = [c for c in chunk if c not in latest_ok]
+            if missing:
+                fetch_batch('.TWO', missing)
             if i % 400 == 0:
                 con.commit()
         con.commit()
+        # 補漏：主批次仍被 Yahoo 限流（429）或後綴漏掉的代碼，逐檔退避重試
+        stale = [r[0] for r in con.execute(
+            'SELECT code, MAX(date) m FROM daily_adj GROUP BY code').fetchall()
+            if (r[1] or '') < today]
+        if stale:
+            try:
+                import catchup_stale_daily as _catchup
+            except Exception:
+                _catchup = None
+            if _catchup is not None:
+                print(f'retry stale codes: {len(stale)}', flush=True)
+                for c in stale:
+                    try:
+                        ok, _note = _catchup.fetch_one(yf, con, c, sleep_s=1.5)
+                        if ok:
+                            counts['latest'] += 1
+                    except Exception:
+                        pass
+                    time.sleep(1.5)
+                con.commit()
+        got, latest_day_count = counts['got'], counts['latest']
         result = {
             'status': 'complete' if latest_day_count == len(codes) and not failed_batches else 'partial',
             'codes_total': len(codes),

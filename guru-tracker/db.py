@@ -45,6 +45,12 @@ CREATE TABLE IF NOT EXISTS price_cache (
     price_date TEXT,
     updated_at TEXT
 );
+CREATE TABLE IF NOT EXISTS price_history (
+    ticker TEXT NOT NULL,
+    date   TEXT NOT NULL,
+    close  REAL NOT NULL,
+    PRIMARY KEY (ticker, date)
+);
 """
 
 
@@ -215,3 +221,28 @@ def get_price_map(conn: sqlite3.Connection) -> dict:
         }
         for r in rows
     }
+
+
+def upsert_price_history(conn: sqlite3.Connection, ticker: str, date: str, close: float) -> None:
+    """日收盤價歷史（年度／各季損益計算用）。"""
+    conn.execute(
+        "INSERT INTO price_history (ticker, date, close) VALUES (?, ?, ?) "
+        "ON CONFLICT(ticker, date) DO UPDATE SET close=excluded.close",
+        (ticker, date, close),
+    )
+
+
+def get_price_history_map(conn: sqlite3.Connection, tickers: list | None = None) -> dict:
+    """回傳 {ticker: {date: close}}；tickers 為 None 時取全部。"""
+    out: dict = {}
+    if tickers:
+        marks = ",".join("?" * len(tickers))
+        rows = conn.execute(
+            f"SELECT ticker, date, close FROM price_history WHERE ticker IN ({marks}) ORDER BY ticker, date",
+            list(tickers),
+        ).fetchall()
+    else:
+        rows = conn.execute("SELECT ticker, date, close FROM price_history ORDER BY ticker, date").fetchall()
+    for r in rows:
+        out.setdefault(r["ticker"], {})[r["date"]] = r["close"]
+    return out

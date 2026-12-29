@@ -365,6 +365,208 @@ def api_steven_zhou_entries():
         conn.close()
 
 
+# ── 年度損益／各季損益（加權報酬率）─────────────────────────────────
+
+def _compound_pct(vals):
+    """把一串 % 報酬複利成累積報酬（%）。"""
+    if not vals:
+        return None
+    v = 1.0
+    for x in vals:
+        v *= 1 + x / 100.0
+    return round((v - 1) * 100, 2)
+
+
+def _quarter_label(year: int, month: int) -> str:
+    return f"{year}-Q{(month - 1) // 3 + 1}"
+
+
+def _prev_quarter_label(year: int, month: int) -> str:
+    q = (month - 1) // 3 + 1
+    if q == 1:
+        return f"{year - 1}-Q4"
+    return f"{year}-Q{q - 1}"
+
+
+def _q_returns_13f(conn, holder, prices) -> dict:
+    """13F 大老的各季報酬：以上一期申報權重 ×（前期隱含均價→本期隱含均價）加權。
+
+    13F 沒有成本價，用「申報市值 ÷ 股數」當季末價格（與站上『季末以來』同一基準）。
+    只計入本期仍有申報（有價格）的持股，另附 coverage 表示加權覆蓋率。
+    """
+    hid = holder["id"]
+    periods = sorted(p for p in db.latest_periods(conn, hid, limit=80) if "-Q" in p)
+    snaps = {p: {r["ticker"]: r for r in db.get_snapshot(conn, hid, p)} for p in periods}
+    out = {}
+    for i in range(1, len(periods)):
+        prev_p, cur_p = periods[i - 1], periods[i]
+        prev_s, cur_s = snaps[prev_p], snaps[cur_p]
+        total_w = sum((r["weight_pct"] or 0) for r in prev_s.values())
+        acc = cov = 0.0
+        for tk, r0 in prev_s.items():
+            w = r0["weight_pct"] or 0
+            if w <= 0 or not r0["shares"]:
+                continue
+            p0 = r0["value_usd"] / r0["shares"]
+            r1 = cur_s.get(tk)
+            if not r1 or not r1["shares"]:
+                continue
+            p1 = r1["value_usd"] / r1["shares"]
+            if p0 > 0 and p1 > 0:
+                acc += w * (p1 / p0 - 1) * 100
+                cov += w
+        if cov > 0 and total_w > 0:
+            out[cur_p] = {"ret": round(acc / cov, 2), "coverage": round(cov / total_w * 100, 1),
+                          "from": prev_p}
+    return out
+
+
+def _daily_returns(conn, holder, price_hist) -> dict:
+    """每日型持有人（ARK／Steven周）的逐日報酬 {date: ret_pct}。
+
+    ARK：daily snapshot 有 shares/value → 隱含均價。
+    Steven周：只有每天權重 → 用 price_history（Yahoo 日收盤）算價格變動。
+    """
+    hid = holder["id"]
+    periods = sorted(db.latest_periods(conn, hid, limit=400))
+    out = {}
+    if not periods:
+        return out
+    if holder["type"] == "ark":
+        prev = {r["ticker"]: r for r in db.get_snapshot(conn, hid, periods[0])}
+        for p in periods[1:]:
+            cur = {r["ticker"]: r for r in db.get_snapshot(conn, hid, p)}
+            acc = cov = 0.0
+            for tk, r0 in prev.items():
+                w = r0["weight_pct"] or 0
+                if w <= 0 or not r0["shares"]:
+                    continue
+                r1 = cur.get(tk)
+                if not r1 or not r1["shares"]:
+                    continue
+                p0 = r0["value_usd"] / r0["shares"]
+                p1 = r1["value_usd"] / r1["shares"]
+                if p0 > 0 and p1 > 0:
+                    acc += w * (p1 / p0 - 1) * 100
+                    cov += w
+            if cov > 0:
+                out[p] = round(acc / cov, 4)
+            prev = cur
+        return out
+
+    # 虛擬每日（Steven周）
+    import bisect
+    sorted_dates = {tk: sorted(v) for tk, v in price_hist.items()}
+
+    def close_on_or_before(tk, day):
+        ds = sorted_dates.get(tk)
+        if not ds:
+            return None
+        i = bisect.bisect_right(ds, day) - 1
+        return price_hist[tk][ds[i]] if i >= 0 else None
+
+    prev = None
+    prev_day = None
+    for p in periods:
+        cur = {r["ticker"]: r for r in db.get_snapshot(conn, hid, p)}
+        if prev is not None:
+            acc = cov = 0.0
+            for tk, r0 in prev.items():
+                w = r0["weight_pct"] or 0
+                if w <= 0:
+                    continue
+                p0 = close_on_or_before(tk, prev_day)
+                p1 = close_on_or_before(tk, p)
+                if p0 and p1 and p0 > 0:
+                    acc += w * (p1 / p0 - 1) * 100
+                    cov += w
+            if cov > 0:
+                out[p] = round(acc / cov, 4)
+        prev, prev_day = cur, p
+    return out
+
+
+def _aggregate_daily(daily: dict) -> tuple:
+    """逐日報酬 → (各季報酬 dict, 年度報酬 dict)。"""
+    from collections import defaultdict
+    qmap, ymap = defaultdict(list), defaultdict(list)
+    for d, r in daily.items():
+        try:
+            y, m = int(d[:4]), int(d[5:7])
+        except (ValueError, IndexError):
+            continue
+        qmap[_quarter_label(y, m)].append(r)
+        ymap[str(y)].append(r)
+    quarters = {k: _compound_pct(v) for k, v in qmap.items()}
+    years = {k: _compound_pct(v) for k, v in ymap.items()}
+    return quarters, years
+
+
+def _returns_overview(conn) -> dict:
+    """所有持有人的年度損益／各季損益（加權報酬 %）。"""
+    prices = db.get_price_map(conn)
+    price_hist = None
+    today = date.today()
+    cur_q = _quarter_label(today.year, today.month)
+    prev_q = _prev_quarter_label(today.year, today.month)
+
+    rows = []
+    quarter_cols, year_cols = set(), set()
+    for h in db.list_holders(conn):
+        hid = h["id"]
+        annual, quarterly = {}, {}
+        if h["type"] == "13f":
+            qr = _q_returns_13f(conn, h, prices)
+            for p, v in qr.items():
+                quarterly[p] = v["ret"]
+            latest = db.latest_periods(conn, hid, limit=1)
+            latest_p = latest[0] if latest else None
+            if latest_p and "-Q" in latest_p:
+                # 最新申報季 = 上一季時，用現價接續算「本季以來」
+                snap = db.get_snapshot(conn, hid, latest_p)
+                ret = _returns_for_holder(conn, h, latest_p, snap, prices)
+                if latest_p == prev_q and ret["weighted_ret_pct"] is not None:
+                    quarterly[cur_q] = ret["weighted_ret_pct"]
+            from collections import defaultdict
+            by_year = defaultdict(list)
+            for qk, r in quarterly.items():
+                if r is not None:
+                    by_year[qk[:4]].append(r)
+            for yk, vals in by_year.items():
+                annual[yk] = _compound_pct(vals)
+        elif h["type"] == "ark" or hid == config.STEVEN_ZHOU_ID:
+            if price_hist is None:
+                price_hist = db.get_price_history_map(conn)
+            daily = _daily_returns(conn, h, price_hist)
+            quarterly, annual = _aggregate_daily(daily)
+
+        quarter_cols.update(quarterly.keys())
+        year_cols.update(annual.keys())
+        rows.append({
+            "id": hid, "name_zh": h["name_zh"], "type": h["type"],
+            "annual": {k: v for k, v in annual.items() if v is not None},
+            "quarterly": {k: v for k, v in quarterly.items() if v is not None},
+            "is_daily": h["type"] == "ark" or hid == config.STEVEN_ZHOU_ID,
+        })
+
+    return {
+        "ok": True,
+        "as_of": today.isoformat(),
+        "years": sorted(year_cols),
+        "quarters": sorted(quarter_cols),
+        "rows": rows,
+    }
+
+
+@app.get("/api/returns")
+def api_returns():
+    conn = db.get_conn()
+    try:
+        return jsonify(_returns_overview(conn))
+    finally:
+        conn.close()
+
+
 @app.route("/")
 def index():
     return render_template("index.html")
