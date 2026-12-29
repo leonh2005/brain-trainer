@@ -173,3 +173,6 @@ data/holiday_guard_state.json
 *.err
 *.out
 logs/*.txt
+
+# Obsidian vault 鏡像（sync_vault_mirror.py 產生的私人筆記副本，不進公開 repo）
+vault-mirror/
