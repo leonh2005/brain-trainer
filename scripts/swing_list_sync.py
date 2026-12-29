@@ -117,11 +117,11 @@ def sync_list(name, wanted, holding_id, fallback_id, target_id, current, on_drop
             skipped += 1  # 持倉不動，只記數
             continue
         if not list_ids:
-            call('POST', '/api/stocks/lists', {'code': code, 'list_id': target_id})
+            call('POST', '/api/stocks/lists', {'code': code, 'list_id': target_id, 'name': stock_name})
             current[code] = {target_id}
             added += 1
         elif target_id not in list_ids:
-            call('POST', '/api/stocks/lists', {'code': code, 'list_id': target_id})
+            call('POST', '/api/stocks/lists', {'code': code, 'list_id': target_id, 'name': stock_name})
             list_ids.add(target_id)
             moved_in += 1
     action = '移除本清單隸屬'

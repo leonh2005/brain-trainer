@@ -350,15 +350,25 @@ def api_add_membership():
     code = str(data.get("code", "")).strip().upper()
     list_id = data.get("list_id")
     set_primary = bool(data.get("primary", False))
+    req_name = str(data.get("name") or "").strip()
     conn = db.get_conn()
     try:
         valid = {l["id"] for l in db.list_lists(conn)}
         if not code or list_id not in valid:
             return jsonify({"ok": False, "error": "請輸入代碼與有效清單"}), 400
         row = conn.execute("SELECT name FROM stocks WHERE code = ?", (code,)).fetchone()
-        db.add_membership(conn, code, list_id, row["name"] if row else "", set_primary=set_primary)
+        name = req_name or (row["name"] if row else "")
+        if not name or name == code:
+            # 沒帶到股名（或舊資料只有代碼）時，用 FinMind 代碼表補中文名
+            try:
+                _code, resolved = updater.resolve_query(code)
+                if resolved:
+                    name = resolved
+            except Exception:
+                pass
+        db.add_membership(conn, code, list_id, name or code, set_primary=set_primary)
         primary = conn.execute("SELECT list_id FROM stocks WHERE code = ?", (code,)).fetchone()["list_id"]
-        return jsonify({"ok": True, "code": code, "list_id": primary, "added_list_id": list_id})
+        return jsonify({"ok": True, "code": code, "name": name or code, "list_id": primary, "added_list_id": list_id})
     finally:
         conn.close()
 

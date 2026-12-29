@@ -398,14 +398,15 @@ function renderCyq(c) {
 }
 
 
-function stockHtml(s, listName) {
+function stockHtml(s, listName, listId) {
   const chg = s.change_pct == null ? "" :
     `<span class="${cls(s.change_pct)}">${s.change_point == null ? "" : (s.change_point > 0 ? "+" : "") + s.change_point + " "}${s.change_pct > 0 ? "+" : ""}${s.change_pct}%</span>`;
   const price = s.close == null ? "—" : s.close.toLocaleString();
   const liveBadge = s._live ? (() => {
     const t = new Date(s._live.ts * 1000);
     const hhmm = `${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")}`;
-    return ` <span style="font-size:0.65rem;color:var(--text-dim)">${s._live.delayed ? "延遲" : "即時"} ${hhmm}</span>`;
+    const mmdd = `${String(t.getMonth() + 1).padStart(2,"0")}/${String(t.getDate()).padStart(2,"0")}`;
+    return ` <span style="font-size:0.65rem;color:var(--text-dim)">${s._live.delayed ? "延遲" : "即時"} ${mmdd} ${hhmm}</span>`;
   })() : "";
   const streakF = s.foreign_streak >= 2 ? `<span class="badge ${s.foreign_streak >= 3 ? "hot" : ""}">連${s.foreign_streak}買</span>` : "";
   const streakT = s.trust_streak >= 2 ? `<span class="badge ${s.trust_streak >= 3 ? "hot" : ""}">連${s.trust_streak}買</span>` : "";
@@ -479,19 +480,19 @@ function stockHtml(s, listName) {
     <div class="spark-group">
       <div class="spark-wrap">
         <div class="k">大戶% 週趨勢</div>
-        <div class="spark-box"><canvas id="spark-big-${s.code}"></canvas></div>
+        <div class="spark-box"><canvas id="spark-big-${listId}-${s.code}"></canvas></div>
       </div>
       <div class="spark-wrap">
         <div class="k">散戶% 週趨勢</div>
-        <div class="spark-box"><canvas id="spark-retail-${s.code}"></canvas></div>
+        <div class="spark-box"><canvas id="spark-retail-${listId}-${s.code}"></canvas></div>
       </div>
       <div class="spark-wrap">
         <div class="k">融資餘額 30日</div>
-        <div class="spark-box"><canvas id="spark-margin-${s.code}"></canvas></div>
+        <div class="spark-box"><canvas id="spark-margin-${listId}-${s.code}"></canvas></div>
       </div>
       <div class="spark-wrap">
         <div class="k">外資持股% 30日</div>
-        <div class="spark-box"><canvas id="spark-foreign-${s.code}"></canvas></div>
+        <div class="spark-box"><canvas id="spark-foreign-${listId}-${s.code}"></canvas></div>
       </div>
     </div>
     <div class="actions">
@@ -504,6 +505,8 @@ function stockHtml(s, listName) {
 function drawOneSpark(canvasId, series, color, unit) {
   const el = document.getElementById(canvasId);
   if (!el || !series || series.filter(p => p.v != null).length < 2) return;
+  const prevChart = Chart.getChart(el);
+  if (prevChart) prevChart.destroy();
   new Chart(el, {
     type: "line",
     data: {
@@ -518,13 +521,13 @@ function drawOneSpark(canvasId, series, color, unit) {
   });
 }
 
-function drawSpark(s) {
-  drawOneSpark(`spark-big-${s.code}`,
+function drawSpark(s, listId) {
+  drawOneSpark(`spark-big-${listId}-${s.code}`,
     (s.big400_series || []).map(p => ({date: p.date, v: p.pct})), "#3b82f6", "%");
-  drawOneSpark(`spark-retail-${s.code}`,
+  drawOneSpark(`spark-retail-${listId}-${s.code}`,
     (s.retail_series || []).map(p => ({date: p.date, v: p.pct})), "#ff4757", "%");
-  drawOneSpark(`spark-margin-${s.code}`, s.margin_series, "#ffaa00", "張");
-  drawOneSpark(`spark-foreign-${s.code}`, s.foreign_ratio_series, "#00d68f", "%");
+  drawOneSpark(`spark-margin-${listId}-${s.code}`, s.margin_series, "#ffaa00", "張");
+  drawOneSpark(`spark-foreign-${listId}-${s.code}`, s.foreign_ratio_series, "#00d68f", "%");
 }
 
 async function loadQuotes() {
@@ -620,10 +623,10 @@ function renderSections(data) {
         ${listIcon(l.name)} ${esc(label)}（${stocks.length}）${delBtn}
       </div>
       <div class="stock-list${collapsed ? " collapsed" : ""}" id="list-${l.id}">${
-        stocks.length ? stocks.map(s => stockHtml(s, l.name)).join("") : '<div class="empty">尚未加入任何股票</div>'
+        stocks.length ? stocks.map(s => stockHtml(s, l.name, l.id)).join("") : '<div class="empty">尚未加入任何股票</div>'
       }</div>`;
   }).join("");
-  data.lists.forEach(l => l.stocks.forEach(drawSpark));
+  data.lists.forEach(l => l.stocks.forEach(s => drawSpark(s, l.id)));
 }
 
 let lastUpdate = null;
