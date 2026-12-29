@@ -44,6 +44,38 @@ _PROXY_HOP_HEADERS = {
     'te', 'trailers', 'transfer-encoding', 'upgrade', 'content-encoding', 'content-length',
 }
 
+# 所有 /svc/ 代理的 HTML 卡片頁：統一在左上角放「回主控台」按鈕。
+# 原本右下角的舊按鈕（href=localhost:5950）也直接在代理層搬到左上角並改成相對路徑 "/"，
+# 這樣手機經 Tunnel 也點得到，且不必逐支服務改模板、重啟。
+_HOME_BTN_STYLE = (
+    "position:fixed;top:8px;left:8px;z-index:99999;background:#1f6feb;color:#fff;"
+    "padding:5px 11px;border-radius:999px;text-decoration:none;"
+    "font:600 12.5px -apple-system,'PingFang TC',sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.3)"
+)
+_HOME_PAD_STYLE = '<style id="cc-home-pad">body{padding-top:44px !important}</style>'
+_HOME_BTN_SNIPPET = _HOME_PAD_STYLE + f'<a id="cc-home-btn" href="/" style="{_HOME_BTN_STYLE}">🏠 回主控台</a>'
+_HOME_LINK_RE = re.compile(r'href="https?://(?:localhost|127\.0\.0\.1):5950/?"')
+_OLD_PILL_RE = re.compile(r'position\s*:\s*fixed\s*;\s*bottom\s*:\s*16px\s*;\s*right\s*:\s*16px')
+_HOME_LINK_TEXT_RE = re.compile(r'回指揮中心|回主控台')
+
+
+def _inject_home_nav(html: str) -> str:
+    """在 /svc/ 代理的 HTML 頁面左上角統一「回主控台」按鈕（舊右下角按鈕搬到左上角）。"""
+    html = _HOME_LINK_RE.sub('href="/"', html)
+    html = _OLD_PILL_RE.sub('position:fixed;top:8px;left:8px', html)
+    html = html.replace('← 回指揮中心', '🏠 回主控台')
+    if 'cc-home-pad' in html:
+        return html
+    if _HOME_LINK_TEXT_RE.search(html):
+        # 頁面本身已有回主控台／回指揮中心連結 → 只補上方 padding，避免被左上角按鈕蓋到
+        if '</head>' in html:
+            return html.replace('</head>', _HOME_PAD_STYLE + '</head>', 1)
+        return _HOME_PAD_STYLE + html
+    idx = html.rfind('</body>')
+    if idx == -1:
+        return html + _HOME_BTN_SNIPPET
+    return html[:idx] + _HOME_BTN_SNIPPET + html[idx:]
+
 app = FastAPI(title='command-center')
 templates = Jinja2Templates(directory='templates')
 
@@ -243,6 +275,18 @@ async def _proxy_to(port: int, path: str, request: Request) -> Response:
         if location.startswith('/') and not location.startswith(f'/svc/{port}'):
             location = f'/svc/{port}{location}'
         resp_headers['location'] = location
+
+    # HTML 頁面才需要整包讀進來塞「回主控台」按鈕；其他（JSON、SSE、檔案）照舊串流
+    ctype = (resp.headers.get('content-type') or '').lower()
+    if 'text/html' in ctype and resp.status_code == 200:
+        try:
+            raw = await resp.aread()
+        finally:
+            await resp.aclose()
+            await client.aclose()
+        body_html = _inject_home_nav(raw.decode('utf-8', 'replace'))
+        resp_headers['content-type'] = 'text/html; charset=utf-8'
+        return Response(content=body_html, status_code=resp.status_code, headers=resp_headers)
 
     async def _body_iterator():
         try:
