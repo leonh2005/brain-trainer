@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0050 回測</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0d1117; color:#e6edf3; font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif; font-size:14px; padding:52px 20px 48px; }
+  .wrap { max-width:1120px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:#8b949e; font-size:12.5px; margin-bottom:16px; line-height:1.6; }
+  .sub code { background:#161b22; border:1px solid #30363d; border-radius:4px; padding:0 4px; font-size:11.5px; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:flex-end; background:#161b22; border:1px solid #30363d; border-radius:10px; padding:12px 14px; margin-bottom:14px; }
+  .controls label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:#8b949e; }
+  .controls input, .controls select { background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:6px; padding:6px 8px; font:inherit; font-size:13px; }
+  .controls input[type=date] { width:136px; }
+  .controls input[type=number] { width:112px; }
+  #run { background:#1f6feb; color:#fff; border:none; border-radius:8px; padding:8px 16px; font:inherit; font-weight:700; cursor:pointer; }
+  #run:hover { background:#388bfd; }
+  .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:4px 0 14px; }
+  .metric { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:10px 12px; }
+  .metric .k { font-size:11.5px; color:#8b949e; }
+  .metric .v { font-size:19px; font-weight:800; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .up { color:#f85149; } .down { color:#3fb950; } .muted { color:#8b949e; }
+  .chartbox { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:10px 8px 4px; margin-bottom:14px; }
+  #chart { width:100%; height:320px; display:block; }
+  h2.sec { font-size:15px; margin:26px 0 8px; }
+  h2.sec .hint { font-size:12px; color:#8b949e; font-weight:400; margin-left:8px; }
+  .tbl-wrap { background:#161b22; border:1px solid #30363d; border-radius:10px; overflow:auto; max-height:340px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { position:sticky; top:0; background:#161b22; text-align:right; color:#8b949e; font-weight:600; padding:7px 10px; border-bottom:1px solid #30363d; white-space:nowrap; }
+  td { padding:6px 10px; border-bottom:1px solid #21262d; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  tr:last-child td { border-bottom:none; }
+  .err { color:#f85149; padding:8px 0; }
+  .foot { color:#6e7681; font-size:11.5px; margin-top:22px; line-height:1.7; }
+  @media (max-width:640px) { body { padding:48px 12px 32px; } .controls input[type=date] { width:124px; } }
+</style>
+</head>
+<body>
+<a href="/" style="position:fixed;top:8px;left:8px;z-index:99999;background:#1f6feb;color:#fff;padding:5px 11px;border-radius:999px;text-decoration:none;font:600 12.5px -apple-system,'PingFang TC',sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.3)">🏠 回主控台</a>
+<div class="wrap">
+  <h1>📈 0050 回測</h1>
+  <div class="sub">元大台灣50 · <span id="dbinfo">資料載入中…</span> · 以<strong>還原價</strong>計算（含 32 次除息＋2025-06-18 1 拆 4，含息再投資）· 來源 <code>backtest-0050/0050.db</code></div>
+
+  <div class="controls">
+    <label>策略
+      <select id="strategy">
+        <option value="buyhold">買進持有</option>
+        <option value="dca">定期定額</option>
+        <option value="ma">均線擇時（收盤 &gt; MA 持有，跌破空手）</option>
+      </select>
+    </label>
+    <label>開始 <input type="date" id="start"></label>
+    <label>結束 <input type="date" id="end"></label>
+    <label id="wrap-initial">初始資金
+      <input type="number" id="initial" value="1000000" step="100000" min="1">
+    </label>
+    <label id="wrap-monthly" style="display:none">每月投入
+      <input type="number" id="monthly" value="10000" step="1000" min="1">
+    </label>
+    <label id="wrap-ma" style="display:none">均線天數
+      <input type="number" id="ma" value="20" min="2" max="250" step="1">
+    </label>
+    <button id="run">▶ 跑回測</button>
+  </div>
+
+  <div id="metrics" class="metrics"></div>
+  <div class="chartbox"><canvas id="chart"></canvas></div>
+
+  <div id="trades-wrap" style="display:none">
+    <h2 class="sec">交易明細 <span class="hint">以還原收盤價換手，未計手續費／證交稅</span></h2>
+    <div class="tbl-wrap"><table id="trades"></table></div>
+  </div>
+
+  <h2 class="sec">歷年報酬 <span class="hint">年終還原價 vs 前一年年終（2003 自上市首日起）</span></h2>
+  <div class="tbl-wrap" style="max-height:260px"><table id="annual"></table></div>
+
+  <h2 class="sec">除息紀錄 <span class="hint">共 <span id="divcount">–</span> 筆（已計入還原價）</span></h2>
+  <div class="tbl-wrap" style="max-height:260px"><table id="divs"></table></div>
+
+  <div class="foot">
+    回測用還原價（adj_close）＝原始收盤 × 還原係數（除息、分割），可視為股息再投資的總報酬；未計手續費、證交稅與滑價。
+    均線策略以「當日收盤價」判定並換手（理想化，無未來函數）；含期末未平倉的未實現報酬。
+    歷史模擬不代表未來報酬，非投資建議。
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n == null ? '—' : Math.round(n).toLocaleString('zh-TW');
+const pct = (v, d = 2) => v == null ? '—' : (v > 0 ? '+' : '') + Number(v).toFixed(d) + '%';
+const cls = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
+const shortMoney = v => Math.abs(v) >= 1e8 ? (v / 1e8).toFixed(1) + '億' : Math.abs(v) >= 1e4 ? Math.round(v / 1e4) + '萬' : Math.round(v);
+
+let lastCurve = null;
+
+function syncControls() {
+  const st = $('#strategy').value;
+  $('#wrap-monthly').style.display = st === 'dca' ? '' : 'none';
+  $('#wrap-ma').style.display = st === 'ma' ? '' : 'none';
+  $('#wrap-initial').style.display = st === 'dca' ? 'none' : '';
+}
+$('#strategy').addEventListener('change', () => { syncControls(); run(); });
+$('#run').addEventListener('click', run);
+window.addEventListener('resize', () => { if (lastCurve) drawChart(lastCurve); });
+
+async function run() {
+  const q = new URLSearchParams();
+  q.set('strategy', $('#strategy').value);
+  q.set('initial', $('#initial').value || 1000000);
+  q.set('ma', $('#ma').value || 20);
+  q.set('monthly', $('#monthly').value || 10000);
+  if ($('#start').value) q.set('start', $('#start').value);
+  if ($('#end').value) q.set('end', $('#end').value);
+  $('#metrics').innerHTML = '<div class="muted">計算中…</div>';
+  let d;
+  try {
+    d = await (await fetch('/api/0050/backtest?' + q.toString())).json();
+  } catch (e) {
+    $('#metrics').innerHTML = `<div class="err">連線失敗：${esc(e)}</div>`;
+    return;
+  }
+  if (!d.ok) { $('#metrics').innerHTML = `<div class="err">${esc(d.error || '回測失敗')}</div>`; return; }
+  render(d);
+}
+
+function metricTile(label, value, c) {
+  return `<div class="metric"><div class="k">${esc(label)}</div><div class="v ${c || ''}">${value}</div></div>`;
+}
+
+function render(d) {
+  const m = d.metrics, p = d.params;
+  $('#dbinfo').textContent = `資料 ${d.db.first_date} → ${d.db.last_date}（${d.db.rows.toLocaleString()} 個交易日）`;
+  if (!$('#start').value) { $('#start').value = p.start; $('#end').value = p.end; }
+  $('#start').min = d.db.first_date; $('#start').max = d.db.last_date;
+  $('#end').min = d.db.first_date; $('#end').max = d.db.last_date;
+
+  let html = '';
+  html += metricTile('總報酬', pct(m.total_return_pct), cls(m.total_return_pct));
+  html += metricTile(p.strategy === 'dca' ? '年化報酬（IRR）' : '年化報酬（CAGR）', pct(m.cagr_pct), cls(m.cagr_pct));
+  html += metricTile('最大回撤', pct(m.max_drawdown_pct), 'down');
+  html += metricTile('期末權益', fmt(m.final_equity) + ' 元');
+  if (p.strategy === 'dca') {
+    html += metricTile('投入總額', fmt(m.invested) + ' 元');
+    html += metricTile('投入月數', m.months + ' 個月');
+  } else {
+    html += metricTile('年化波動', m.vol_pct == null ? '—' : m.vol_pct.toFixed(1) + '%');
+    html += metricTile('夏普（無風險利率 0）', m.sharpe == null ? '—' : m.sharpe.toFixed(2));
+  }
+  if (p.strategy === 'ma') {
+    html += metricTile('交易次數', m.trades + ' 筆');
+    html += metricTile('勝率', m.win_rate_pct == null ? '—' : m.win_rate_pct.toFixed(1) + '%');
+    html += metricTile('平均每筆', m.avg_trade_pct == null ? '—' : pct(m.avg_trade_pct), cls(m.avg_trade_pct));
+    html += metricTile('持有時間比', m.exposure_pct.toFixed(1) + '%');
+  }
+  html += metricTile('期間', `${p.start} ~ ${p.end}`);
+  $('#metrics').innerHTML = html;
+
+  lastCurve = d.curve;
+  drawChart(d.curve);
+
+  // 交易明細
+  const tw = $('#trades-wrap');
+  if (p.strategy === 'ma' && d.trades.length) {
+    tw.style.display = '';
+    const rows = d.trades.slice().reverse().map(t => `<tr>
+      <td>${esc(t.entry_date)}</td><td>${t.entry_price}</td>
+      <td>${t.exit_date ? esc(t.exit_date) : '<span class="muted">持有中</span>'}</td>
+      <td>${t.exit_price == null ? '—' : t.exit_price}</td>
+      <td class="${cls(t.return_pct)}">${pct(t.return_pct)}</td></tr>`).join('');
+    $('#trades').innerHTML = `<thead><tr><th>進場日</th><th>進場價（還原）</th><th>出場日</th><th>出場價（還原）</th><th>報酬</th></tr></thead><tbody>${rows}</tbody>`;
+  } else {
+    tw.style.display = 'none';
+  }
+
+  // 歷年報酬
+  const arows = d.annual.slice().reverse().map(a =>
+    `<tr><td>${esc(a.year)}</td><td class="${cls(a.return_pct)}">${pct(a.return_pct)}</td></tr>`).join('');
+  $('#annual').innerHTML = `<thead><tr><th>年度</th><th>報酬</th></tr></thead><tbody>${arows}</tbody>`;
+
+  // 除息紀錄
+  const drows = d.dividends.slice().reverse().map(x =>
+    `<tr><td>${esc(x.ex_date)}</td><td>${Number(x.cash).toFixed(2)}</td><td>${esc(x.payment_date)}</td></tr>`).join('');
+  $('#divs').innerHTML = `<thead><tr><th>除息日</th><th>現金股利（元）</th><th>發放日</th></tr></thead><tbody>${drows}</tbody>`;
+  $('#divcount').textContent = d.dividends.length;
+}
+
+function drawChart(curve) {
+  const cv = $('#chart');
+  const W = cv.clientWidth || 1000, H = 320;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const eq = curve.equity, ds = curve.dates, n = eq.length;
+  if (!n) return;
+  const padL = 70, padR = 14, padT = 14, padB = 28;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  let min = Infinity, max = -Infinity;
+  for (let i = 0; i < n; i++) { const v = eq[i]; if (v < min) min = v; if (v > max) max = v; }
+  if (min === max) { min -= 1; max += 1; }
+  const y = v => padT + (1 - (v - min) / (max - min)) * ph;
+  const x = i => padL + (n === 1 ? 0 : i / (n - 1)) * pw;
+
+  ctx.font = '11px -apple-system, "PingFang TC", sans-serif';
+  ctx.strokeStyle = '#21262d'; ctx.fillStyle = '#8b949e'; ctx.lineWidth = 1;
+  for (let k = 0; k <= 4; k++) {
+    const v = min + (max - min) * k / 4, yy = y(v);
+    ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(W - padR, yy); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillText(shortMoney(v), padL - 6, yy);
+  }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for (let k = 0; k <= 4; k++) {
+    const i = Math.round((n - 1) * k / 4);
+    ctx.fillText(ds[i].slice(0, 7), Math.min(Math.max(x(i), padL + 24), W - padR - 24), H - padB + 7);
+  }
+  const step = n > 1600 ? Math.ceil(n / 1600) : 1;
+  ctx.beginPath();
+  ctx.moveTo(x(0), y(eq[0]));
+  for (let i = step; i < n; i += step) ctx.lineTo(x(i), y(eq[i]));
+  ctx.lineTo(x(n - 1), y(eq[n - 1]));
+  ctx.strokeStyle = '#58a6ff'; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.lineTo(x(n - 1), padT + ph); ctx.lineTo(x(0), padT + ph); ctx.closePath();
+  ctx.fillStyle = 'rgba(88,166,255,.10)'; ctx.fill();
+}
+
+syncControls();
+run();
+</script>
+</body>
+</html>

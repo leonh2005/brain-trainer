@@ -378,6 +378,7 @@ const SIGNALS=[
   {id:'newhigh250', ic:'🏔️', title:'52週新高', span:'', url:'/api/signals/newhigh250', render:renderNewHigh},
   {id:'yin-after-high', ic:'🕯️', title:'新高後陰線', span:'', url:'/api/signals/yin-after-high', render:renderYin},
   {id:'paper', ic:'📄', title:'規格策略模擬', span:'wide', url:'/api/signals/paper', render:renderPaper},
+  {id:'0050', ic:'📈', title:'0050 回測', span:'', url:'/api/signals/0050', render:render0050, site:'/0050'},
   {id:'resonance', ic:'🔔', title:'策略共振', span:'wide', url:'/api/signals/resonance', render:renderResonance},
   {id:'weakday', ic:'🩸', title:'日內空方控盤', span:'wide', url:'/api/signals/weakday', render:renderWeakday},
   {id:'strongday', ic:'🟢', title:'日內多方控盤', span:'wide', url:'/api/signals/strongday', render:renderStrongday},
@@ -1331,6 +1332,20 @@ function renderDisposition(d){
       return row;
     });
   }
+  return box;
+}
+function render0050(d){
+  if(!d||d.error||d.close==null)return el('div','empty','無法取得 0050 資料');
+  const box=el('div');
+  const line=(label,value,color)=>{
+    const row=el('div','row');
+    row.innerHTML=`<span class="tk">${label}</span><span class="spacer"></span><b style="color:${color||'inherit'}">${value}</b>`;
+    return row;
+  };
+  const c=v=>v>0?'var(--up)':v<0?'var(--down)':'inherit';
+  box.appendChild(line('收盤 '+d.date.slice(5), `${d.close}（${d.change_pct>0?'+':''}${d.change_pct}%）`, c(d.change_pct)));
+  box.appendChild(line('全期年化', `${d.cagr_pct>0?'+':''}${d.cagr_pct}%`, c(d.cagr_pct)));
+  box.appendChild(line('今年以來', `${d.ytd_pct>0?'+':''}${d.ytd_pct}%`, c(d.ytd_pct)));
   return box;
 }
 function renderHolidayGuard(d){

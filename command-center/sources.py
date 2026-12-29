@@ -7,6 +7,7 @@ import time
 import urllib.request
 from datetime import date, datetime, timedelta
 
+import bt0050
 import disposition_predict as disp_predict
 import support as support_mod
 
@@ -1789,8 +1790,15 @@ def strongday():
     return d, f"{d.get('date','')} {d.get('as_of','')}".strip()
 
 
+@_wrap
+def fifty():
+    """0050 回測卡：最新收盤／漲跌、全期年化、今年以來（backtest-0050/0050.db）。"""
+    d = bt0050.snapshot()
+    return d, d['date']
+
+
 SIGNALS = {
-    'daytrade': daytrade, 'swing': swing, 'intraday': intraday, 'ma': ma,
+    '0050': fifty, 'daytrade': daytrade, 'swing': swing, 'intraday': intraday, 'ma': ma,
     'chips': chips, 'news': news, 'market-fear': market_fear,
     'disposition': disposition, 'pullback': pullback, 'futures': futures_shadow,
     'vshape': vshape, 'holiday-guard': holiday_guard,

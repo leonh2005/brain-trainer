@@ -11,6 +11,7 @@ from datetime import datetime
 
 import agent as agent_mod
 import bonsai as bonsai_mod
+import bt0050
 import deepseek_pro as deepseek_pro_mod
 import httpx
 import jobs as jobs_mod
@@ -416,6 +417,23 @@ def report_file(name: str):
     if not path.startswith(base + os.sep) or not os.path.isfile(path):
         raise HTTPException(404, '找不到報告')
     return FileResponse(path)
+
+
+@app.get('/0050', response_class=HTMLResponse)
+def backtest_0050_page(request: Request):
+    """0050 回測頁（資料 backtest-0050/0050.db）。"""
+    return templates.TemplateResponse(request, 'backtest_0050.html', {})
+
+
+@app.get('/api/0050/backtest')
+def api_0050_backtest(strategy: str = 'buyhold', start: str = None, end: str = None,
+                      initial: float = 1_000_000, ma: int = 20, monthly: float = 10_000):
+    """0050 回測（bt0050.py）：buyhold／dca／ma。"""
+    try:
+        return bt0050.run_backtest(strategy=strategy, start=start, end=end,
+                                   initial=initial, ma=ma, monthly=monthly)
+    except Exception as e:  # noqa: BLE001 - 參數錯誤回 JSON 給頁面顯示
+        return {'ok': False, 'error': f'{type(e).__name__}: {e}'}
 
 
 @app.get('/api/signals/{name}')
