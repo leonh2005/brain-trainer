@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""個別策略明細頁（由 live_daily.py 呼叫）：目前持倉、今日訊號、最近出場（含中文名稱）。"""
+"""個別策略明細頁（由 live_daily.py 呼叫）：今日進場、目前持倉（可展開個別進場）、今日訊號、最近出場。"""
 import html as H
 
 import config
 
-SORT_JS = """<script>
+SORT_JS = r"""<script>
 document.querySelectorAll('table').forEach(tb => {
   const ths = [...tb.querySelectorAll('tr:first-child th')];
   if (!ths.length) return;
@@ -31,7 +31,16 @@ document.querySelectorAll('table').forEach(tb => {
 </script>"""
 
 
+def _lots_of(p):
+    """這筆持倉的個別進場記錄；沒有 entries（舊 state）就退回彙總一筆。"""
+    lots = p.get('entries') or []
+    if lots:
+        return lots
+    return [{'date': p.get('entry_date'), 'price': p.get('entry_price'), 'shares': p.get('shares')}]
+
+
 def write_detail_pages(out, labels):
+    latest = out['latest_date']
     for name, b in out['books'].items():
         m = b['metrics']
         rows = []
@@ -42,20 +51,51 @@ def write_detail_pages(out, labels):
                     '.wrap{max-width:1000px;margin:auto}table{width:100%;border-collapse:collapse;background:#fff;'
                     'border:1px solid #e5e7eb;border-radius:10px;font-size:.86rem;margin:10px 0 22px}'
                     'th,td{padding:7px 8px;border-bottom:1px solid #e5e7eb;text-align:left}th{background:#f0fdfa;cursor:pointer;user-select:none}'
-                    'a{color:#0f766e}</style></head><body><div class="wrap">'
+                    'a{color:#0f766e}'
+                    'h2 .hint{font-size:.78rem;font-weight:400;color:#6b7280;margin-left:8px}'
+                    'details.lot summary{cursor:pointer;color:#0f766e}'
+                    'details.lot .lots{font-size:.78rem;color:#374151;margin-top:4px;white-space:nowrap}'
+                    '</style></head><body><div class="wrap">'
                     '<p><a href="/paper">← 回 /paper 總覽</a></p>'
                     f'<h1>{H.escape(labels.get(name, name))}</h1>')
-        rows.append(f"<p>最新交易日 {out['latest_date']} · 權益 {config.CAPITAL*(1+m['total_return_pct']/100):,.0f} "
+        rows.append(f"<p>最新交易日 {latest} · 權益 {config.CAPITAL*(1+m['total_return_pct']/100):,.0f} "
                     f"({m['total_return_pct']:+.2f}%) · 交易 {m['trades']} · 勝率 {m['win_rate']}% · 平均R {m['avg_r']} · "
                     f"最大回撤 {m['max_drawdown_pct']}% · PF {m['profit_factor']}</p>")
-        rows.append('<h2>目前持倉</h2><table><tr><th>代號</th><th>名稱</th><th>進場日</th><th>進場價</th><th>現價</th><th>報酬%</th><th>股數</th><th>單位</th><th>未實現</th></tr>')
+
+        # ── 今日進場標的（latest 開盤進場的批次）──
+        entered = []
         for p in b['open_positions']:
-            rows.append(f"<tr><td><b>{H.escape(str(p['code']))}</b></td><td>{H.escape(str(p.get('name','')))}</td>"
+            lots = _lots_of(p)
+            for idx, lot in enumerate(lots):
+                if str(lot.get('date')) == latest:
+                    entered.append((p, lot, idx, len(lots)))
+        rows.append(f'<h2>今日進場標的（{latest} 開盤）</h2><table>'
+                    '<tr><th>代號</th><th>名稱</th><th>進場日</th><th>進場價</th><th>股數</th><th>原始策略</th><th>批次</th></tr>')
+        for p, lot, idx, n in entered:
+            note = f'第 {idx + 1}/{n} 批' if n > 1 else '—'
+            rows.append(f"<tr><td><b>{H.escape(str(p['code']))}</b></td><td>{H.escape(str(p.get('name', '')))}</td>"
+                        f"<td>{H.escape(str(lot.get('date')))}</td><td>{H.escape(str(lot.get('price')))}</td>"
+                        f"<td>{lot.get('shares', 0):,}</td><td>{H.escape(str(p.get('strategy', '')))}</td><td>{note}</td></tr>")
+        if not entered:
+            rows.append('<tr><td colspan="7">今日無進場</td></tr>')
+        rows.append('</table>')
+
+        # ── 目前持倉（點代號展開個別進場日期與價位）──
+        rows.append('<h2>目前持倉<span class="hint">點代號看個別進場日期與價位</span></h2>'
+                    '<table><tr><th>代號</th><th>名稱</th><th>進場日</th><th>進場價</th><th>現價</th><th>報酬%</th><th>股數</th><th>單位</th><th>未實現</th></tr>')
+        for p in b['open_positions']:
+            lots = _lots_of(p)
+            lots_html = '<br>'.join(
+                f"{H.escape(str(x.get('date')))}　{H.escape(str(x.get('price')))} 元　{x.get('shares', 0):,} 股"
+                for x in lots)
+            code_cell = (f'<details class="lot"><summary><b>{H.escape(str(p["code"]))}</b></summary>'
+                         f'<div class="lots">{lots_html}</div></details>')
+            rows.append(f"<tr><td>{code_cell}</td><td>{H.escape(str(p.get('name','')))}</td>"
                         f"<td>{p['entry_date']}</td><td>{p['entry_price']}</td><td>{p['last']}</td><td>{p['pct']:+.2f}%</td><td>{p['shares']}</td>"
                         f"<td>{p['units']}</td><td>{p['unrealized']:+,.0f}</td></tr>")
         if not b['open_positions']:
             rows.append('<tr><td colspan="9">目前無持倉</td></tr>')
-        rows.append(f'</table><h2>今日訊號（{out["latest_date"]} 收盤後，下一交易日開盤模擬進場）</h2><table><tr><th>代號</th><th>名稱</th><th>原始策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th></tr>')
+        rows.append(f'</table><h2>今日訊號（{latest} 收盤後，下一交易日開盤模擬進場）</h2><table><tr><th>代號</th><th>名稱</th><th>原始策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th></tr>')
         for s in b['today_signals']:
             tg = ','.join(str(x) for x in (s.get('targets') or [])) or '—'
             rows.append(f"<tr><td><b>{H.escape(str(s['code']))}</b></td><td>{H.escape(str(s.get('name','')))}</td>"
@@ -63,7 +103,7 @@ def write_detail_pages(out, labels):
                         f"<td>{s.get('score')}</td><td>{s.get('res_count')}</td></tr>")
         if not b['today_signals']:
             rows.append('<tr><td colspan="8">今日無新訊號</td></tr>')
-        rows.append('</table><h2>最近已出場（最多 60 筆）</h2><table><tr><th>代號</th><th>名稱</th><th>進場日</th><th>進場價</th><th>出場日</th><th>出場價</th><th>原因</th><th>損益</th><th>R</th></tr>')
+        rows.append('</table><h2>最近已出場（最多 60 筆）<span class="hint">點欄位標題排序</span></h2><table><tr><th>代號</th><th>名稱</th><th>進場日</th><th>進場價</th><th>出場日</th><th>出場價</th><th>原因</th><th>損益</th><th>R</th></tr>')
         for t in reversed(b.get('recent_closed') or []):
             rows.append(f"<tr><td>{H.escape(str(t['symbol']))}</td><td>{H.escape(str(t.get('name','')))}</td>"
                         f"<td>{t['entry_time']}</td><td>{t['entry_price']}</td><td>{t['exit_time']}</td><td>{t['exit_price']}</td>"

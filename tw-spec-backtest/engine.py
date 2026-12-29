@@ -25,7 +25,7 @@ class Position:
     __slots__ = ('code', 'strategy', 'signal_date', 'entry_date', 'entry_idx', 'entry_price',
                  'init_price', 'init_stop', 'init_shares', 'stop', 'targets', 'shares', 'units',
                  'meta', 'exit_rule', 'trail_days', 'add_step', 'max_units', 'next_add',
-                 'mae', 'mfe', 'cost_total')
+                 'mae', 'mfe', 'cost_total', 'lots')
 
     def __init__(self, sig, entry_price, shares, entry_idx):
         self.code = sig['code']; self.strategy = sig['strategy']
@@ -41,6 +41,7 @@ class Position:
         self.max_units = int(self.meta.get('max_units') or 1)
         self.next_add = entry_price + self.add_step if self.exit_rule == 'turtle' and self.add_step > 0 else None
         self.mae = 0.0; self.mfe = 0.0; self.cost_total = 0.0
+        self.lots = []   # 個別進場記錄（初始 + 海龜加碼）：[{'date','price','shares'}]
 
 
 def priority_key(sig):
@@ -121,6 +122,7 @@ def run_experiment(signals, dates, conn, table=None):
             pos = Position(sig, entry_px, shares, bidx)
             pos.entry_date = d
             pos.cost_total = cost + fee
+            pos.lots.append({'date': d, 'price': round(entry_px, 2), 'shares': shares})
             positions[code] = pos
             last_close[code] = entry_px
 
@@ -156,6 +158,7 @@ def run_experiment(signals, dates, conn, table=None):
                         pos.units += 1; pos.shares += unit_shares
                         pos.entry_price = (old_val + add_px * unit_shares) / pos.shares
                         pos.next_add += pos.add_step
+                        pos.lots.append({'date': d, 'price': round(add_px, 2), 'shares': unit_shares})
                     else:
                         pos.next_add = None
                 td = pos.trail_days
@@ -215,6 +218,7 @@ def run_experiment(signals, dates, conn, table=None):
         open_positions.append({'code': code, 'strategy': pos.strategy, 'entry_date': pos.entry_date,
                                'entry_price': round(pos.entry_price, 2), 'last': last_px,
                                'shares': pos.shares, 'units': pos.units,
+                               'entries': [dict(x) for x in pos.lots],
                                'unrealized': round((last_px - pos.entry_price) * pos.shares, 0)})
     return compute_metrics(trades, equity_curve, open_positions), trades, equity_curve, open_positions
 
