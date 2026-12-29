@@ -328,6 +328,8 @@ function loadState() {
   } catch (e) { return null; }
 }
 
+function yq(code) { return `https://tw.stock.yahoo.com/quote/${encodeURIComponent(String(code).replace(/\.TW$/, ''))}.TW`; }
+function tkLink(code, name) { return `<a href="${yq(code)}" target="_blank" rel="noopener" style="color:inherit" onclick="event.stopPropagation()">${code}${name && name !== code ? ' ' + name : ''}</a>`; }
 function fmtMoney(n) { return (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString(); }
 function fmtPct(n) { return (n >= 0 ? '+' : '') + n.toFixed(2) + '%'; }
 function upDownClass(n) { return n > 0 ? 'pos-up' : (n < 0 ? 'pos-down' : ''); }
@@ -1090,7 +1092,7 @@ function setGwStatus(ok) {
 }
 
 function renderPrice(d) {
-  document.getElementById('price-code').textContent = d.name ? `${d.code} ${d.name}` : d.code;
+  document.getElementById('price-code').innerHTML = tkLink(d.code, d.name);
   document.getElementById('price-now').textContent = d.price.toFixed(2);
   document.getElementById('price-now').className = upDownClass(d.change_price);
   const chg = document.getElementById('price-change');
@@ -1121,7 +1123,7 @@ function renderLog() {
   body.innerHTML = STATE.trades.slice().reverse().map(t => `
     <tr>
       <td>${t.time}</td>
-      <td>${t.code}${t.name && t.name !== t.code ? ' ' + t.name : ''}</td>
+      <td>${tkLink(t.code, t.name)}</td>
       <td class="${t.action === '買進' ? 'pos-up' : 'pos-down'}">${t.action}</td>
       <td>${t.price.toFixed(2)}</td>
       <td>${t.qty.toLocaleString()}</td>
@@ -1352,7 +1354,7 @@ function updateHoldingCardStats(code) {
   const h = holdingCharts[code];
   if (!posObj || !h) return;
   const nameEl = document.querySelector(`#hcard-${code} .hcard-name`);
-  if (nameEl) nameEl.textContent = `${code}${posObj.name ? ' ' + posObj.name : ''}`;
+  if (nameEl) nameEl.innerHTML = tkLink(code, posObj.name);
   const posEl = document.getElementById(`hcard-pos-${code}`);
   if (posEl) {
     const dir = posObj.position > 0 ? '多' : '空';
@@ -1385,7 +1387,7 @@ function createHoldingCard(code) {
   card.innerHTML = `
     <div class="hcard-head">
       <div>
-        <div class="hcard-name">${code}${posObj.name ? ' ' + posObj.name : ''}</div>
+        <div class="hcard-name">${tkLink(code, posObj.name)}</div>
         <div class="hcard-pos" id="hcard-pos-${code}"></div>
         <div class="hcard-price" id="hcard-price-${code}">--</div>
       </div>
@@ -1671,7 +1673,7 @@ function moverRow(r, cls) {
   const chgTxt = r.change_price == null ? ''
     : `${r.change_price >= 0 ? '+' : ''}${r.change_price.toFixed(2)} `;
   div.innerHTML = `
-    <span class="m-code">${r.code}</span>
+    <a class="m-code" href="${yq(r.code)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:inherit">${r.code}</a>
     <span class="m-name">${r.name}</span>
     <span class="m-price ${cls}">${r.price.toFixed(2)}</span>
     <span class="m-rate ${cls}">${chgTxt}(${r.change_rate >= 0 ? '+' : ''}${r.change_rate.toFixed(2)}%)</span>

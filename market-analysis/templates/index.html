@@ -330,6 +330,8 @@ function pctClass(v){
   if (v === null || v === undefined || isNaN(v)) return '';
   return v >= 0 ? 'up' : 'down';
 }
+// 台股代號 → Yahoo 奇摩股市個股頁（去 .TW 後綴）
+const yq = code => `https://tw.stock.yahoo.com/quote/${encodeURIComponent(String(code).replace(/\.TW$/, ''))}.TW`;
 // 「現價 +漲跌點（+漲跌%）」文字，供日波圖標題等處共用
 function fmtPriceChg(price, cp, pct){
   if (price == null) return '';
@@ -429,7 +431,7 @@ async function loadAnalysis(){
     // 區塊③ 權值股表
     const ws = d.weight_stocks || [];
     document.querySelector('#weight-table tbody').innerHTML = ws.map(s => `
-      <tr><td>${s.name}(${s.code})</td>
+      <tr><td><a href="${yq(s.code)}" target="_blank" rel="noopener" style="color:inherit">${s.name}(${s.code})</a></td>
         <td class="mono">${s.corr_full!=null?s.corr_full.toFixed(4):'--'}</td>
         <td class="mono">${s.beta_full!=null?s.beta_full.toFixed(3):'--'}</td>
         <td class="mono">${s.corr_2y!=null?s.corr_2y.toFixed(4):'--'}</td>
@@ -536,7 +538,7 @@ async function loadLive(fresh){
       const code = String(s.code).replace('.TW', '');
       return `
       <div class="live-tile">
-        <div><span class="name">${s.name}</span><span class="code">${s.code}</span></div>
+        <div><a href="${yq(s.code)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><span class="name">${s.name}</span><span class="code">${s.code}</span></a></div>
         <div class="price">${s.price}</div>
         <div class="pct ${pctClass(s.change_pct)}">${sp ? sp + '（' + fmtPct(s.change_pct) + '）' : fmtPct(s.change_pct)}</div>
         <div id="stock-chart-${code}" style="margin-top:8px;min-height:121px"><div class="empty">載入中...</div></div>

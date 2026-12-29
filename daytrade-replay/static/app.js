@@ -391,6 +391,11 @@ async function loadStocks() {
 
 async function loadDates(stockId) {
   if (!stockId) return;
+  const ylink = document.getElementById('stock-yahoo');
+  if (ylink) {
+    ylink.href = `https://tw.stock.yahoo.com/quote/${encodeURIComponent(String(stockId).replace(/\.TW$/, ''))}.TW`;
+    ylink.style.display = '';
+  }
   setStatus('載入日期...');
   let dates;
   try {

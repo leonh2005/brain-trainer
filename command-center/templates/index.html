@@ -1094,7 +1094,7 @@ function renderWeakday(d){
     const bear=d.leader_bear||0;
     const row=el('div','row');
     const c = bear>=2 ? 'var(--up)' : 'var(--down)';
-    const parts=d.leaders.map(q=>`${q.code} ${fmt(q.price)}${q.state==='bear'?' 破底':''}`).join(' · ');
+    const parts=d.leaders.map(q=>`${tkLink(q.name||q.code,q.code)} ${fmt(q.price)}${q.state==='bear'?' 破底':''}`).join(' · ');
     row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${bear>=2?'✅':'❌'} 權值</span>`
       +`<span style="min-width:110px">權值股同步破底</span><span class="spacer"></span>`
       +`<span class="mini">${parts}</span>`;
@@ -1148,7 +1148,7 @@ function renderStrongday(d){
     const bull=d.leader_bull||0;
     const row=el('div','row');
     const c = bull>=2 ? 'var(--up)' : 'var(--down)';
-    const parts=d.leaders.map(q=>`${q.code} ${fmt(q.price)}${q.state==='bull'?' 創高':''}`).join(' · ');
+    const parts=d.leaders.map(q=>`${tkLink(q.name||q.code,q.code)} ${fmt(q.price)}${q.state==='bull'?' 創高':''}`).join(' · ');
     row.innerHTML=`<span class="mini" style="width:46px;color:${c}">${bull>=2?'✅':'❌'} 權值</span>`
       +`<span style="min-width:110px">權值股同步創高</span><span class="spacer"></span>`
       +`<span class="mini">${parts}</span>`;

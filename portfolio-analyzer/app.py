@@ -61,7 +61,7 @@ tr:last-child td{border-bottom:none}
 <tbody>
 {% for p in positions %}
 <tr>
-  <td>{{ p.name or p.code }} <span style="color:var(--muted);font-size:11px">{{ p.code }}</span></td>
+  <td><a href="https://tw.stock.yahoo.com/quote/{{ p.code }}.TW" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">{{ p.name or p.code }} <span style="color:var(--muted);font-size:11px">{{ p.code }}</span></a></td>
   <td>{{ '{:,}'.format(p.quantity) }}</td>
   <td>{{ '%.2f'|format(p.cost) }}</td>
   <td>{{ '%.2f'|format(p.last_price) }}</td>

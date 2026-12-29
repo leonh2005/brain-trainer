@@ -102,7 +102,7 @@
         <td>{{ d.date }}</td>
         <td>
           {% if not d.candidates %}<span class="pending">（無候選）</span>{% endif %}
-          {% for c in d.candidates %}<div>{{ c.code }} {{ c.name }} @ {{ c.close }}{% if c.close_source in ('intraday', 'unknown') %}<sup class="approx" title="無當時的掃描價位可還原，此起始價非精確值">≈</sup>{% endif %}</div>{% endfor %}
+          {% for c in d.candidates %}<div><a href="https://tw.stock.yahoo.com/quote/{{ c.code }}.TW" target="_blank" rel="noopener" style="color:inherit">{{ c.code }} {{ c.name }}</a> @ {{ c.close }}{% if c.close_source in ('intraday', 'unknown') %}<sup class="approx" title="無當時的掃描價位可還原，此起始價非精確值">≈</sup>{% endif %}</div>{% endfor %}
         </td>
         <td>
           {% if not d.checked %}<span class="pending">尚未比對</span>
@@ -110,7 +110,7 @@
           {% else %}
             {% for r in d.results %}
             <div class="stock-row">
-              <span>{{ r.code }} {{ r.name }}</span>
+              <span><a href="https://tw.stock.yahoo.com/quote/{{ r.code }}.TW" target="_blank" rel="noopener" style="color:inherit">{{ r.code }} {{ r.name }}</a></span>
               <span class="{{ 'pos-up' if r.up else 'pos-down' }}">{{ r.baseline }} → {{ r.check_price }}（{{ '✅ 漲' if r.up else '❌ 跌' }}）{% if r.net_pnl is defined and r.net_pnl is not none %} 淨損益 {{ '%+d'|format(r.net_pnl) }}{% endif %}{% if r.r_multiple is defined and r.r_multiple is not none %} ({{ '%+.2f'|format(r.r_multiple) }}R){% endif %}</span>
             </div>
             {% endfor %}

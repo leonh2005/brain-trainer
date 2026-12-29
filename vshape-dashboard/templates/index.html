@@ -136,6 +136,8 @@ function esc(s) {
   return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
 
+const yq = code => `https://tw.stock.yahoo.com/quote/${encodeURIComponent(code)}.TW`;
+
 function row(code, dir) {
   const item = state.items[code] || {};
   const side = item[dir] || { stage: 'idle' };
@@ -154,8 +156,8 @@ function row(code, dir) {
     .join('');
   return `
     <div class="row">
-      <span class="code">${esc(code)}</span>
-      <span class="name">${esc(name)}</span>
+      <a class="code" href="${yq(code)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none" title="Yahoo股市 ${esc(code)}">${esc(code)}</a>
+      <a class="name" href="${yq(code)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none" title="Yahoo股市 ${esc(code)}">${esc(name)}</a>
       <span class="price">${price}</span>
       <span class="stage" data-s="${side.stage || 'idle'}">${LABEL[side.stage] || side.stage || '等待'}</span>
       <button class="del" data-code="${esc(code)}" data-dir="${dir}" title="移除">×</button>
@@ -192,7 +194,7 @@ function renderEvents(data) {
     const [dt, dir, code, stage, price, vwap] = parts;
     const dirTxt = dir === 'long' ? 'V轉' : 'A轉';
     return `<div class="ev"><span class="dir-${esc(dir)}">${dirTxt}</span> ` +
-      `${esc((dt.split(' ')[1] || dt))} · ${esc(code)} · ${esc(stage)} · ${esc(price)} · ${esc(vwap)}</div>`;
+      `${esc((dt.split(' ')[1] || dt))} · <a href="${yq(code)}" target="_blank" rel="noopener" style="color:inherit">${esc(code)}</a> · ${esc(stage)} · ${esc(price)} · ${esc(vwap)}</div>`;
   }).join('');
 }
 

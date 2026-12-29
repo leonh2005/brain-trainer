@@ -166,6 +166,13 @@ function fmt(n, digits){
 function pct(n){ return fmt(n, 2) + '%'; }
 function signClass(n){ return n > 0 ? 'up' : (n < 0 ? 'down' : ''); }
 function sign(n){ return n > 0 ? '+' : ''; }
+// 標的連結：台股 → Yahoo奇摩股市（.TW）；美股 → Yahoo Finance
+function yq(code){ return `https://tw.stock.yahoo.com/quote/${encodeURIComponent(String(code).replace(/\.TW$/,''))}.TW`; }
+function tickerLink(t, market){
+  if ((market || 'TW') === 'US')
+    return `<a href="https://finance.yahoo.com/quote/${encodeURIComponent(t)}" target="_blank" rel="noopener" style="color:inherit">${escHtml(t)}</a>`;
+  return `<a href="${yq(t)}" target="_blank" rel="noopener" style="color:inherit">${escHtml(t)}</a>`;
+}
 
 async function loadAccounts(){
   const res = await fetch('/api/accounts');
@@ -213,7 +220,7 @@ const ALLOC_COLS = [
 function allocCell(r, key){
   switch (key) {
     case 'ticker':
-      return `<td class="name">${escHtml(r.ticker)}<span class="cat">${escHtml(r.category)}</span></td>`;
+      return `<td class="name">${tickerLink(r.ticker, r.market)}<span class="cat">${escHtml(r.category)}</span></td>`;
     case 'entry_date':
       return `<td>${r.entry_date ? escHtml(r.entry_date) : '—'}</td>`;
     case 'native':
@@ -444,7 +451,7 @@ function escHtml(s){
 
 function targetRowView(t){
   return `<tr data-id="${t.id}">
-    <td class="name">${escHtml(t.ticker)}</td>
+    <td class="name">${tickerLink(t.ticker, t.market)}</td>
     <td>${escHtml(t.market)}</td>
     <td>${escHtml(t.category)}</td>
     <td>NT$${fmt(t.target_twd)}</td>

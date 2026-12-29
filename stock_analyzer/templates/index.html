@@ -137,6 +137,7 @@
 </div>
 
 <script>
+const yq = code => `https://tw.stock.yahoo.com/quote/${encodeURIComponent(String(code).replace(/\.TW$/, ''))}.TW`;
 const input = document.getElementById("symbolInput");
 input.addEventListener("keydown", e => { if (e.key === "Enter") runAll(); });
 
@@ -215,7 +216,7 @@ async function runAll() {
 }
 
 function renderTech(d) {
-  document.getElementById("stockSymbol").textContent = d.symbol;
+  document.getElementById("stockSymbol").innerHTML = `<a href="${yq(d.symbol)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none" title="Yahoo股市 ${d.symbol}">${d.symbol}</a>`;
   document.getElementById("price").textContent = d.price.toFixed(2);
   const cls = d.change > 0 ? "change-up" : d.change < 0 ? "change-down" : "change-flat";
   const sign = d.change > 0 ? "▲" : d.change < 0 ? "▼" : "—";
@@ -244,7 +245,7 @@ async function fetchFundamentals(symbol) {
     const d = await res.json();
     if (d.error) { document.getElementById("fundCard").innerHTML = `<div class="error-msg">❌ ${d.error}</div>`; return; }
 
-    document.getElementById("stockName").textContent = d.name;
+    document.getElementById("stockName").innerHTML = `<a href="${yq(symbol)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${d.name}</a>`;
 
     const verdictClass = d.verdict.includes("低估") ? "verdict-low" : d.verdict.includes("高估") ? "verdict-high" : d.verdict === "合理區間" ? "verdict-fair" : "verdict-na";
     const upsideText = d.upside !== null ? `${d.upside > 0 ? "+" : ""}${d.upside}%` : "—";

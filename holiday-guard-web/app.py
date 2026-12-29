@@ -286,6 +286,7 @@ HTML = """<!doctype html>
   <ul class="events" id="war"><li>--</li></ul>
 </div>
 <script>
+const yq = code => `https://tw.stock.yahoo.com/quote/${encodeURIComponent(code)}.TW`;
 const fmt = n => n == null ? '--' : n.toLocaleString('zh-TW', {maximumFractionDigits: 0});
 const fmt2 = n => n == null ? '--' : n.toLocaleString('zh-TW', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
@@ -372,14 +373,14 @@ function render(d) {
   const pledgedSet = new Set(d.positions.filter(x => x.pledged).map(x => x.code));
   const pb = document.getElementById('pledged-body');
   pb.innerHTML = d.positions.filter(x => x.pledged).map(x => `
-    <tr><td>${x.code}</td><td class="num">${fmt(x.quantity)}</td>
+    <tr><td><a href="${yq(x.code)}" target="_blank" rel="noopener" style="color:inherit">${x.code}</a></td><td class="num">${fmt(x.quantity)}</td>
     <td class="num">${fmt2(x.price)}</td><td class="num">${fmt(x.value)}</td>
     <td class="num ${x.pnl < 0 ? 'down' : 'up'}">${fmt(x.pnl)}</td></tr>`).join('')
     || '<tr><td colspan="5" style="color:var(--muted)">無質押部位</td></tr>';
 
   const body = document.getElementById('positions-body');
   body.innerHTML = d.positions.map(x => `
-    <tr><td>${x.code}</td><td class="num">${fmt(x.quantity)}</td>
+    <tr><td><a href="${yq(x.code)}" target="_blank" rel="noopener" style="color:inherit">${x.code}</a></td><td class="num">${fmt(x.quantity)}</td>
     <td class="num">${fmt2(x.price)}</td><td class="num">${fmt(x.value)}</td>
     <td class="num ${x.pnl < 0 ? 'down' : 'up'}">${fmt(x.pnl)}</td>
     <td>${x.pledged ? '<span class="tag">質押</span>' : ''}</td></tr>`).join('')
