@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-29 14:00",
-  "count": 2,
+  "generated_at": "2026-12-30 07:00",
+  "count": 3,
   "threshold": 6,
   "cells": [
     {
       "name": "VIX",
       "triggered": false,
-      "detail": "15.43（>20 警戒）"
+      "detail": "15.55（>20 警戒）"
     },
     {
       "name": "F&G",
       "triggered": false,
-      "detail": "52.2（<45 恐慌）"
+      "detail": "49.2（<45 恐慌）"
     },
     {
       "name": "CAPE",
@@ -20,8 +20,8 @@
     },
     {
       "name": "S&P vs 200MA",
-      "triggered": false,
-      "detail": "+0.32%"
+      "triggered": true,
+      "detail": "-0.07%"
     },
     {
       "name": "台股 vs 200MA",
@@ -31,12 +31,12 @@
     {
       "name": "M1B比",
       "triggered": false,
-      "detail": "1.78%（>7% 偏熱）"
+      "detail": "1.82%（>7% 偏熱）"
     },
     {
       "name": "融資市值比",
       "triggered": false,
-      "detail": "0.326%（>0.35%）"
+      "detail": "0.318%（>0.35%）"
     },
     {
       "name": "美銀牛熊",

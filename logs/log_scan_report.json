@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-29 03:00:34",
-  "since": "2026-12-28 03:00:00",
+  "scanned_at": "2026-12-30 03:00:36",
+  "since": "2026-12-29 03:00:00",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -28,9 +28,9 @@
     },
     "財經新聞分析": {
       "exists": true,
-      "errors": 0,
-      "last_error": null,
-      "fix": null
+      "errors": 5,
+      "last_error": "2026-12-29 05:46:49,406 [WARNING] fetcher.rss_fetcher: RSS fetch failed for https://feeds.marketwatch.com/marketwatch/topstories/: Remote end closed connection without response",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "川普監測": {
       "exists": true,
@@ -46,9 +46,9 @@
     },
     "持倉新聞(美股)": {
       "exists": true,
-      "errors": 0,
-      "last_error": null,
-      "fix": null
+      "errors": 1,
+      "last_error": "2026-12-29 21:00:35,759 WARNING GOLD 分析失敗，換下一個模型：gemini-2.5-flash-lite: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current",
+      "fix": "尚無對應建議，需人工判斷"
     },
     "HolaQuant": {
       "exists": true,
@@ -88,9 +88,9 @@
     },
     "盤中監控": {
       "exists": true,
-      "errors": 209,
-      "last_error": "[universe] 掃描失敗，維持現有 6 檔: 全市場快照為空（請查 usage，可能為流量耗盡或非交易日）",
-      "fix": "尚無對應建議，需人工判斷"
+      "errors": 1,
+      "last_error": "[subscribe] 3441 回補失敗，保留游標: Timeout Topic: api/v1/data/ticks, Corr: c2744, Timeout: 12000ms",
+      "fix": "網路逾時 → 確認目標服務可達，或增加 timeout 設定"
     },
     "蝦皮軟纖監測": {
       "exists": true,
