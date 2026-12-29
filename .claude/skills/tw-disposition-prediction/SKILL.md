@@ -17,7 +17,8 @@ category: stock-market
 
 ## 官方 API（端點、欄位與民國年格式見 `references/twse-tpex-apis.md`）
 - TWSE 注意股 `https://www.twse.com.tw/rwd/zh/announcement/notice?response=json`；TPEx 注意股與處置股在 `https://www.tpex.org.tw/openapi/v1/`（`tpex_trading_warning_information`、`tpex_disposal_information`）。
-- 注意股清單收盤後才公布：盤中查當日 total 為 0 是尚未公布，不是沒資料。
+- 注意股清單收盤後才公布，而且偏晚：12-29 16:50 查仍 `asof=2026-12-28`、`today_notice=false`；當天傍晚（約 17:00 後）才更新，16:40 收盤資料更新完仍查不到當日清單是正常，不是抓取壞掉。
+- 盤中估的 `est_pct`／`est_hit` 只在盤中有值；收盤後 `danger` 列這兩個欄位是 `None`，不是壞資料，別當成預估失效。
 - 別浪費呼叫爬 TWSE 注意股說明頁（只有查詢介面）或指望 WebSearch（實測回空）；直接用官方 API 資料反推規則。
 
 ## 解析地雷
