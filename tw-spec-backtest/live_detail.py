@@ -79,6 +79,10 @@ def write_detail_pages(out, labels):
                     '</style></head><body><div class="wrap">'
                     '<p><a href="/paper">← 回 /paper 總覽</a></p>'
                     f'<h1>{H.escape(labels.get(name, name))}</h1>')
+        if name == 'TURTLE':
+            rows.append('<p style="font-size:.85rem">🔬 對照組：<a href="/reports/spec-live-TURTLE_ORIG.html">原版海龜加碼規則（加碼後停損上移）→</a></p>')
+        elif name == 'TURTLE_ORIG':
+            rows.append('<p style="font-size:.85rem">← 主策略：<a href="/reports/spec-live-TURTLE.html">完整海龜（停損固定）</a></p>')
         rows.append(f"<p>最新交易日 {latest} · 權益 {config.CAPITAL*(1+m['total_return_pct']/100):,.0f} "
                     f"({m['total_return_pct']:+.2f}%) · 交易 {m['trades']} · 勝率 {m['win_rate']}% · 平均R {m['avg_r']} · "
                     f"最大回撤 {m['max_drawdown_pct']}% · PF {m['profit_factor']}</p>")

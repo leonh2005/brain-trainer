@@ -193,6 +193,8 @@ def main():
         'RESONANCE_W3': build_resonance(all_sigs, dates, None, 3, 2),
         'VWAP': bym.get('VWAP', []),
         'SNR_B': bym.get('SNR_B', []),
+        # 對照組：同一批海龜訊號，改用原版海龜加碼規則（加碼後停損上移、單日可連續加、進場日可加）
+        'TURTLE_ORIG': by.get('TURTLE', []),
     }
     latest = dates[-1]
     out = {
@@ -202,7 +204,8 @@ def main():
         'books': {},
     }
     for name, sigs in exps.items():
-        met, trades, eq, opens = engine.run_experiment(sigs, dates, conn)
+        met, trades, eq, opens = engine.run_experiment(
+            sigs, dates, conn, turtle_mode='orig' if name == 'TURTLE_ORIG' else 'user')
         today_sigs = []
         seen = set()
         for s in sorted([x for x in sigs if x['date'] == latest], key=engine.priority_key):
@@ -223,8 +226,8 @@ def main():
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     json.dump(out, open(OUT_JSON, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # HTML
-    colors = {'SNR': '#0f766e', 'JINHYUNG': '#7c3aed', 'TURTLE': '#b45309', 'RESONANCE_W3': '#be123c', 'VWAP': '#1d4ed8', 'SNR_B': '#0e7490'}
-    labels = STRATEGY_LABELS
+    colors = {'SNR': '#0f766e', 'JINHYUNG': '#7c3aed', 'TURTLE': '#b45309', 'RESONANCE_W3': '#be123c', 'VWAP': '#1d4ed8', 'SNR_B': '#0e7490', 'TURTLE_ORIG': '#9a3412'}
+    labels = dict(STRATEGY_LABELS, TURTLE_ORIG='完整海龜（原版加碼對照組）')
     html = [f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>規格策略模擬上線</title>
 <style>body{{font-family:-apple-system,"Noto Sans TC",sans-serif;background:#f6f7f9;color:#1f2937;margin:0;padding:20px}}
@@ -249,7 +252,12 @@ th,td{{padding:7px 8px;border-bottom:1px solid #e5e7eb;text-align:left}}th{{back
 <div>持倉 {m['open_positions']} 檔 · 最大回撤 {m['max_drawdown_pct']}% · PF {m['profit_factor']}</div>
 <div>未實現 {m['open_unrealized']:+,.0f} 元</div></div>''')
     import live_detail
-    html.append(f'</div><h2 style="margin:22px 0 0;font-size:1.05rem">今日新訊號（{latest} 收盤後，次一交易日開盤模擬進場）</h2>')
+    c = out['books']['TURTLE_ORIG']['metrics']
+    html.append(f'</div><p class="sub" style="margin-top:10px">🔬 對照組（原始海龜加碼規則：加碼後停損上移）→ '
+                f'<a href="/reports/spec-live-TURTLE_ORIG.html">完整海龜（原版加碼對照組）</a>：'
+                f'報酬 {c["total_return_pct"]:+.2f}% · 交易 {c["trades"]} · 勝率 {c["win_rate"]}% · 平均R {c["avg_r"]} · '
+                f'最大回撤 {c["max_drawdown_pct"]}% · PF {c["profit_factor"]}</p>')
+    html.append(f'<h2 style="margin:22px 0 0;font-size:1.05rem">今日新訊號（{latest} 收盤後，次一交易日開盤模擬進場）</h2>')
     html.append('<table><tr><th>策略</th><th>標的</th><th>訊號策略</th><th>參考價</th><th>停損</th><th>目標</th><th>分數</th><th>共振數</th><th>進場狀態</th></tr>')
     for name in ('SNR', 'JINHYUNG', 'TURTLE', 'RESONANCE_W3', 'VWAP', 'SNR_B'):
         for s, status in live_detail.signal_statuses(out['books'][name]):
