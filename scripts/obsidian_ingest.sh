@@ -1,10 +1,15 @@
 #!/bin/bash
-# 每天早上 7 點掃 Obsidian Vault 的 Raw/，把新文章 ingest 進 02_知識庫（Karpathy 免 RAG 筆記法）
+# 每天早上 7 點掃 Obsidian Vault 的 Raw，把新文章 ingest 進 02_知識庫（Karpathy 免 RAG 筆記法）
 # 由 LaunchAgent 執行（每天 07:00）
+#
+# 2026-12-30 起：Google Drive 的 vault 會變成 dataless（EDEADLK），所以先同步到本機複本
+# ~/CCProject/vault-mirror 再讓 Claude 讀寫；跑完把有變動的檔案 push 回 Google Drive vault。
 
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:$PATH"
 
-VAULT="/Users/steven/Library/CloudStorage/GoogleDrive-leonh2005@gmail.com/我的雲端硬碟/📚 學習 & 筆記/第二大腦"
+DRIVE_VAULT="/Users/steven/Library/CloudStorage/GoogleDrive-leonh2005@gmail.com/我的雲端硬碟/📚 學習 & 筆記/第二大腦"
+VAULT="$HOME/CCProject/vault-mirror"
+SYNC_PY="$HOME/CCProject/scripts/sync_vault_mirror.py"
 TELEGRAM_TOKEN="$(cat "$HOME/CCProject/.secrets/telegram_token.txt")"
 TELEGRAM_CHAT_ID="7556217543"
 LOG="$HOME/CCProject/logs/obsidian_ingest.log"
@@ -17,28 +22,15 @@ send_telegram() {
     --data-urlencode "text=$1" > /dev/null 2>&1
 }
 
-if [ ! -d "$VAULT" ]; then
-  log "外接硬碟 1TOWC 未掛載，跳過本次 ingest"
-  send_telegram "🌱 Obsidian ingest 跳過：外接硬碟 1TOWC 未插上，請確認"
-  exit 0
+# ── 1) Google Drive → 本機複本（只複製讀得到的檔；dataless 略過，不動）──────────
+# INGEST_SKIP_PULL=1 可跳過（手動執行時，複本已是最新就不必等 Drive 讀取）
+if [ "${INGEST_SKIP_PULL:-0}" != "1" ]; then
+  /opt/homebrew/bin/python3 "$SYNC_PY" >> "$LOG" 2>&1 || true
 fi
 
-# 先確認 Raw/ 真的讀得到；讀不到要告警，不能像 2026-08~11 那樣靜默跳過
-# 07:00 常遇到 Google Drive 剛喚醒還在串流。2026-12-06 起：等最多 15 分鐘，
-# 期間若找不到 Drive 程序就主動 open 起來（重開機後 07:00 常常還沒被喚醒）。
-drive_running() { LC_ALL=C pgrep -f "Google Drive.app/Contents/MacOS" >/dev/null 2>&1; }
-readable=0
-for i in $(seq 1 90); do
-  if ls "$VAULT/01_原始筆記" > /dev/null 2>&1; then readable=1; break; fi
-  if [ $(( i % 6 )) -eq 1 ]; then
-    drive_running || open -a "Google Drive" >/dev/null 2>&1
-    log "Drive 尚未就緒（第 $i 次，已等待 $((i*10)) 秒），$(drive_running && echo '程序在跑' || echo '已嘗試啟動')"
-  fi
-  sleep 10
-done
-if [ "$readable" -ne 1 ]; then
-  log "ERROR: Raw/ 無法讀取：$VAULT/01_原始筆記"
-  send_telegram "⚠️ Obsidian ingest 中止：Raw/ 無法讀取（掛載或權限問題）"
+if [ ! -d "$VAULT/01_原始筆記" ]; then
+  log "ERROR: 本機 vault-mirror 不存在或沒有 01_原始筆記：$VAULT"
+  send_telegram "⚠️ Obsidian ingest 中止：本機 vault-mirror 不存在"
   exit 1
 fi
 raw_count=$(find "$VAULT/01_原始筆記" -maxdepth 1 -type f \( -iname "*.md" -o -iname "*.txt" \) | wc -l | tr -d ' ')
@@ -52,11 +44,12 @@ prompt="請依照這個 vault 內 .claude/skills/knowledge-vault-ingest/SKILL.md
 步驟：
 1. 在 vault 根目錄執行：/opt/homebrew/bin/python3 -I .claude/skills/knowledge-vault-ingest/scripts/scan_ingest_state.py
 2. 依 SKILL.md 的判定與政策處理；若 verdict 為 NO_NEW_ARTICLES，就只寫「今天沒有新文章」，不碰 Index.md，也不新增或更新任何 Wiki 頁面。
-3. 若 Scan 顯示有新 Raw，才逐一試讀；遇到 dataless / EDEADLK 就照實記在日誌，不要重試 FileProvider 調查，也不要臆測內容。
+3. 有新文章（raw_newer_than_last_ingest 或 threads_saved_newer_than_last_ingest 有值）就逐一讀取內容，整理進 02_知識庫（Sources 頁面，必要時 Concepts/Entities），更新 02_知識庫/Index.md，寫今天的 08_日誌。遇到 dataless / EDEADLK 就照實記在日誌，不要重試 FileProvider 調查，也不要臆測內容。
 
 【安全規則】
 - 只能讀寫這個 vault 目錄（$VAULT）底下的檔案，不要碰其他地方
-- 政策排除、不進 Wiki：00_收件匣（含 threads-saved、github-stars、keep）、03_專案/Threads 珍藏日報、05_資源/每週彙整、07_剪藏、09_Keep筆記、10_雜項
+- 要 ingest 的來源：01_原始筆記 與 00_收件匣/threads-saved（Steven 2026-12-30 指示：threads-saved 也要新增進 Wiki）
+- 政策排除、不進 Wiki：00_收件匣/github-stars、00_收件匣/keep、03_專案/Threads 珍藏日報、05_資源/每週彙整、07_剪藏、09_Keep筆記、10_雜項
 - 不改 01_原始筆記 任何檔案；不刪任何檔案
 - 這是無人值守自動執行，不會有人跟你互動確認；不要呼叫 claude-mem MCP
 
@@ -82,6 +75,9 @@ if [ "$exit_code" -ne 0 ] && printf '%s' "$result" | grep -qiE 'usage limit|429|
 fi
 
 log "ingest 結果 (exit=$exit_code)：$result"
+
+# ── 3) 本機複本 → Google Drive（把新增/更新的檔案寫回 vault）────────────────────
+/opt/homebrew/bin/python3 "$SYNC_PY" --push >> "$LOG" 2>&1 || true
 
 if [ "$exit_code" -eq 0 ] && [ -n "$result" ]; then
   send_telegram "🌱 Obsidian 每日 ingest 完成：
