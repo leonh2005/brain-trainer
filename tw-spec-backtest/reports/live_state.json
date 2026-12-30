@@ -1,25 +1,29 @@
 {
- "latest_date": "2026-12-29",
- "generated_at": "2026-12-29 13:44:00",
+ "latest_date": "2026-12-30",
+ "generated_at": "2026-12-30 16:58:46",
  "data_update": {
-  "status": "not_requested"
+  "status": "complete",
+  "codes_total": 1965,
+  "codes_with_rows": 1688,
+  "codes_with_latest_day": 1965,
+  "failed_batches": 0
  },
  "books": {
   "SNR": {
    "metrics": {
-    "trades": 951,
+    "trades": 952,
     "win_rate": 30.6,
-    "avg_r": -0.256,
+    "avg_r": -0.257,
     "avg_win": 10488.0,
-    "avg_loss": -6828.0,
+    "avg_loss": -6822.0,
     "profit_factor": 0.68,
-    "total_pnl": -1454655.0,
-    "total_return_pct": -72.67,
+    "total_pnl": -1457697.0,
+    "total_return_pct": -72.72,
     "max_drawdown_pct": 75.12,
     "avg_hold_bars": 5.8,
-    "costs_total": 783772.0,
-    "open_positions": 3,
-    "open_unrealized": 1381.0
+    "costs_total": 783955.0,
+    "open_positions": 4,
+    "open_unrealized": 3495.0
    },
    "open_positions": [
     {
@@ -27,7 +31,7 @@
      "strategy": "SNR",
      "entry_date": "2026-12-24",
      "entry_price": 90.5,
-     "last": 90.7,
+     "last": 99.2,
      "shares": 232,
      "units": 1,
      "entries": [
@@ -37,16 +41,16 @@
        "shares": 232
       }
      ],
-     "unrealized": 46.0,
+     "unrealized": 2018.0,
      "name": "東典光電",
-     "pct": 0.22
+     "pct": 9.61
     },
     {
      "code": "1597",
      "strategy": "SNR",
      "entry_date": "2026-12-28",
      "entry_price": 124.5,
-     "last": 134.0,
+     "last": 129.0,
      "shares": 250,
      "units": 1,
      "entries": [
@@ -56,80 +60,76 @@
        "shares": 250
       }
      ],
-     "unrealized": 2375.0,
+     "unrealized": 1125.0,
      "name": "直得",
-     "pct": 7.63
+     "pct": 3.61
     },
     {
-     "code": "2316",
+     "code": "5269",
      "strategy": "SNR",
-     "entry_date": "2026-12-29",
-     "entry_price": 158.0,
-     "last": 154.0,
-     "shares": 260,
+     "entry_date": "2026-12-30",
+     "entry_price": 1195.0,
+     "last": 1180.0,
+     "shares": 60,
      "units": 1,
      "entries": [
       {
-       "date": "2026-12-29",
-       "price": 158.0,
-       "shares": 260
+       "date": "2026-12-30",
+       "price": 1195.0,
+       "shares": 60
       }
      ],
-     "unrealized": -1040.0,
-     "name": "楠梓電",
-     "pct": -2.53
+     "unrealized": -900.0,
+     "name": "祥碩",
+     "pct": -1.26
+    },
+    {
+     "code": "3564",
+     "strategy": "SNR",
+     "entry_date": "2026-12-30",
+     "entry_price": 60.6,
+     "last": 62.8,
+     "shares": 569,
+     "units": 1,
+     "entries": [
+      {
+       "date": "2026-12-30",
+       "price": 60.6,
+       "shares": 569
+      }
+     ],
+     "unrealized": 1252.0,
+     "name": "其陽",
+     "pct": 3.63
     }
    ],
    "today_signals": [
     {
-     "code": "3564",
-     "name": "其陽",
+     "code": "2347",
+     "name": "聯強",
      "strategy": "SNR",
-     "entry_ref": 60.2,
-     "stop_ref": 55.8,
+     "entry_ref": 75.1,
+     "stop_ref": 72.4,
      "targets": [
-      75.3
+      102.5
      ],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "5269",
-     "name": "祥碩",
+     "code": "4915",
+     "name": "致伸",
      "strategy": "SNR",
-     "entry_ref": 1205.0,
-     "stop_ref": 1150.0,
+     "entry_ref": 46.2,
+     "stop_ref": 44.85,
      "targets": [
-      1375.0
+      62.9
      ],
-     "score": 87.5,
-     "res_count": 1
-    },
-    {
-     "code": "2851",
-     "name": "中再保",
-     "strategy": "SNR",
-     "entry_ref": 49.0,
-     "stop_ref": 47.35,
-     "targets": [
-      53.2
-     ],
-     "score": 87.5,
+     "score": 100.0,
      "res_count": 1
     }
    ],
    "recent_closed": [
-    {
-     "symbol": "4991",
-     "entry_time": "2026-08-07",
-     "entry_price": 443.5,
-     "exit_time": "2026-08-25",
-     "exit_price": 421.5,
-     "exit_reason": "stop",
-     "net_pnl": -3097.0,
-     "r_multiple": -1.12,
-     "name": "環宇-KY"
-    },
     {
      "symbol": "6531",
      "entry_time": "2026-08-20",
@@ -778,6 +778,17 @@
      "net_pnl": -2906.0,
      "r_multiple": -1.07,
      "name": "旭隼"
+    },
+    {
+     "symbol": "2316",
+     "entry_time": "2026-12-29",
+     "entry_price": 158.0,
+     "exit_time": "2026-12-30",
+     "exit_price": 147.0,
+     "exit_reason": "stop",
+     "net_pnl": -3042.0,
+     "r_multiple": -1.11,
+     "name": "楠梓電"
     }
    ]
   },
@@ -790,12 +801,12 @@
     "avg_loss": -6194.0,
     "profit_factor": 0.86,
     "total_pnl": -1377680.0,
-    "total_return_pct": -68.73,
+    "total_return_pct": -68.5,
     "max_drawdown_pct": 71.14,
     "avg_hold_bars": 8.5,
     "costs_total": 1274491.0,
-    "open_positions": 8,
-    "open_unrealized": 3481.0
+    "open_positions": 10,
+    "open_unrealized": 7969.0
    },
    "open_positions": [
     {
@@ -803,7 +814,7 @@
      "strategy": "JINHYUNG",
      "entry_date": "2026-12-09",
      "entry_price": 62.3,
-     "last": 62.0,
+     "last": 66.8,
      "shares": 582,
      "units": 1,
      "entries": [
@@ -813,16 +824,16 @@
        "shares": 582
       }
      ],
-     "unrealized": -175.0,
+     "unrealized": 2619.0,
      "name": "凌群",
-     "pct": -0.48
+     "pct": 7.22
     },
     {
      "code": "6150",
      "strategy": "JINHYUNG",
      "entry_date": "2026-12-14",
      "entry_price": 90.6,
-     "last": 82.2,
+     "last": 79.1,
      "shares": 173,
      "units": 1,
      "entries": [
@@ -832,16 +843,16 @@
        "shares": 173
       }
      ],
-     "unrealized": -1453.0,
+     "unrealized": -1990.0,
      "name": "撼訊",
-     "pct": -9.27
+     "pct": -12.69
     },
     {
      "code": "3293",
      "strategy": "JINHYUNG",
      "entry_date": "2026-12-17",
      "entry_price": 797.0,
-     "last": 820.0,
+     "last": 812.0,
      "shares": 84,
      "units": 1,
      "entries": [
@@ -851,16 +862,16 @@
        "shares": 84
       }
      ],
-     "unrealized": 1932.0,
+     "unrealized": 1260.0,
      "name": "鈊象",
-     "pct": 2.89
+     "pct": 1.88
     },
     {
      "code": "4105",
      "strategy": "JINHYUNG",
      "entry_date": "2026-12-18",
      "entry_price": 89.5,
-     "last": 90.6,
+     "last": 91.7,
      "shares": 819,
      "units": 1,
      "entries": [
@@ -870,16 +881,16 @@
        "shares": 819
       }
      ],
-     "unrealized": 901.0,
+     "unrealized": 1802.0,
      "name": "東洋",
-     "pct": 1.23
+     "pct": 2.46
     },
     {
      "code": "6199",
      "strategy": "JINHYUNG",
      "entry_date": "2026-12-22",
      "entry_price": 189.0,
-     "last": 192.0,
+     "last": 191.0,
      "shares": 527,
      "units": 1,
      "entries": [
@@ -889,16 +900,16 @@
        "shares": 527
       }
      ],
-     "unrealized": 1581.0,
+     "unrealized": 1054.0,
      "name": "天品",
-     "pct": 1.59
+     "pct": 1.06
     },
     {
      "code": "6690",
      "strategy": "JINHYUNG",
      "entry_date": "2026-12-22",
      "entry_price": 370.5,
-     "last": 372.0,
+     "last": 409.0,
      "shares": 49,
      "units": 1,
      "entries": [
@@ -908,16 +919,16 @@
        "shares": 49
       }
      ],
-     "unrealized": 74.0,
+     "unrealized": 1886.0,
      "name": "安碁資訊",
-     "pct": 0.4
+     "pct": 10.39
     },
     {
      "code": "6782",
      "strategy": "JINHYUNG",
      "entry_date": "2026-12-24",
      "entry_price": 354.5,
-     "last": 346.0,
+     "last": 348.0,
      "shares": 118,
      "units": 1,
      "entries": [
@@ -927,9 +938,9 @@
        "shares": 118
       }
      ],
-     "unrealized": -1003.0,
+     "unrealized": -767.0,
      "name": "視陽",
-     "pct": -2.4
+     "pct": -1.83
     },
     {
      "code": "6245",
@@ -949,197 +960,163 @@
      "unrealized": 1624.0,
      "name": "立端",
      "pct": 6.09
+    },
+    {
+     "code": "3704",
+     "strategy": "JINHYUNG",
+     "entry_date": "2026-12-30",
+     "entry_price": 57.4,
+     "last": 58.8,
+     "shares": 383,
+     "units": 1,
+     "entries": [
+      {
+       "date": "2026-12-30",
+       "price": 57.4,
+       "shares": 383
+      }
+     ],
+     "unrealized": 536.0,
+     "name": "合勤控",
+     "pct": 2.44
+    },
+    {
+     "code": "8234",
+     "strategy": "JINHYUNG",
+     "entry_date": "2026-12-30",
+     "entry_price": 83.4,
+     "last": 83.3,
+     "shares": 548,
+     "units": 1,
+     "entries": [
+      {
+       "date": "2026-12-30",
+       "price": 83.4,
+       "shares": 548
+      }
+     ],
+     "unrealized": -55.0,
+     "name": "新漢",
+     "pct": -0.12
     }
    ],
    "today_signals": [
     {
-     "code": "3704",
-     "name": "合勤控",
+     "code": "2453",
+     "name": "凌群",
      "strategy": "JINHYUNG",
-     "entry_ref": 56.1,
-     "stop_ref": 49.25,
+     "entry_ref": 66.8,
+     "stop_ref": 56.3,
      "targets": [
-      69.8
+      87.9
      ],
-     "score": 84.6,
+     "score": 79.1,
      "res_count": 1
     },
     {
-     "code": "8234",
-     "name": "新漢",
+     "code": "3147",
+     "name": "大綜",
      "strategy": "JINHYUNG",
-     "entry_ref": 82.2,
-     "stop_ref": 77.7,
+     "entry_ref": 376.0,
+     "stop_ref": 315.0,
      "targets": [
-      91.3
+      498.5
      ],
-     "score": 81.7,
+     "score": 75.2,
      "res_count": 1
     },
     {
-     "code": "6245",
-     "name": "立端",
+     "code": "3029",
+     "name": "零壹",
      "strategy": "JINHYUNG",
-     "entry_ref": 165.5,
-     "stop_ref": 138.0,
+     "entry_ref": 184.5,
+     "stop_ref": 154.5,
      "targets": [
-      221.0
+      245.0
      ],
-     "score": 78.6,
+     "score": 71.1,
      "res_count": 1
     },
     {
-     "code": "8050",
-     "name": "廣積",
+     "code": "4105",
+     "name": "東洋",
      "strategy": "JINHYUNG",
-     "entry_ref": 78.6,
-     "stop_ref": 67.6,
+     "entry_ref": 91.7,
+     "stop_ref": 89.3,
      "targets": [
-      100.5
+      96.5
      ],
-     "score": 77.8,
+     "score": 70.7,
      "res_count": 1
     },
     {
-     "code": "6690",
-     "name": "安碁資訊",
+     "code": "6214",
+     "name": "精誠",
      "strategy": "JINHYUNG",
-     "entry_ref": 372.0,
-     "stop_ref": 311.5,
+     "entry_ref": 237.0,
+     "stop_ref": 205.5,
      "targets": [
-      492.5
+      300.0
      ],
-     "score": 75.8,
+     "score": 64.2,
      "res_count": 1
     },
     {
-     "code": "8272",
-     "name": "全景軟體",
+     "code": "5490",
+     "name": "同亨",
      "strategy": "JINHYUNG",
-     "entry_ref": 228.0,
-     "stop_ref": 194.0,
+     "entry_ref": 57.0,
+     "stop_ref": 43.75,
      "targets": [
-      296.5
+      83.5
      ],
-     "score": 75.0,
+     "score": 61.4,
      "res_count": 1
     },
     {
-     "code": "6183",
-     "name": "關貿",
+     "code": "6782",
+     "name": "視陽",
      "strategy": "JINHYUNG",
-     "entry_ref": 120.0,
-     "stop_ref": 107.5,
+     "entry_ref": 348.0,
+     "stop_ref": 329.5,
      "targets": [
-      145.5
+      384.5
      ],
-     "score": 69.9,
+     "score": 61.4,
      "res_count": 1
     },
     {
-     "code": "6922",
-     "name": "宸曜",
+     "code": "2412",
+     "name": "中華電",
      "strategy": "JINHYUNG",
-     "entry_ref": 258.5,
-     "stop_ref": 239.5,
+     "entry_ref": 175.0,
+     "stop_ref": 166.5,
      "targets": [
-      297.0
+      192.0
      ],
-     "score": 68.8,
+     "score": 61.3,
      "res_count": 1
     },
     {
-     "code": "6590",
-     "name": "普鴻",
+     "code": "6752",
+     "name": "叡揚",
      "strategy": "JINHYUNG",
-     "entry_ref": 208.0,
-     "stop_ref": 176.5,
+     "entry_ref": 133.0,
+     "stop_ref": 110.0,
      "targets": [
-      271.0
+      179.5
      ],
-     "score": 66.7,
-     "res_count": 1
-    },
-    {
-     "code": "2049",
-     "name": "上銀",
-     "strategy": "JINHYUNG",
-     "entry_ref": 395.5,
-     "stop_ref": 358.0,
-     "targets": [
-      470.0
-     ],
-     "score": 64.6,
-     "res_count": 1
-    },
-    {
-     "code": "7765",
-     "name": "中華資安",
-     "strategy": "JINHYUNG",
-     "entry_ref": 707.0,
-     "stop_ref": 606.0,
-     "targets": [
-      909.0
-     ],
-     "score": 64.4,
-     "res_count": 1
-    },
-    {
-     "code": "6526",
-     "name": "達發",
-     "strategy": "JINHYUNG",
-     "entry_ref": 926.0,
-     "stop_ref": 798.0,
-     "targets": [
-      1180.0
-     ],
-     "score": 61.2,
+     "score": 59.7,
      "res_count": 1
     },
     {
      "code": "6263",
      "name": "普萊德",
      "strategy": "JINHYUNG",
-     "entry_ref": 219.0,
+     "entry_ref": 223.0,
      "stop_ref": 185.0,
      "targets": [
-      287.0
-     ],
-     "score": 61.2,
-     "res_count": 1
-    },
-    {
-     "code": "3293",
-     "name": "鈊象",
-     "strategy": "JINHYUNG",
-     "entry_ref": 820.0,
-     "stop_ref": 781.0,
-     "targets": [
-      898.0
-     ],
-     "score": 61.1,
-     "res_count": 1
-    },
-    {
-     "code": "2480",
-     "name": "敦陽科",
-     "strategy": "JINHYUNG",
-     "entry_ref": 210.5,
-     "stop_ref": 191.0,
-     "targets": [
-      249.5
-     ],
-     "score": 60.0,
-     "res_count": 1
-    },
-    {
-     "code": "4576",
-     "name": "大銀微系統",
-     "strategy": "JINHYUNG",
-     "entry_ref": 299.0,
-     "stop_ref": 266.0,
-     "targets": [
-      365.5
+      299.5
      ],
      "score": 58.2,
      "res_count": 1
@@ -1148,120 +1125,72 @@
      "code": "6614",
      "name": "資拓宏宇",
      "strategy": "JINHYUNG",
-     "entry_ref": 80.4,
-     "stop_ref": 66.2,
+     "entry_ref": 88.4,
+     "stop_ref": 66.1,
      "targets": [
-      109.0
+      133.0
      ],
-     "score": 56.2,
+     "score": 53.2,
      "res_count": 1
     },
     {
-     "code": "2412",
-     "name": "中華電",
+     "code": "6690",
+     "name": "安碁資訊",
      "strategy": "JINHYUNG",
-     "entry_ref": 172.0,
-     "stop_ref": 166.5,
+     "entry_ref": 409.0,
+     "stop_ref": 311.5,
      "targets": [
-      183.0
+      604.0
      ],
-     "score": 54.3,
-     "res_count": 1
-    },
-    {
-     "code": "3029",
-     "name": "零壹",
-     "strategy": "JINHYUNG",
-     "entry_ref": 168.5,
-     "stop_ref": 154.5,
-     "targets": [
-      196.5
-     ],
-     "score": 54.1,
-     "res_count": 1
-    },
-    {
-     "code": "2395",
-     "name": "研華",
-     "strategy": "JINHYUNG",
-     "entry_ref": 836.0,
-     "stop_ref": 761.0,
-     "targets": [
-      986.0
-     ],
-     "score": 52.7,
-     "res_count": 1
-    },
-    {
-     "code": "6752",
-     "name": "叡揚",
-     "strategy": "JINHYUNG",
-     "entry_ref": 122.0,
-     "stop_ref": 110.0,
-     "targets": [
-      146.0
-     ],
-     "score": 52.7,
-     "res_count": 1
-    },
-    {
-     "code": "4961",
-     "name": "天鈺",
-     "strategy": "JINHYUNG",
-     "entry_ref": 189.5,
-     "stop_ref": 177.5,
-     "targets": [
-      213.5
-     ],
-     "score": 51.4,
+     "score": 52.8,
      "res_count": 1
     },
     {
      "code": "7714",
      "name": "創泓科技",
      "strategy": "JINHYUNG",
-     "entry_ref": 235.0,
-     "stop_ref": 200.0,
+     "entry_ref": 256.5,
+     "stop_ref": 199.5,
      "targets": [
-      305.5
+      370.0
      ],
-     "score": 51.2,
+     "score": 48.2,
      "res_count": 1
     },
     {
      "code": "2471",
      "name": "資通",
      "strategy": "JINHYUNG",
-     "entry_ref": 91.0,
+     "entry_ref": 100.5,
      "stop_ref": 79.7,
      "targets": [
-      113.5
+      142.0
      ],
-     "score": 48.4,
+     "score": 45.4,
+     "res_count": 1
+    },
+    {
+     "code": "4576",
+     "name": "大銀微系統",
+     "strategy": "JINHYUNG",
+     "entry_ref": 303.0,
+     "stop_ref": 266.0,
+     "targets": [
+      377.5
+     ],
+     "score": 35.2,
      "res_count": 1
     },
     {
      "code": "7767",
      "name": "仁大資訊",
      "strategy": "JINHYUNG",
-     "entry_ref": 85.5,
+     "entry_ref": 94.0,
      "stop_ref": 70.9,
      "targets": [
-      114.5
+      140.5
      ],
-     "score": 47.0,
-     "res_count": 1
-    },
-    {
-     "code": "5490",
-     "name": "同亨",
-     "strategy": "JINHYUNG",
-     "entry_ref": 51.9,
-     "stop_ref": 43.75,
-     "targets": [
-      68.2
-     ],
-     "score": 44.4,
+     "score": 29.9,
      "res_count": 1
     }
    ],
@@ -1937,12 +1866,12 @@
     "avg_loss": -28974.0,
     "profit_factor": 1.46,
     "total_pnl": 8461884.0,
-    "total_return_pct": 591.19,
+    "total_return_pct": 600.51,
     "max_drawdown_pct": 60.71,
     "avg_hold_bars": 28.4,
     "costs_total": 1370766.0,
     "open_positions": 10,
-    "open_unrealized": 3370745.0
+    "open_unrealized": 3557131.0
    },
    "open_positions": [
     {
@@ -1950,7 +1879,7 @@
      "strategy": "TURTLE",
      "entry_date": "2026-09-16",
      "entry_price": 144.0,
-     "last": 172.0,
+     "last": 175.0,
      "shares": 19319,
      "units": 1,
      "entries": [
@@ -1960,16 +1889,16 @@
        "shares": 19319
       }
      ],
-     "unrealized": 540932.0,
+     "unrealized": 598889.0,
      "name": "中華電",
-     "pct": 19.44
+     "pct": 21.53
     },
     {
      "code": "2466",
      "strategy": "TURTLE",
      "entry_date": "2026-10-28",
      "entry_price": 307.0,
-     "last": 407.5,
+     "last": 450.0,
      "shares": 1127,
      "units": 1,
      "entries": [
@@ -1979,16 +1908,16 @@
        "shares": 1127
       }
      ],
-     "unrealized": 113264.0,
+     "unrealized": 161161.0,
      "name": "冠西電",
-     "pct": 32.74
+     "pct": 46.58
     },
     {
      "code": "6199",
      "strategy": "TURTLE",
      "entry_date": "2026-11-04",
      "entry_price": 165.5,
-     "last": 192.0,
+     "last": 191.0,
      "shares": 5948,
      "units": 1,
      "entries": [
@@ -1998,16 +1927,16 @@
        "shares": 5948
       }
      ],
-     "unrealized": 157622.0,
+     "unrealized": 151674.0,
      "name": "天品",
-     "pct": 16.01
+     "pct": 15.41
     },
     {
      "code": "7765",
      "strategy": "TURTLE",
      "entry_date": "2026-11-26",
      "entry_price": 291.0,
-     "last": 707.0,
+     "last": 777.0,
      "shares": 3001,
      "units": 1,
      "entries": [
@@ -2017,16 +1946,16 @@
        "shares": 3001
       }
      ],
-     "unrealized": 1248416.0,
+     "unrealized": 1458486.0,
      "name": "中華資安",
-     "pct": 142.96
+     "pct": 167.01
     },
     {
      "code": "2597",
      "strategy": "TURTLE",
      "entry_date": "2026-11-26",
      "entry_price": 194.5,
-     "last": 199.0,
+     "last": 195.0,
      "shares": 4270,
      "units": 1,
      "entries": [
@@ -2036,9 +1965,9 @@
        "shares": 4270
       }
      ],
-     "unrealized": 19215.0,
+     "unrealized": 2135.0,
      "name": "潤弘",
-     "pct": 2.31
+     "pct": 0.26
     },
     {
      "code": "1477",
@@ -2064,7 +1993,7 @@
      "strategy": "TURTLE",
      "entry_date": "2026-11-27",
      "entry_price": 320.16,
-     "last": 346.0,
+     "last": 348.0,
      "shares": 2754,
      "units": 2,
      "entries": [
@@ -2079,16 +2008,16 @@
        "shares": 1377
       }
      ],
-     "unrealized": 71163.0,
+     "unrealized": 76671.0,
      "name": "視陽",
-     "pct": 8.07
+     "pct": 8.7
     },
     {
      "code": "4174",
      "strategy": "TURTLE",
      "entry_date": "2026-12-14",
      "entry_price": 107.39,
-     "last": 173.5,
+     "last": 154.5,
      "shares": 13338,
      "units": 3,
      "entries": [
@@ -2108,16 +2037,16 @@
        "shares": 4446
       }
      ],
-     "unrealized": 881731.0,
+     "unrealized": 628309.0,
      "name": "浩鼎",
-     "pct": 61.56
+     "pct": 43.87
     },
     {
      "code": "6690",
      "strategy": "TURTLE",
      "entry_date": "2026-12-15",
      "entry_price": 328.0,
-     "last": 372.0,
+     "last": 409.0,
      "shares": 2942,
      "units": 2,
      "entries": [
@@ -2132,16 +2061,16 @@
        "shares": 1471
       }
      ],
-     "unrealized": 129433.0,
+     "unrealized": 238287.0,
      "name": "安碁資訊",
-     "pct": 13.41
+     "pct": 24.7
     },
     {
      "code": "6416",
      "strategy": "TURTLE",
      "entry_date": "2026-12-29",
      "entry_price": 195.0,
-     "last": 206.5,
+     "last": 220.5,
      "shares": 2325,
      "units": 1,
      "entries": [
@@ -2151,38 +2080,38 @@
        "shares": 2325
       }
      ],
-     "unrealized": 26738.0,
+     "unrealized": 59288.0,
      "name": "瑞祺電通",
-     "pct": 5.9
+     "pct": 13.08
     }
    ],
    "today_signals": [
     {
-     "code": "2379",
-     "name": "瑞昱",
+     "code": "7765",
+     "name": "中華資安",
      "strategy": "TURTLE",
-     "entry_ref": 911.0,
-     "stop_ref": 816.0,
+     "entry_ref": 777.0,
+     "stop_ref": 669.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "6526",
-     "name": "達發",
+     "code": "2412",
+     "name": "中華電",
      "strategy": "TURTLE",
-     "entry_ref": 926.0,
-     "stop_ref": 804.0,
+     "entry_ref": 175.0,
+     "stop_ref": 168.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "6199",
-     "name": "天品",
+     "code": "3029",
+     "name": "零壹",
      "strategy": "TURTLE",
-     "entry_ref": 192.0,
-     "stop_ref": 188.0,
+     "entry_ref": 184.5,
+     "stop_ref": 159.5,
      "targets": [],
      "score": 100.0,
      "res_count": 1
@@ -2191,28 +2120,38 @@
      "code": "6416",
      "name": "瑞祺電通",
      "strategy": "TURTLE",
-     "entry_ref": 206.5,
-     "stop_ref": 176.5,
+     "entry_ref": 220.5,
+     "stop_ref": 189.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "4540",
-     "name": "全球傳動",
+     "code": "3704",
+     "name": "合勤控",
      "strategy": "TURTLE",
-     "entry_ref": 75.0,
-     "stop_ref": 64.9,
+     "entry_ref": 58.8,
+     "stop_ref": 51.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "8050",
-     "name": "廣積",
+     "code": "6811",
+     "name": "宏碁資訊",
      "strategy": "TURTLE",
-     "entry_ref": 78.6,
-     "stop_ref": 70.3,
+     "entry_ref": 316.0,
+     "stop_ref": 268.5,
+     "targets": [],
+     "score": 100.0,
+     "res_count": 1
+    },
+    {
+     "code": "2480",
+     "name": "敦陽科",
+     "strategy": "TURTLE",
+     "entry_ref": 232.5,
+     "stop_ref": 206.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
@@ -2221,138 +2160,128 @@
      "code": "2254",
      "name": "巨鎧精密-創",
      "strategy": "TURTLE",
-     "entry_ref": 143.5,
-     "stop_ref": 139.0,
+     "entry_ref": 144.5,
+     "stop_ref": 140.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "3022",
-     "name": "威強電",
+     "code": "8272",
+     "name": "全景軟體",
      "strategy": "TURTLE",
-     "entry_ref": 102.0,
-     "stop_ref": 91.7,
+     "entry_ref": 250.5,
+     "stop_ref": 217.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "6753",
-     "name": "龍德造船",
+     "code": "1229",
+     "name": "聯華",
      "strategy": "TURTLE",
-     "entry_ref": 136.0,
-     "stop_ref": 123.0,
+     "entry_ref": 43.5,
+     "stop_ref": 41.65,
      "targets": [],
      "score": 100.0,
-     "res_count": 1
-    },
-    {
-     "code": "1536",
-     "name": "和大",
-     "strategy": "TURTLE",
-     "entry_ref": 46.75,
-     "stop_ref": 41.75,
-     "targets": [],
-     "score": 100.0,
-     "res_count": 1
-    },
-    {
-     "code": "1519",
-     "name": "華城",
-     "strategy": "TURTLE",
-     "entry_ref": 671.0,
-     "stop_ref": 601.0,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
-     "code": "5483",
-     "name": "中美晶",
-     "strategy": "TURTLE",
-     "entry_ref": 163.0,
-     "stop_ref": 145.0,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
-     "code": "5536",
-     "name": "聖暉*",
-     "strategy": "TURTLE",
-     "entry_ref": 773.0,
-     "stop_ref": 678.0,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
-     "code": "6533",
-     "name": "晶心科",
-     "strategy": "TURTLE",
-     "entry_ref": 263.0,
-     "stop_ref": 224.0,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
-     "code": "3680",
-     "name": "家登",
-     "strategy": "TURTLE",
-     "entry_ref": 420.0,
-     "stop_ref": 370.0,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
-     "code": "2353",
-     "name": "宏碁",
-     "strategy": "TURTLE",
-     "entry_ref": 30.9,
-     "stop_ref": 29.2,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
-     "code": "1503",
-     "name": "士電",
-     "strategy": "TURTLE",
-     "entry_ref": 179.0,
-     "stop_ref": 166.0,
-     "targets": [],
-     "score": 80.0,
      "res_count": 1
     },
     {
      "code": "6902",
      "name": "GOGOLOOK",
      "strategy": "TURTLE",
-     "entry_ref": 161.0,
-     "stop_ref": 141.0,
+     "entry_ref": 177.0,
+     "stop_ref": 156.0,
+     "targets": [],
+     "score": 100.0,
+     "res_count": 1
+    },
+    {
+     "code": "8374",
+     "name": "羅昇",
+     "strategy": "TURTLE",
+     "entry_ref": 79.8,
+     "stop_ref": 68.6,
+     "targets": [],
+     "score": 100.0,
+     "res_count": 1
+    },
+    {
+     "code": "4953",
+     "name": "緯致",
+     "strategy": "TURTLE",
+     "entry_ref": 134.0,
+     "stop_ref": 123.0,
+     "targets": [],
+     "score": 100.0,
+     "res_count": 1
+    },
+    {
+     "code": "2615",
+     "name": "萬海",
+     "strategy": "TURTLE",
+     "entry_ref": 108.5,
+     "stop_ref": 100.0,
      "targets": [],
      "score": 80.0,
      "res_count": 1
     },
     {
-     "code": "9945",
-     "name": "潤泰新",
+     "code": "2609",
+     "name": "陽明",
      "strategy": "TURTLE",
-     "entry_ref": 26.65,
-     "stop_ref": 25.25,
+     "entry_ref": 62.5,
+     "stop_ref": 59.2,
      "targets": [],
      "score": 80.0,
      "res_count": 1
     },
     {
-     "code": "6176",
-     "name": "瑞儀",
+     "code": "2474",
+     "name": "可成",
      "strategy": "TURTLE",
-     "entry_ref": 80.7,
-     "stop_ref": 76.1,
+     "entry_ref": 204.5,
+     "stop_ref": 194.0,
+     "targets": [],
+     "score": 80.0,
+     "res_count": 1
+    },
+    {
+     "code": "3691",
+     "name": "碩禾",
+     "strategy": "TURTLE",
+     "entry_ref": 140.5,
+     "stop_ref": 119.5,
+     "targets": [],
+     "score": 80.0,
+     "res_count": 1
+    },
+    {
+     "code": "2606",
+     "name": "裕民",
+     "strategy": "TURTLE",
+     "entry_ref": 71.0,
+     "stop_ref": 66.4,
+     "targets": [],
+     "score": 80.0,
+     "res_count": 1
+    },
+    {
+     "code": "3014",
+     "name": "聯陽",
+     "strategy": "TURTLE",
+     "entry_ref": 148.5,
+     "stop_ref": 138.5,
+     "targets": [],
+     "score": 80.0,
+     "res_count": 1
+    },
+    {
+     "code": "6706",
+     "name": "惠特",
+     "strategy": "TURTLE",
+     "entry_ref": 112.0,
+     "stop_ref": 96.6,
      "targets": [],
      "score": 80.0,
      "res_count": 1
@@ -3023,236 +2952,241 @@
   },
   "RESONANCE_W3": {
    "metrics": {
-    "trades": 1005,
-    "win_rate": 29.2,
-    "avg_r": 0.492,
-    "avg_win": 77294.0,
-    "avg_loss": -25499.0,
-    "profit_factor": 1.25,
-    "total_pnl": 4491834.0,
-    "total_return_pct": 406.46,
-    "max_drawdown_pct": 68.64,
-    "avg_hold_bars": 20.8,
-    "costs_total": 1382662.0,
+    "trades": 964,
+    "win_rate": 30.6,
+    "avg_r": 0.601,
+    "avg_win": 131347.0,
+    "avg_loss": -42230.0,
+    "profit_factor": 1.37,
+    "total_pnl": 10495124.0,
+    "total_return_pct": 940.41,
+    "max_drawdown_pct": 61.92,
+    "avg_hold_bars": 22.7,
+    "costs_total": 2047970.0,
     "open_positions": 9,
-    "open_unrealized": 3642575.0
+    "open_unrealized": 8323470.0
    },
    "open_positions": [
+    {
+     "code": "2466",
+     "strategy": "JINHYUNG+TURTLE",
+     "entry_date": "2026-10-23",
+     "entry_price": 261.5,
+     "last": 450.0,
+     "shares": 2198,
+     "units": 1,
+     "entries": [
+      {
+       "date": "2026-10-23",
+       "price": 261.5,
+       "shares": 2198
+      }
+     ],
+     "unrealized": 414323.0,
+     "name": "冠西電",
+     "pct": 72.08
+    },
+    {
+     "code": "2468",
+     "strategy": "JINHYUNG+TURTLE",
+     "entry_date": "2026-11-03",
+     "entry_price": 63.92,
+     "last": 65.0,
+     "shares": 20271,
+     "units": 3,
+     "entries": [
+      {
+       "date": "2026-11-03",
+       "price": 61.9,
+       "shares": 6757
+      },
+      {
+       "date": "2026-11-05",
+       "price": 63.95,
+       "shares": 6757
+      },
+      {
+       "date": "2026-11-09",
+       "price": 65.9,
+       "shares": 6757
+      }
+     ],
+     "unrealized": 21960.0,
+     "name": "華經",
+     "pct": 1.69
+    },
     {
      "code": "7765",
      "strategy": "JINHYUNG+TURTLE",
      "entry_date": "2026-11-26",
      "entry_price": 305.83,
-     "last": 707.0,
-     "shares": 7240,
+     "last": 777.0,
+     "shares": 14068,
      "units": 4,
      "entries": [
       {
        "date": "2026-11-26",
        "price": 291.0,
-       "shares": 1810
+       "shares": 3517
       },
       {
        "date": "2026-11-27",
        "price": 301.14,
-       "shares": 1810
+       "shares": 3517
       },
       {
        "date": "2026-11-30",
        "price": 310.78,
-       "shares": 1810
+       "shares": 3517
       },
       {
        "date": "2026-12-01",
        "price": 320.42,
-       "shares": 1810
+       "shares": 3517
       }
      ],
-     "unrealized": 2904435.0,
+     "unrealized": 6628349.0,
      "name": "中華資安",
-     "pct": 131.17
+     "pct": 154.06
     },
     {
      "code": "6782",
      "strategy": "JINHYUNG+TURTLE",
      "entry_date": "2026-11-27",
      "entry_price": 320.16,
-     "last": 346.0,
-     "shares": 1654,
+     "last": 348.0,
+     "shares": 3200,
      "units": 2,
      "entries": [
       {
        "date": "2026-11-27",
        "price": 315.5,
-       "shares": 827
+       "shares": 1600
       },
       {
        "date": "2026-12-01",
        "price": 324.82,
-       "shares": 827
+       "shares": 1600
       }
      ],
-     "unrealized": 42739.0,
+     "unrealized": 89088.0,
      "name": "視陽",
-     "pct": 8.07
+     "pct": 8.7
     },
     {
      "code": "8415",
      "strategy": "JINHYUNG+TURTLE",
      "entry_date": "2026-12-02",
-     "entry_price": 47.13,
+     "entry_price": 46.56,
      "last": 50.9,
-     "shares": 29740,
-     "units": 4,
+     "shares": 44526,
+     "units": 3,
      "entries": [
       {
        "date": "2026-12-02",
        "price": 45.4,
-       "shares": 7435
+       "shares": 14842
       },
       {
        "date": "2026-12-03",
        "price": 46.58,
-       "shares": 7435
+       "shares": 14842
       },
       {
        "date": "2026-12-04",
        "price": 47.71,
-       "shares": 7435
-      },
-      {
-       "date": "2026-12-07",
-       "price": 48.84,
-       "shares": 7435
+       "shares": 14842
       }
      ],
-     "unrealized": 112045.0,
+     "unrealized": 193094.0,
      "name": "大國鋼",
-     "pct": 8.0
-    },
-    {
-     "code": "2466",
-     "strategy": "JINHYUNG+RANDOM",
-     "entry_date": "2026-12-07",
-     "entry_price": 399.0,
-     "last": 407.5,
-     "shares": 400,
-     "units": 1,
-     "entries": [
-      {
-       "date": "2026-12-07",
-       "price": 399.0,
-       "shares": 400
-      }
-     ],
-     "unrealized": 3400.0,
-     "name": "冠西電",
-     "pct": 2.13
-    },
-    {
-     "code": "6150",
-     "strategy": "JINHYUNG+TURTLE",
-     "entry_date": "2026-12-09",
-     "entry_price": 80.4,
-     "last": 82.2,
-     "shares": 4953,
-     "units": 1,
-     "entries": [
-      {
-       "date": "2026-12-09",
-       "price": 80.4,
-       "shares": 4953
-      }
-     ],
-     "unrealized": 8915.0,
-     "name": "撼訊",
-     "pct": 2.24
+     "pct": 9.32
     },
     {
      "code": "4174",
      "strategy": "JINHYUNG+TURTLE",
      "entry_date": "2026-12-10",
      "entry_price": 97.05,
-     "last": 173.5,
-     "shares": 6336,
+     "last": 154.5,
+     "shares": 12603,
      "units": 3,
      "entries": [
       {
        "date": "2026-12-10",
        "price": 93.1,
-       "shares": 2112
+       "shares": 4201
       },
       {
        "date": "2026-12-11",
        "price": 96.95,
-       "shares": 2112
+       "shares": 4201
       },
       {
        "date": "2026-12-14",
        "price": 101.1,
-       "shares": 2112
+       "shares": 4201
       }
      ],
-     "unrealized": 484387.0,
+     "unrealized": 724042.0,
      "name": "浩鼎",
-     "pct": 78.77
+     "pct": 59.2
     },
     {
      "code": "6690",
      "strategy": "JINHYUNG+TURTLE",
      "entry_date": "2026-12-15",
      "entry_price": 322.0,
-     "last": 372.0,
-     "shares": 987,
+     "last": 409.0,
+     "shares": 1956,
      "units": 1,
      "entries": [
       {
        "date": "2026-12-15",
        "price": 322.0,
-       "shares": 987
+       "shares": 1956
       }
      ],
-     "unrealized": 49350.0,
+     "unrealized": 170172.0,
      "name": "安碁資訊",
-     "pct": 15.53
-    },
-    {
-     "code": "7714",
-     "strategy": "JINHYUNG+TURTLE",
-     "entry_date": "2026-12-15",
-     "entry_price": 219.0,
-     "last": 235.0,
-     "shares": 1142,
-     "units": 1,
-     "entries": [
-      {
-       "date": "2026-12-15",
-       "price": 219.0,
-       "shares": 1142
-      }
-     ],
-     "unrealized": 18272.0,
-     "name": "創泓科技",
-     "pct": 7.31
+     "pct": 27.02
     },
     {
      "code": "6416",
      "strategy": "JINHYUNG+TURTLE",
      "entry_date": "2026-12-29",
      "entry_price": 195.0,
-     "last": 206.5,
-     "shares": 1655,
+     "last": 220.5,
+     "shares": 3233,
      "units": 1,
      "entries": [
       {
        "date": "2026-12-29",
        "price": 195.0,
-       "shares": 1655
+       "shares": 3233
       }
      ],
-     "unrealized": 19032.0,
+     "unrealized": 82442.0,
      "name": "瑞祺電通",
-     "pct": 5.9
+     "pct": 13.08
+    },
+    {
+     "code": "8272",
+     "strategy": "JINHYUNG+TURTLE",
+     "entry_date": "2026-12-30",
+     "entry_price": 250.5,
+     "last": 250.5,
+     "shares": 1748,
+     "units": 1,
+     "entries": [
+      {
+       "date": "2026-12-30",
+       "price": 250.5,
+       "shares": 1748
+      }
+     ],
+     "unrealized": 0.0,
+     "name": "全景軟體",
+     "pct": 0.0
     }
    ],
    "today_signals": [
@@ -3260,40 +3194,48 @@
      "code": "7765",
      "name": "中華資安",
      "strategy": "JINHYUNG+TURTLE",
-     "entry_ref": 707.0,
-     "stop_ref": 606.0,
-     "targets": [
-      909.0
-     ],
-     "score": 100.0,
-     "res_count": 2
-    },
-    {
-     "code": "6526",
-     "name": "達發",
-     "strategy": "JINHYUNG+TURTLE",
-     "entry_ref": 926.0,
-     "stop_ref": 804.0,
+     "entry_ref": 777.0,
+     "stop_ref": 669.0,
      "targets": [],
      "score": 100.0,
      "res_count": 2
     },
     {
-     "code": "6416",
-     "name": "瑞祺電通",
+     "code": "2412",
+     "name": "中華電",
      "strategy": "JINHYUNG+TURTLE",
-     "entry_ref": 206.5,
-     "stop_ref": 176.5,
+     "entry_ref": 175.0,
+     "stop_ref": 168.0,
      "targets": [],
      "score": 100.0,
      "res_count": 2
     },
     {
-     "code": "8050",
-     "name": "廣積",
+     "code": "3029",
+     "name": "零壹",
      "strategy": "JINHYUNG+TURTLE",
-     "entry_ref": 78.6,
-     "stop_ref": 70.3,
+     "entry_ref": 184.5,
+     "stop_ref": 159.5,
+     "targets": [],
+     "score": 100.0,
+     "res_count": 2
+    },
+    {
+     "code": "3704",
+     "name": "合勤控",
+     "strategy": "JINHYUNG+TURTLE",
+     "entry_ref": 58.8,
+     "stop_ref": 51.0,
+     "targets": [],
+     "score": 100.0,
+     "res_count": 2
+    },
+    {
+     "code": "2480",
+     "name": "敦陽科",
+     "strategy": "JINHYUNG+TURTLE",
+     "entry_ref": 232.5,
+     "stop_ref": 206.0,
      "targets": [],
      "score": 100.0,
      "res_count": 2
@@ -3302,84 +3244,101 @@
      "code": "8272",
      "name": "全景軟體",
      "strategy": "JINHYUNG+TURTLE",
-     "entry_ref": 228.0,
-     "stop_ref": 194.0,
-     "targets": [
-      296.5
-     ],
+     "entry_ref": 250.5,
+     "stop_ref": 217.0,
+     "targets": [],
      "score": 100.0,
-     "res_count": 2
-    },
-    {
-     "code": "6922",
-     "name": "宸曜",
-     "strategy": "JINHYUNG+TURTLE",
-     "entry_ref": 258.5,
-     "stop_ref": 239.5,
-     "targets": [
-      297.0
-     ],
-     "score": 100.0,
-     "res_count": 2
-    },
-    {
-     "code": "2851",
-     "name": "中再保",
-     "strategy": "SNR+TURTLE",
-     "entry_ref": 49.0,
-     "stop_ref": 47.35,
-     "targets": [
-      53.2
-     ],
-     "score": 87.5,
-     "res_count": 2
-    },
-    {
-     "code": "6245",
-     "name": "立端",
-     "strategy": "JINHYUNG+RANDOM",
-     "entry_ref": 165.5,
-     "stop_ref": 138.0,
-     "targets": [
-      221.0
-     ],
-     "score": 81.6,
      "res_count": 2
     }
    ],
    "recent_closed": [
     {
-     "symbol": "2059",
-     "entry_time": "2026-06-12",
-     "entry_price": 6975.41,
-     "exit_time": "2026-06-22",
-     "exit_price": 7240.0,
+     "symbol": "6715",
+     "entry_time": "2026-03-10",
+     "entry_price": 243.94,
+     "exit_time": "2026-06-08",
+     "exit_price": 418.67,
+     "exit_reason": "trail",
+     "net_pnl": 274233.0,
+     "r_multiple": 4.28,
+     "name": "嘉基"
+    },
+    {
+     "symbol": "3006",
+     "entry_time": "2026-05-15",
+     "entry_price": 248.56,
+     "exit_time": "2026-06-08",
+     "exit_price": 199.06,
+     "exit_reason": "stop",
+     "net_pnl": -618652.0,
+     "r_multiple": -6.87,
+     "name": "晶豪科"
+    },
+    {
+     "symbol": "2408",
+     "entry_time": "2026-06-02",
+     "entry_price": 406.92,
+     "exit_time": "2026-06-08",
+     "exit_price": 322.46,
+     "exit_reason": "stop",
+     "net_pnl": -217538.0,
+     "r_multiple": -2.4,
+     "name": "南亞科"
+    },
+    {
+     "symbol": "2379",
+     "entry_time": "2026-06-09",
+     "entry_price": 570.77,
+     "exit_time": "2026-06-10",
+     "exit_price": 630.0,
      "exit_reason": "target",
-     "net_pnl": 8767.0,
-     "r_multiple": 0.22,
-     "name": "川湖"
+     "net_pnl": 220592.0,
+     "r_multiple": 2.71,
+     "name": "瑞昱"
     },
     {
-     "symbol": "6285",
-     "entry_time": "2026-05-20",
-     "entry_price": 305.38,
-     "exit_time": "2026-06-23",
-     "exit_price": 251.0,
+     "symbol": "4939",
+     "entry_time": "2026-06-09",
+     "entry_price": 67.19,
+     "exit_time": "2026-06-11",
+     "exit_price": 57.2,
      "exit_reason": "stop",
-     "net_pnl": -206858.0,
-     "r_multiple": -5.55,
-     "name": "啟碁"
+     "net_pnl": -189926.0,
+     "r_multiple": -2.33,
+     "name": "亞電"
     },
     {
-     "symbol": "3450",
-     "entry_time": "2026-06-24",
-     "entry_price": 587.0,
+     "symbol": "2881",
+     "entry_time": "2026-06-12",
+     "entry_price": 123.33,
+     "exit_time": "2026-06-17",
+     "exit_price": 131.5,
+     "exit_reason": "target",
+     "net_pnl": 81004.0,
+     "r_multiple": 1.03,
+     "name": "富邦金"
+    },
+    {
+     "symbol": "2308",
+     "entry_time": "2026-04-13",
+     "entry_price": 1771.24,
+     "exit_time": "2026-06-24",
+     "exit_price": 1995.0,
+     "exit_reason": "trail",
+     "net_pnl": 303804.0,
+     "r_multiple": 3.88,
+     "name": "台達電"
+    },
+    {
+     "symbol": "3008",
+     "entry_time": "2026-06-18",
+     "entry_price": 5149.84,
      "exit_time": "2026-06-29",
-     "exit_price": 518.0,
+     "exit_price": 4505.0,
      "exit_reason": "stop",
-     "net_pnl": -47189.0,
-     "r_multiple": -1.05,
-     "name": "聯鈞"
+     "net_pnl": -199984.0,
+     "r_multiple": -2.37,
+     "name": "大立光"
     },
     {
      "symbol": "5347",
@@ -3388,7 +3347,7 @@
      "exit_time": "2026-07-02",
      "exit_price": 191.0,
      "exit_reason": "stop",
-     "net_pnl": -47374.0,
+     "net_pnl": -88547.0,
      "r_multiple": -1.07,
      "name": "世界"
     },
@@ -3399,20 +3358,9 @@
      "exit_time": "2026-07-07",
      "exit_price": 495.75,
      "exit_reason": "trail",
-     "net_pnl": 334666.0,
+     "net_pnl": 706071.0,
      "r_multiple": 10.63,
      "name": "訊芯-KY"
-    },
-    {
-     "symbol": "6223",
-     "entry_time": "2026-07-03",
-     "entry_price": 7145.6,
-     "exit_time": "2026-07-07",
-     "exit_price": 6290.0,
-     "exit_reason": "stop",
-     "net_pnl": -47842.0,
-     "r_multiple": -1.04,
-     "name": "旺矽"
     },
     {
      "symbol": "4931",
@@ -3421,20 +3369,42 @@
      "exit_time": "2026-07-08",
      "exit_price": 271.5,
      "exit_reason": "time",
-     "net_pnl": -3373.0,
+     "net_pnl": -7109.0,
      "r_multiple": -0.09,
      "name": "新盛力"
     },
     {
-     "symbol": "1409",
-     "entry_time": "2026-07-08",
-     "entry_price": 31.71,
-     "exit_time": "2026-07-09",
-     "exit_price": 27.75,
+     "symbol": "2855",
+     "entry_time": "2026-06-09",
+     "entry_price": 51.53,
+     "exit_time": "2026-07-08",
+     "exit_price": 50.3,
+     "exit_reason": "time",
+     "net_pnl": -20019.0,
+     "r_multiple": -0.25,
+     "name": "統一證"
+    },
+    {
+     "symbol": "6173",
+     "entry_time": "2026-07-03",
+     "entry_price": 325.35,
+     "exit_time": "2026-07-08",
+     "exit_price": 284.2,
      "exit_reason": "stop",
-     "net_pnl": -44899.0,
+     "net_pnl": -84032.0,
      "r_multiple": -1.05,
-     "name": "新纖"
+     "name": "信昌電"
+    },
+    {
+     "symbol": "8926",
+     "entry_time": "2026-06-11",
+     "entry_price": 78.02,
+     "exit_time": "2026-07-13",
+     "exit_price": 69.2,
+     "exit_reason": "trail",
+     "net_pnl": -290706.0,
+     "r_multiple": -3.63,
+     "name": "台汽電"
     },
     {
      "symbol": "6213",
@@ -3443,42 +3413,75 @@
      "exit_time": "2026-07-13",
      "exit_price": 359.5,
      "exit_reason": "stop",
-     "net_pnl": -45759.0,
+     "net_pnl": -82050.0,
      "r_multiple": -1.06,
      "name": "聯茂"
     },
     {
+     "symbol": "6488",
+     "entry_time": "2026-07-09",
+     "entry_price": 1314.94,
+     "exit_time": "2026-07-13",
+     "exit_price": 1474.28,
+     "exit_reason": "target",
+     "net_pnl": 63608.0,
+     "r_multiple": 0.82,
+     "name": "環球晶"
+    },
+    {
      "symbol": "2327",
-     "entry_time": "2026-05-05",
-     "entry_price": 342.55,
+     "entry_time": "2026-05-21",
+     "entry_price": 565.56,
      "exit_time": "2026-07-14",
      "exit_price": 777.0,
      "exit_reason": "trail",
-     "net_pnl": 476439.0,
-     "r_multiple": 11.64,
+     "net_pnl": 345634.0,
+     "r_multiple": 4.24,
      "name": "國巨*"
     },
     {
-     "symbol": "3236",
-     "entry_time": "2026-05-21",
-     "entry_price": 47.38,
+     "symbol": "2344",
+     "entry_time": "2026-06-02",
+     "entry_price": 179.92,
      "exit_time": "2026-07-14",
-     "exit_price": 53.78,
+     "exit_price": 161.02,
      "exit_reason": "trail",
-     "net_pnl": 121746.0,
-     "r_multiple": 3.36,
-     "name": "千如"
+     "net_pnl": -251622.0,
+     "r_multiple": -2.78,
+     "name": "華邦電"
     },
     {
-     "symbol": "6173",
-     "entry_time": "2026-05-26",
-     "entry_price": 230.8,
+     "symbol": "2409",
+     "entry_time": "2026-06-25",
+     "entry_price": 30.43,
      "exit_time": "2026-07-14",
-     "exit_price": 253.25,
+     "exit_price": 27.05,
+     "exit_reason": "stop",
+     "net_pnl": -90344.0,
+     "r_multiple": -1.05,
+     "name": "友達"
+    },
+    {
+     "symbol": "3374",
+     "entry_time": "2026-07-09",
+     "entry_price": 345.0,
+     "exit_time": "2026-07-16",
+     "exit_price": 412.5,
+     "exit_reason": "target",
+     "net_pnl": 84446.0,
+     "r_multiple": 1.09,
+     "name": "精材"
+    },
+    {
+     "symbol": "3037",
+     "entry_time": "2026-02-24",
+     "entry_price": 410.16,
+     "exit_time": "2026-07-17",
+     "exit_price": 793.0,
      "exit_reason": "trail",
-     "net_pnl": 96175.0,
-     "r_multiple": 2.4,
-     "name": "信昌電"
+     "net_pnl": 453800.0,
+     "r_multiple": 6.52,
+     "name": "欣興"
     },
     {
      "symbol": "2330",
@@ -3487,7 +3490,7 @@
      "exit_time": "2026-07-17",
      "exit_price": 2270.74,
      "exit_reason": "trail",
-     "net_pnl": -940.0,
+     "net_pnl": -2026.0,
      "r_multiple": -0.02,
      "name": "台積電"
     },
@@ -3498,19 +3501,19 @@
      "exit_time": "2026-07-17",
      "exit_price": 150.0,
      "exit_reason": "stop",
-     "net_pnl": -68669.0,
+     "net_pnl": -126503.0,
      "r_multiple": -1.69,
      "name": "合晶"
     },
     {
      "symbol": "6488",
-     "entry_time": "2026-07-15",
-     "entry_price": 1578.91,
+     "entry_time": "2026-07-14",
+     "entry_price": 1520.56,
      "exit_time": "2026-07-17",
      "exit_price": 1230.0,
      "exit_reason": "stop",
-     "net_pnl": -51476.0,
-     "r_multiple": -1.3,
+     "net_pnl": -217707.0,
+     "r_multiple": -2.9,
      "name": "環球晶"
     },
     {
@@ -3520,31 +3523,9 @@
      "exit_time": "2026-07-17",
      "exit_price": 423.5,
      "exit_reason": "stop",
-     "net_pnl": -45722.0,
+     "net_pnl": -84912.0,
      "r_multiple": -1.15,
      "name": "台勝科"
-    },
-    {
-     "symbol": "6672",
-     "entry_time": "2026-03-25",
-     "entry_price": 127.7,
-     "exit_time": "2026-07-20",
-     "exit_price": 221.0,
-     "exit_reason": "trail",
-     "net_pnl": 212288.0,
-     "r_multiple": 6.74,
-     "name": "騰輝電子-KY"
-    },
-    {
-     "symbol": "2303",
-     "entry_time": "2026-05-15",
-     "entry_price": 115.9,
-     "exit_time": "2026-07-20",
-     "exit_price": 129.5,
-     "exit_reason": "trail",
-     "net_pnl": 123196.0,
-     "r_multiple": 2.97,
-     "name": "聯電"
     },
     {
      "symbol": "5483",
@@ -3553,7 +3534,7 @@
      "exit_time": "2026-07-20",
      "exit_price": 221.5,
      "exit_reason": "stop",
-     "net_pnl": -92602.0,
+     "net_pnl": -172086.0,
      "r_multiple": -2.32,
      "name": "中美晶"
     },
@@ -3564,9 +3545,20 @@
      "exit_time": "2026-07-21",
      "exit_price": 78.3,
      "exit_reason": "stop",
-     "net_pnl": -78640.0,
+     "net_pnl": -147444.0,
      "r_multiple": -2.09,
      "name": "千附"
+    },
+    {
+     "symbol": "2466",
+     "entry_time": "2026-07-20",
+     "entry_price": 122.5,
+     "exit_time": "2026-07-23",
+     "exit_price": 105.97,
+     "exit_reason": "stop",
+     "net_pnl": -74939.0,
+     "r_multiple": -1.06,
+     "name": "冠西電"
     },
     {
      "symbol": "2634",
@@ -3575,63 +3567,52 @@
      "exit_time": "2026-07-23",
      "exit_price": 63.0,
      "exit_reason": "stop",
-     "net_pnl": -37896.0,
+     "net_pnl": -73628.0,
      "r_multiple": -1.04,
      "name": "漢翔"
     },
     {
-     "symbol": "6505",
-     "entry_time": "2026-07-22",
-     "entry_price": 88.56,
-     "exit_time": "2026-07-27",
-     "exit_price": 77.2,
-     "exit_reason": "stop",
-     "net_pnl": -83812.0,
-     "r_multiple": -2.3,
-     "name": "台塑化"
-    },
-    {
-     "symbol": "3374",
-     "entry_time": "2026-07-13",
-     "entry_price": 389.33,
-     "exit_time": "2026-07-28",
-     "exit_price": 311.0,
-     "exit_reason": "stop",
-     "net_pnl": -223918.0,
-     "r_multiple": -5.28,
-     "name": "精材"
-    },
-    {
      "symbol": "1303",
-     "entry_time": "2026-06-23",
-     "entry_price": 159.15,
-     "exit_time": "2026-07-29",
-     "exit_price": 141.0,
-     "exit_reason": "trail",
-     "net_pnl": -78426.0,
-     "r_multiple": -1.69,
+     "entry_time": "2026-07-14",
+     "entry_price": 211.24,
+     "exit_time": "2026-07-27",
+     "exit_price": 169.5,
+     "exit_reason": "stop",
+     "net_pnl": -286248.0,
+     "r_multiple": -3.81,
      "name": "南亞"
     },
     {
-     "symbol": "6525",
-     "entry_time": "2026-07-21",
-     "entry_price": 155.5,
-     "exit_time": "2026-07-29",
-     "exit_price": 117.5,
+     "symbol": "6505",
+     "entry_time": "2026-07-22",
+     "entry_price": 89.6,
+     "exit_time": "2026-07-27",
+     "exit_price": 77.2,
      "exit_reason": "stop",
-     "net_pnl": -36772.0,
-     "r_multiple": -1.03,
-     "name": "捷敏-KY"
+     "net_pnl": -265775.0,
+     "r_multiple": -3.76,
+     "name": "台塑化"
+    },
+    {
+     "symbol": "4541",
+     "entry_time": "2026-07-15",
+     "entry_price": 73.28,
+     "exit_time": "2026-07-29",
+     "exit_price": 62.2,
+     "exit_reason": "stop",
+     "net_pnl": -432760.0,
+     "r_multiple": -5.84,
+     "name": "晟田"
     },
     {
      "symbol": "8039",
-     "entry_time": "2026-07-22",
-     "entry_price": 230.36,
+     "entry_time": "2026-07-17",
+     "entry_price": 200.32,
      "exit_time": "2026-07-29",
-     "exit_price": 179.5,
+     "exit_price": 177.0,
      "exit_reason": "stop",
-     "net_pnl": -94192.0,
-     "r_multiple": -2.59,
+     "net_pnl": -314059.0,
+     "r_multiple": -4.27,
      "name": "台虹"
     },
     {
@@ -3641,7 +3622,7 @@
      "exit_time": "2026-08-06",
      "exit_price": 43.25,
      "exit_reason": "stop",
-     "net_pnl": -40484.0,
+     "net_pnl": -77114.0,
      "r_multiple": -1.22,
      "name": "上海商銀"
     },
@@ -3652,20 +3633,9 @@
      "exit_time": "2026-08-14",
      "exit_price": 80.8,
      "exit_reason": "stop",
-     "net_pnl": -37310.0,
+     "net_pnl": -70335.0,
      "r_multiple": -1.1,
      "name": "東和鋼鐵"
-    },
-    {
-     "symbol": "6187",
-     "entry_time": "2026-08-11",
-     "entry_price": 1170.0,
-     "exit_time": "2026-09-08",
-     "exit_price": 1380.0,
-     "exit_reason": "time",
-     "net_pnl": 25256.0,
-     "r_multiple": 0.75,
-     "name": "萬潤"
     },
     {
      "symbol": "2027",
@@ -3674,31 +3644,20 @@
      "exit_time": "2026-09-11",
      "exit_price": 46.45,
      "exit_reason": "trail",
-     "net_pnl": 2532.0,
+     "net_pnl": 4773.0,
      "r_multiple": 0.07,
      "name": "大成鋼"
     },
     {
-     "symbol": "3406",
-     "entry_time": "2026-09-10",
-     "entry_price": 1125.0,
-     "exit_time": "2026-09-14",
-     "exit_price": 966.0,
-     "exit_reason": "stop",
-     "net_pnl": -38630.0,
-     "r_multiple": -1.04,
-     "name": "玉晶光"
-    },
-    {
-     "symbol": "6467",
-     "entry_time": "2026-09-14",
-     "entry_price": 292.0,
-     "exit_time": "2026-09-15",
-     "exit_price": 249.0,
-     "exit_reason": "stop",
-     "net_pnl": -39700.0,
-     "r_multiple": -1.04,
-     "name": "泰合"
+     "symbol": "8039",
+     "entry_time": "2026-08-17",
+     "entry_price": 274.5,
+     "exit_time": "2026-09-17",
+     "exit_price": 256.5,
+     "exit_reason": "trail",
+     "net_pnl": -27374.0,
+     "r_multiple": -0.44,
+     "name": "台虹"
     },
     {
      "symbol": "6669",
@@ -3707,9 +3666,20 @@
      "exit_time": "2026-10-15",
      "exit_price": 1900.0,
      "exit_reason": "trail",
-     "net_pnl": -14736.0,
+     "net_pnl": -28019.0,
      "r_multiple": -0.43,
      "name": "緯穎"
+    },
+    {
+     "symbol": "2305",
+     "entry_time": "2026-09-18",
+     "entry_price": 57.8,
+     "exit_time": "2026-10-22",
+     "exit_price": 53.1,
+     "exit_reason": "trail",
+     "net_pnl": -39697.0,
+     "r_multiple": -0.54,
+     "name": "全友"
     },
     {
      "symbol": "6505",
@@ -3718,19 +3688,19 @@
      "exit_time": "2026-10-22",
      "exit_price": 105.0,
      "exit_reason": "stop",
-     "net_pnl": -42208.0,
+     "net_pnl": -78155.0,
      "r_multiple": -1.05,
      "name": "台塑化"
     },
     {
      "symbol": "3441",
      "entry_time": "2026-09-14",
-     "entry_price": 170.67,
+     "entry_price": 167.5,
      "exit_time": "2026-10-30",
      "exit_price": 177.0,
      "exit_reason": "trail",
-     "net_pnl": 16802.0,
-     "r_multiple": 0.44,
+     "net_pnl": 24644.0,
+     "r_multiple": 0.35,
      "name": "聯一光"
     },
     {
@@ -3740,7 +3710,7 @@
      "exit_time": "2026-10-30",
      "exit_price": 297.0,
      "exit_reason": "trail",
-     "net_pnl": -31350.0,
+     "net_pnl": -59141.0,
      "r_multiple": -0.82,
      "name": "統新"
     },
@@ -3751,7 +3721,7 @@
      "exit_time": "2026-11-04",
      "exit_price": 43.1,
      "exit_reason": "trail",
-     "net_pnl": 39558.0,
+     "net_pnl": 71666.0,
      "r_multiple": 0.92,
      "name": "永豐金"
     },
@@ -3762,64 +3732,42 @@
      "exit_time": "2026-11-04",
      "exit_price": 40.2,
      "exit_reason": "trail",
-     "net_pnl": 30749.0,
+     "net_pnl": 57906.0,
      "r_multiple": 0.92,
      "name": "台新新光金"
     },
     {
-     "symbol": "5475",
-     "entry_time": "2026-10-23",
-     "entry_price": 196.5,
-     "exit_time": "2026-11-06",
-     "exit_price": 149.5,
-     "exit_reason": "stop",
-     "net_pnl": -55097.0,
-     "r_multiple": -1.37,
-     "name": "德宏"
-    },
-    {
      "symbol": "2603",
-     "entry_time": "2026-11-02",
-     "entry_price": 271.5,
+     "entry_time": "2026-11-05",
+     "entry_price": 270.0,
      "exit_time": "2026-11-06",
      "exit_price": 239.5,
      "exit_reason": "stop",
-     "net_pnl": -81264.0,
-     "r_multiple": -2.07,
+     "net_pnl": -202112.0,
+     "r_multiple": -2.75,
      "name": "長榮"
     },
     {
-     "symbol": "2468",
-     "entry_time": "2026-11-05",
-     "entry_price": 66.6,
-     "exit_time": "2026-11-06",
-     "exit_price": 53.0,
-     "exit_reason": "stop",
-     "net_pnl": -39948.0,
-     "r_multiple": -1.05,
-     "name": "華經"
-    },
-    {
      "symbol": "2465",
-     "entry_time": "2026-11-05",
-     "entry_price": 125.0,
-     "exit_time": "2026-11-06",
-     "exit_price": 107.5,
-     "exit_reason": "stop",
-     "net_pnl": -54839.0,
-     "r_multiple": -1.44,
+     "entry_time": "2026-11-03",
+     "entry_price": 119.5,
+     "exit_time": "2026-11-10",
+     "exit_price": 135.5,
+     "exit_reason": "target",
+     "net_pnl": 59672.0,
+     "r_multiple": 0.79,
      "name": "麗臺"
     },
     {
-     "symbol": "2610",
+     "symbol": "6467",
      "entry_time": "2026-11-09",
-     "entry_price": 21.35,
-     "exit_time": "2026-11-10",
-     "exit_price": 22.55,
-     "exit_reason": "target",
-     "net_pnl": 89494.0,
-     "r_multiple": 2.43,
-     "name": "華航"
+     "entry_price": 250.5,
+     "exit_time": "2026-11-11",
+     "exit_price": 226.0,
+     "exit_reason": "stop",
+     "net_pnl": -75170.0,
+     "r_multiple": -1.07,
+     "name": "泰合"
     },
     {
      "symbol": "3029",
@@ -3828,74 +3776,52 @@
      "exit_time": "2026-11-17",
      "exit_price": 122.5,
      "exit_reason": "stop",
-     "net_pnl": -41838.0,
+     "net_pnl": -81290.0,
      "r_multiple": -1.1,
      "name": "零壹"
     },
     {
-     "symbol": "6233",
-     "entry_time": "2026-11-12",
-     "entry_price": 35.85,
-     "exit_time": "2026-11-17",
-     "exit_price": 31.15,
-     "exit_reason": "stop",
-     "net_pnl": -39558.0,
-     "r_multiple": -1.04,
-     "name": "旺玖"
-    },
-    {
      "symbol": "2884",
      "entry_time": "2026-07-21",
-     "entry_price": 36.32,
+     "entry_price": 35.9,
      "exit_time": "2026-11-18",
      "exit_price": 42.1,
      "exit_reason": "trail",
-     "net_pnl": 374328.0,
-     "r_multiple": 10.47,
+     "net_pnl": 256433.0,
+     "r_multiple": 3.75,
      "name": "玉山金"
     },
     {
-     "symbol": "2610",
-     "entry_time": "2026-11-11",
-     "entry_price": 22.8,
+     "symbol": "2892",
+     "entry_time": "2026-07-28",
+     "entry_price": 33.8,
      "exit_time": "2026-11-20",
-     "exit_price": 21.75,
-     "exit_reason": "stop",
-     "net_pnl": -42956.0,
-     "r_multiple": -1.15,
-     "name": "華航"
-    },
-    {
-     "symbol": "2618",
-     "entry_time": "2026-11-18",
-     "entry_price": 48.25,
-     "exit_time": "2026-11-20",
-     "exit_price": 45.3,
-     "exit_reason": "stop",
-     "net_pnl": -40713.0,
-     "r_multiple": -1.09,
-     "name": "長榮航"
+     "exit_price": 37.55,
+     "exit_reason": "trail",
+     "net_pnl": 489295.0,
+     "r_multiple": 7.34,
+     "name": "第一金"
     },
     {
      "symbol": "9933",
-     "entry_time": "2026-11-19",
-     "entry_price": 58.1,
+     "entry_time": "2026-11-18",
+     "entry_price": 57.53,
      "exit_time": "2026-11-20",
-     "exit_price": 52.6,
+     "exit_price": 51.8,
      "exit_reason": "stop",
-     "net_pnl": -37172.0,
-     "r_multiple": -1.07,
+     "net_pnl": -177757.0,
+     "r_multiple": -2.39,
      "name": "中鼎"
     },
     {
      "symbol": "2880",
      "entry_time": "2026-07-20",
-     "entry_price": 38.94,
+     "entry_price": 38.64,
      "exit_time": "2026-11-23",
      "exit_price": 44.85,
      "exit_reason": "trail",
-     "net_pnl": 187025.0,
-     "r_multiple": 4.97,
+     "net_pnl": 184403.0,
+     "r_multiple": 2.62,
      "name": "華南金"
     },
     {
@@ -3905,7 +3831,7 @@
      "exit_time": "2026-11-23",
      "exit_price": 49.9,
      "exit_reason": "trail",
-     "net_pnl": 44728.0,
+     "net_pnl": 85440.0,
      "r_multiple": 1.25,
      "name": "兆豐金"
     },
@@ -3916,7 +3842,7 @@
      "exit_time": "2026-12-03",
      "exit_price": 66.2,
      "exit_reason": "target",
-     "net_pnl": 52235.0,
+     "net_pnl": 101064.0,
      "r_multiple": 1.56,
      "name": "凌群"
     },
@@ -3927,20 +3853,9 @@
      "exit_time": "2026-12-04",
      "exit_price": 45.0,
      "exit_reason": "stop",
-     "net_pnl": -35796.0,
+     "net_pnl": -70584.0,
      "r_multiple": -1.06,
      "name": "長榮航"
-    },
-    {
-     "symbol": "2453",
-     "entry_time": "2026-12-04",
-     "entry_price": 67.6,
-     "exit_time": "2026-12-08",
-     "exit_price": 59.5,
-     "exit_reason": "stop",
-     "net_pnl": -38002.0,
-     "r_multiple": -1.05,
-     "name": "凌群"
     },
     {
      "symbol": "2355",
@@ -3949,7 +3864,7 @@
      "exit_time": "2026-12-09",
      "exit_price": 65.0,
      "exit_reason": "stop",
-     "net_pnl": -37536.0,
+     "net_pnl": -75121.0,
      "r_multiple": -1.04,
      "name": "敬鵬"
     },
@@ -3960,31 +3875,20 @@
      "exit_time": "2026-12-10",
      "exit_price": 183.0,
      "exit_reason": "target",
-     "net_pnl": 39018.0,
+     "net_pnl": 77075.0,
      "r_multiple": 1.16,
      "name": "天品"
     },
     {
-     "symbol": "9933",
-     "entry_time": "2026-12-04",
-     "entry_price": 61.6,
-     "exit_time": "2026-12-14",
-     "exit_price": 54.3,
-     "exit_reason": "stop",
-     "net_pnl": -38075.0,
-     "r_multiple": -1.05,
-     "name": "中鼎"
-    },
-    {
-     "symbol": "2597",
+     "symbol": "4576",
      "entry_time": "2026-12-11",
-     "entry_price": 206.5,
+     "entry_price": 252.5,
      "exit_time": "2026-12-14",
-     "exit_price": 193.5,
+     "exit_price": 221.5,
      "exit_reason": "stop",
-     "net_pnl": -43285.0,
-     "r_multiple": -1.11,
-     "name": "潤弘"
+     "net_pnl": -80976.0,
+     "r_multiple": -1.05,
+     "name": "大銀微系統"
     },
     {
      "symbol": "6148",
@@ -3993,19 +3897,19 @@
      "exit_time": "2026-12-28",
      "exit_price": 40.35,
      "exit_reason": "stop",
-     "net_pnl": -38213.0,
+     "net_pnl": -73879.0,
      "r_multiple": -1.03,
      "name": "驊宏資"
     },
     {
      "symbol": "6140",
      "entry_time": "2026-12-03",
-     "entry_price": 39.95,
+     "entry_price": 40.83,
      "exit_time": "2026-12-28",
      "exit_price": 31.2,
      "exit_reason": "stop",
-     "net_pnl": -79356.0,
-     "r_multiple": -2.28,
+     "net_pnl": -259269.0,
+     "r_multiple": -3.76,
      "name": "訊達"
     }
    ]
@@ -4019,12 +3923,12 @@
     "avg_loss": -4424.0,
     "profit_factor": 0.64,
     "total_pnl": -1758301.0,
-    "total_return_pct": -87.71,
+    "total_return_pct": -87.75,
     "max_drawdown_pct": 88.97,
     "avg_hold_bars": 3.3,
     "costs_total": 870771.0,
     "open_positions": 10,
-    "open_unrealized": 4311.0
+    "open_unrealized": 3565.0
    },
    "open_positions": [
     {
@@ -4032,7 +3936,7 @@
      "strategy": "VWAP",
      "entry_date": "2026-12-21",
      "entry_price": 222.5,
-     "last": 228.0,
+     "last": 225.5,
      "shares": 187,
      "units": 1,
      "entries": [
@@ -4042,16 +3946,16 @@
        "shares": 187
       }
      ],
-     "unrealized": 1028.0,
+     "unrealized": 561.0,
      "name": "鴻海",
-     "pct": 2.47
+     "pct": 1.35
     },
     {
      "code": "2332",
      "strategy": "VWAP",
      "entry_date": "2026-12-22",
      "entry_price": 19.7,
-     "last": 19.6,
+     "last": 20.0,
      "shares": 824,
      "units": 1,
      "entries": [
@@ -4061,16 +3965,16 @@
        "shares": 824
       }
      ],
-     "unrealized": -82.0,
+     "unrealized": 247.0,
      "name": "友訊",
-     "pct": -0.51
+     "pct": 1.52
     },
     {
      "code": "8299",
      "strategy": "VWAP",
      "entry_date": "2026-12-23",
      "entry_price": 1620.0,
-     "last": 1785.0,
+     "last": 1805.0,
      "shares": 8,
      "units": 1,
      "entries": [
@@ -4080,16 +3984,16 @@
        "shares": 8
       }
      ],
-     "unrealized": 1320.0,
+     "unrealized": 1480.0,
      "name": "群聯",
-     "pct": 10.19
+     "pct": 11.42
     },
     {
      "code": "6669",
      "strategy": "VWAP",
      "entry_date": "2026-12-24",
      "entry_price": 1580.0,
-     "last": 1635.0,
+     "last": 1650.0,
      "shares": 12,
      "units": 1,
      "entries": [
@@ -4099,16 +4003,16 @@
        "shares": 12
       }
      ],
-     "unrealized": 660.0,
+     "unrealized": 840.0,
      "name": "緯穎",
-     "pct": 3.48
+     "pct": 4.43
     },
     {
      "code": "2382",
      "strategy": "VWAP",
      "entry_date": "2026-12-24",
      "entry_price": 292.0,
-     "last": 290.5,
+     "last": 289.0,
      "shares": 128,
      "units": 1,
      "entries": [
@@ -4118,16 +4022,16 @@
        "shares": 128
       }
      ],
-     "unrealized": -192.0,
+     "unrealized": -384.0,
      "name": "廣達",
-     "pct": -0.51
+     "pct": -1.03
     },
     {
      "code": "2886",
      "strategy": "VWAP",
      "entry_date": "2026-12-24",
      "entry_price": 42.7,
-     "last": 42.6,
+     "last": 43.15,
      "shares": 717,
      "units": 1,
      "entries": [
@@ -4137,16 +4041,16 @@
        "shares": 717
       }
      ],
-     "unrealized": -72.0,
+     "unrealized": 323.0,
      "name": "兆豐金",
-     "pct": -0.23
+     "pct": 1.05
     },
     {
      "code": "7750",
      "strategy": "VWAP",
      "entry_date": "2026-12-28",
      "entry_price": 1575.0,
-     "last": 1605.0,
+     "last": 1555.0,
      "shares": 20,
      "units": 1,
      "entries": [
@@ -4156,16 +4060,16 @@
        "shares": 20
       }
      ],
-     "unrealized": 600.0,
+     "unrealized": -400.0,
      "name": "新代",
-     "pct": 1.9
+     "pct": -1.27
     },
     {
      "code": "1815",
      "strategy": "VWAP",
      "entry_date": "2026-12-29",
      "entry_price": 85.4,
-     "last": 88.8,
+     "last": 87.8,
      "shares": 211,
      "units": 1,
      "entries": [
@@ -4175,9 +4079,9 @@
        "shares": 211
       }
      ],
-     "unrealized": 717.0,
+     "unrealized": 506.0,
      "name": "富喬",
-     "pct": 3.98
+     "pct": 2.81
     },
     {
      "code": "3231",
@@ -4203,7 +4107,7 @@
      "strategy": "VWAP",
      "entry_date": "2026-12-29",
      "entry_price": 3870.0,
-     "last": 3950.0,
+     "last": 3980.0,
      "shares": 2,
      "units": 1,
      "entries": [
@@ -4213,12 +4117,2725 @@
        "shares": 2
       }
      ],
-     "unrealized": 160.0,
+     "unrealized": 220.0,
      "name": "力旺",
-     "pct": 2.07
+     "pct": 2.84
     }
    ],
-   "today_signals": [],
+   "today_signals": [
+    {
+     "code": "3017",
+     "name": "奇鋐",
+     "strategy": "VWAP",
+     "entry_ref": 2440.0,
+     "stop_ref": 2345.0,
+     "targets": [
+      2630.0
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "2464",
+     "name": "盟立",
+     "strategy": "VWAP",
+     "entry_ref": 203.5,
+     "stop_ref": 192.5,
+     "targets": [
+      225.5
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "strategy": "VWAP",
+     "entry_ref": 289.0,
+     "stop_ref": 281.5,
+     "targets": [
+      303.5
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "4979",
+     "name": "華星光",
+     "strategy": "VWAP",
+     "entry_ref": 315.0,
+     "stop_ref": 294.5,
+     "targets": [
+      356.5
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "2451",
+     "name": "創見",
+     "strategy": "VWAP",
+     "entry_ref": 301.0,
+     "stop_ref": 289.0,
+     "targets": [
+      325.0
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "6415",
+     "name": "矽力*-KY",
+     "strategy": "VWAP",
+     "entry_ref": 318.5,
+     "stop_ref": 309.0,
+     "targets": [
+      337.5
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "strategy": "VWAP",
+     "entry_ref": 26.45,
+     "stop_ref": 26.05,
+     "targets": [
+      27.25
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "6409",
+     "name": "旭隼",
+     "strategy": "VWAP",
+     "entry_ref": 757.0,
+     "stop_ref": 734.0,
+     "targets": [
+      803.0
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "6209",
+     "name": "今國光",
+     "strategy": "VWAP",
+     "entry_ref": 48.4,
+     "stop_ref": 47.05,
+     "targets": [
+      51.1
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "3376",
+     "name": "新日興",
+     "strategy": "VWAP",
+     "entry_ref": 79.3,
+     "stop_ref": 77.4,
+     "targets": [
+      83.1
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "9945",
+     "name": "潤泰新",
+     "strategy": "VWAP",
+     "entry_ref": 26.6,
+     "stop_ref": 26.25,
+     "targets": [
+      27.3
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "5309",
+     "name": "系統電",
+     "strategy": "VWAP",
+     "entry_ref": 49.45,
+     "stop_ref": 48.25,
+     "targets": [
+      51.8
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "8111",
+     "name": "立碁",
+     "strategy": "VWAP",
+     "entry_ref": 54.1,
+     "stop_ref": 52.3,
+     "targets": [
+      57.8
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "4743",
+     "name": "合一",
+     "strategy": "VWAP",
+     "entry_ref": 46.15,
+     "stop_ref": 45.15,
+     "targets": [
+      48.2
+     ],
+     "score": 89.6,
+     "res_count": 1
+    },
+    {
+     "code": "3706",
+     "name": "神達",
+     "strategy": "VWAP",
+     "entry_ref": 70.3,
+     "stop_ref": 68.0,
+     "targets": [
+      75.0
+     ],
+     "score": 89.3,
+     "res_count": 1
+    },
+    {
+     "code": "5314",
+     "name": "世紀*",
+     "strategy": "VWAP",
+     "entry_ref": 19.1,
+     "stop_ref": 18.65,
+     "targets": [
+      20.0
+     ],
+     "score": 89.3,
+     "res_count": 1
+    },
+    {
+     "code": "3227",
+     "name": "原相",
+     "strategy": "VWAP",
+     "entry_ref": 203.5,
+     "stop_ref": 198.5,
+     "targets": [
+      214.0
+     ],
+     "score": 89.3,
+     "res_count": 1
+    },
+    {
+     "code": "8112",
+     "name": "至上",
+     "strategy": "VWAP",
+     "entry_ref": 78.4,
+     "stop_ref": 76.9,
+     "targets": [
+      81.4
+     ],
+     "score": 89.3,
+     "res_count": 1
+    },
+    {
+     "code": "3673",
+     "name": "TPK-KY",
+     "strategy": "VWAP",
+     "entry_ref": 56.2,
+     "stop_ref": 54.9,
+     "targets": [
+      58.8
+     ],
+     "score": 89.3,
+     "res_count": 1
+    },
+    {
+     "code": "8028",
+     "name": "昇陽半導體",
+     "strategy": "VWAP",
+     "entry_ref": 136.0,
+     "stop_ref": 131.5,
+     "targets": [
+      145.0
+     ],
+     "score": 89.2,
+     "res_count": 1
+    },
+    {
+     "code": "6215",
+     "name": "和椿",
+     "strategy": "VWAP",
+     "entry_ref": 89.0,
+     "stop_ref": 85.5,
+     "targets": [
+      96.1
+     ],
+     "score": 89.2,
+     "res_count": 1
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "strategy": "VWAP",
+     "entry_ref": 149.5,
+     "stop_ref": 145.5,
+     "targets": [
+      157.0
+     ],
+     "score": 88.9,
+     "res_count": 1
+    },
+    {
+     "code": "5289",
+     "name": "宜鼎",
+     "strategy": "VWAP",
+     "entry_ref": 789.0,
+     "stop_ref": 768.0,
+     "targets": [
+      831.0
+     ],
+     "score": 88.9,
+     "res_count": 1
+    },
+    {
+     "code": "6173",
+     "name": "信昌電",
+     "strategy": "VWAP",
+     "entry_ref": 134.5,
+     "stop_ref": 128.0,
+     "targets": [
+      147.5
+     ],
+     "score": 88.9,
+     "res_count": 1
+    },
+    {
+     "code": "6121",
+     "name": "新普",
+     "strategy": "VWAP",
+     "entry_ref": 288.0,
+     "stop_ref": 281.5,
+     "targets": [
+      301.0
+     ],
+     "score": 88.9,
+     "res_count": 1
+    },
+    {
+     "code": "1504",
+     "name": "東元",
+     "strategy": "VWAP",
+     "entry_ref": 61.1,
+     "stop_ref": 60.0,
+     "targets": [
+      63.4
+     ],
+     "score": 88.9,
+     "res_count": 1
+    },
+    {
+     "code": "1513",
+     "name": "中興電",
+     "strategy": "VWAP",
+     "entry_ref": 145.0,
+     "stop_ref": 142.5,
+     "targets": [
+      149.5
+     ],
+     "score": 88.9,
+     "res_count": 1
+    },
+    {
+     "code": "1560",
+     "name": "中砂",
+     "strategy": "VWAP",
+     "entry_ref": 587.0,
+     "stop_ref": 561.0,
+     "targets": [
+      638.0
+     ],
+     "score": 88.8,
+     "res_count": 1
+    },
+    {
+     "code": "6944",
+     "name": "兆聯實業",
+     "strategy": "VWAP",
+     "entry_ref": 601.0,
+     "stop_ref": 586.0,
+     "targets": [
+      631.0
+     ],
+     "score": 88.8,
+     "res_count": 1
+    },
+    {
+     "code": "4961",
+     "name": "天鈺",
+     "strategy": "VWAP",
+     "entry_ref": 184.5,
+     "stop_ref": 181.5,
+     "targets": [
+      191.0
+     ],
+     "score": 88.8,
+     "res_count": 1
+    },
+    {
+     "code": "5425",
+     "name": "台半",
+     "strategy": "VWAP",
+     "entry_ref": 69.5,
+     "stop_ref": 67.6,
+     "targets": [
+      73.3
+     ],
+     "score": 88.8,
+     "res_count": 1
+    },
+    {
+     "code": "3558",
+     "name": "神準",
+     "strategy": "VWAP",
+     "entry_ref": 135.5,
+     "stop_ref": 121.5,
+     "targets": [
+      163.0
+     ],
+     "score": 88.8,
+     "res_count": 1
+    },
+    {
+     "code": "7788",
+     "name": "松川精密",
+     "strategy": "VWAP",
+     "entry_ref": 184.0,
+     "stop_ref": 178.5,
+     "targets": [
+      194.5
+     ],
+     "score": 88.7,
+     "res_count": 1
+    },
+    {
+     "code": "3026",
+     "name": "禾伸堂",
+     "strategy": "VWAP",
+     "entry_ref": 315.5,
+     "stop_ref": 300.5,
+     "targets": [
+      345.5
+     ],
+     "score": 88.5,
+     "res_count": 1
+    },
+    {
+     "code": "4576",
+     "name": "大銀微系統",
+     "strategy": "VWAP",
+     "entry_ref": 303.0,
+     "stop_ref": 287.0,
+     "targets": [
+      335.0
+     ],
+     "score": 88.5,
+     "res_count": 1
+    },
+    {
+     "code": "6147",
+     "name": "頎邦",
+     "strategy": "VWAP",
+     "entry_ref": 131.0,
+     "stop_ref": 126.5,
+     "targets": [
+      140.5
+     ],
+     "score": 88.5,
+     "res_count": 1
+    },
+    {
+     "code": "6278",
+     "name": "台表科",
+     "strategy": "VWAP",
+     "entry_ref": 156.0,
+     "stop_ref": 149.5,
+     "targets": [
+      169.0
+     ],
+     "score": 88.5,
+     "res_count": 1
+    },
+    {
+     "code": "6531",
+     "name": "愛普*",
+     "strategy": "VWAP",
+     "entry_ref": 428.0,
+     "stop_ref": 413.0,
+     "targets": [
+      458.5
+     ],
+     "score": 88.5,
+     "res_count": 1
+    },
+    {
+     "code": "2404",
+     "name": "漢唐",
+     "strategy": "VWAP",
+     "entry_ref": 944.0,
+     "stop_ref": 919.0,
+     "targets": [
+      994.0
+     ],
+     "score": 88.5,
+     "res_count": 1
+    },
+    {
+     "code": "6271",
+     "name": "同欣電",
+     "strategy": "VWAP",
+     "entry_ref": 207.0,
+     "stop_ref": 199.0,
+     "targets": [
+      223.0
+     ],
+     "score": 88.5,
+     "res_count": 1
+    },
+    {
+     "code": "2377",
+     "name": "微星",
+     "strategy": "VWAP",
+     "entry_ref": 126.5,
+     "stop_ref": 122.5,
+     "targets": [
+      134.5
+     ],
+     "score": 88.5,
+     "res_count": 1
+    },
+    {
+     "code": "3149",
+     "name": "正達",
+     "strategy": "VWAP",
+     "entry_ref": 60.1,
+     "stop_ref": 58.5,
+     "targets": [
+      63.2
+     ],
+     "score": 88.5,
+     "res_count": 1
+    },
+    {
+     "code": "6451",
+     "name": "訊芯-KY",
+     "strategy": "VWAP",
+     "entry_ref": 198.5,
+     "stop_ref": 187.0,
+     "targets": [
+      222.0
+     ],
+     "score": 88.5,
+     "res_count": 1
+    },
+    {
+     "code": "5274",
+     "name": "信驊",
+     "strategy": "VWAP",
+     "entry_ref": 9725.0,
+     "stop_ref": 9080.0,
+     "targets": [
+      11015.0
+     ],
+     "score": 88.4,
+     "res_count": 1
+    },
+    {
+     "code": "2486",
+     "name": "一詮",
+     "strategy": "VWAP",
+     "entry_ref": 123.5,
+     "stop_ref": 118.0,
+     "targets": [
+      134.0
+     ],
+     "score": 88.4,
+     "res_count": 1
+    },
+    {
+     "code": "3714",
+     "name": "富采",
+     "strategy": "VWAP",
+     "entry_ref": 70.6,
+     "stop_ref": 68.4,
+     "targets": [
+      75.0
+     ],
+     "score": 88.3,
+     "res_count": 1
+    },
+    {
+     "code": "1319",
+     "name": "東陽",
+     "strategy": "VWAP",
+     "entry_ref": 75.7,
+     "stop_ref": 74.6,
+     "targets": [
+      77.8
+     ],
+     "score": 88.2,
+     "res_count": 1
+    },
+    {
+     "code": "7751",
+     "name": "竑騰",
+     "strategy": "VWAP",
+     "entry_ref": 720.0,
+     "stop_ref": 678.0,
+     "targets": [
+      804.0
+     ],
+     "score": 88.2,
+     "res_count": 1
+    },
+    {
+     "code": "3260",
+     "name": "威剛",
+     "strategy": "VWAP",
+     "entry_ref": 302.0,
+     "stop_ref": 295.0,
+     "targets": [
+      316.0
+     ],
+     "score": 88.1,
+     "res_count": 1
+    },
+    {
+     "code": "3264",
+     "name": "欣銓",
+     "strategy": "VWAP",
+     "entry_ref": 149.0,
+     "stop_ref": 143.0,
+     "targets": [
+      161.5
+     ],
+     "score": 88.1,
+     "res_count": 1
+    },
+    {
+     "code": "2465",
+     "name": "麗臺",
+     "strategy": "VWAP",
+     "entry_ref": 92.2,
+     "stop_ref": 89.0,
+     "targets": [
+      98.6
+     ],
+     "score": 88.1,
+     "res_count": 1
+    },
+    {
+     "code": "5434",
+     "name": "崇越",
+     "strategy": "VWAP",
+     "entry_ref": 411.5,
+     "stop_ref": 397.5,
+     "targets": [
+      439.5
+     ],
+     "score": 88.1,
+     "res_count": 1
+    },
+    {
+     "code": "3211",
+     "name": "順達",
+     "strategy": "VWAP",
+     "entry_ref": 162.0,
+     "stop_ref": 155.5,
+     "targets": [
+      174.5
+     ],
+     "score": 88.1,
+     "res_count": 1
+    },
+    {
+     "code": "4971",
+     "name": "IET-KY",
+     "strategy": "VWAP",
+     "entry_ref": 282.5,
+     "stop_ref": 266.5,
+     "targets": [
+      314.5
+     ],
+     "score": 88.1,
+     "res_count": 1
+    },
+    {
+     "code": "8086",
+     "name": "宏捷科",
+     "strategy": "VWAP",
+     "entry_ref": 84.2,
+     "stop_ref": 81.6,
+     "targets": [
+      89.3
+     ],
+     "score": 88.1,
+     "res_count": 1
+    },
+    {
+     "code": "2489",
+     "name": "瑞軒",
+     "strategy": "VWAP",
+     "entry_ref": 29.45,
+     "stop_ref": 28.55,
+     "targets": [
+      31.2
+     ],
+     "score": 88.1,
+     "res_count": 1
+    },
+    {
+     "code": "2352",
+     "name": "佳世達",
+     "strategy": "VWAP",
+     "entry_ref": 27.45,
+     "stop_ref": 26.7,
+     "targets": [
+      28.95
+     ],
+     "score": 88.1,
+     "res_count": 1
+    },
+    {
+     "code": "7769",
+     "name": "鴻勁",
+     "strategy": "VWAP",
+     "entry_ref": 2490.0,
+     "stop_ref": 2385.0,
+     "targets": [
+      2700.0
+     ],
+     "score": 88.0,
+     "res_count": 1
+    },
+    {
+     "code": "9958",
+     "name": "世紀鋼",
+     "strategy": "VWAP",
+     "entry_ref": 62.6,
+     "stop_ref": 60.3,
+     "targets": [
+      67.2
+     ],
+     "score": 88.0,
+     "res_count": 1
+    },
+    {
+     "code": "3189",
+     "name": "景碩",
+     "strategy": "VWAP",
+     "entry_ref": 395.5,
+     "stop_ref": 370.0,
+     "targets": [
+      446.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "2313",
+     "name": "華通",
+     "strategy": "VWAP",
+     "entry_ref": 186.0,
+     "stop_ref": 176.5,
+     "targets": [
+      205.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "2368",
+     "name": "金像電",
+     "strategy": "VWAP",
+     "entry_ref": 622.0,
+     "stop_ref": 587.0,
+     "targets": [
+      692.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "3711",
+     "name": "日月光投控",
+     "strategy": "VWAP",
+     "entry_ref": 514.0,
+     "stop_ref": 496.5,
+     "targets": [
+      549.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "1802",
+     "name": "台玻",
+     "strategy": "VWAP",
+     "entry_ref": 51.9,
+     "stop_ref": 49.65,
+     "targets": [
+      56.4
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "8046",
+     "name": "南電",
+     "strategy": "VWAP",
+     "entry_ref": 491.0,
+     "stop_ref": 463.0,
+     "targets": [
+      547.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "strategy": "VWAP",
+     "entry_ref": 225.5,
+     "stop_ref": 222.5,
+     "targets": [
+      231.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "2449",
+     "name": "京元電子",
+     "strategy": "VWAP",
+     "entry_ref": 168.0,
+     "stop_ref": 161.5,
+     "targets": [
+      181.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "2360",
+     "name": "致茂",
+     "strategy": "VWAP",
+     "entry_ref": 940.0,
+     "stop_ref": 892.0,
+     "targets": [
+      1035.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "8358",
+     "name": "金居",
+     "strategy": "VWAP",
+     "entry_ref": 235.5,
+     "stop_ref": 223.5,
+     "targets": [
+      259.5
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "2882",
+     "name": "國泰金",
+     "strategy": "VWAP",
+     "entry_ref": 94.7,
+     "stop_ref": 93.2,
+     "targets": [
+      97.7
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "6526",
+     "name": "達發",
+     "strategy": "VWAP",
+     "entry_ref": 897.0,
+     "stop_ref": 857.0,
+     "targets": [
+      977.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "2887",
+     "name": "台新新光金",
+     "strategy": "VWAP",
+     "entry_ref": 31.5,
+     "stop_ref": 30.75,
+     "targets": [
+      32.95
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "3044",
+     "name": "健鼎",
+     "strategy": "VWAP",
+     "entry_ref": 500.0,
+     "stop_ref": 476.0,
+     "targets": [
+      548.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "1301",
+     "name": "台塑",
+     "strategy": "VWAP",
+     "entry_ref": 60.2,
+     "stop_ref": 58.7,
+     "targets": [
+      63.3
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "3035",
+     "name": "智原",
+     "strategy": "VWAP",
+     "entry_ref": 189.0,
+     "stop_ref": 184.0,
+     "targets": [
+      199.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "3006",
+     "name": "晶豪科",
+     "strategy": "VWAP",
+     "entry_ref": 184.0,
+     "stop_ref": 176.5,
+     "targets": [
+      199.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "8021",
+     "name": "尖點",
+     "strategy": "VWAP",
+     "entry_ref": 209.5,
+     "stop_ref": 197.5,
+     "targets": [
+      233.5
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "2615",
+     "name": "萬海",
+     "strategy": "VWAP",
+     "entry_ref": 108.5,
+     "stop_ref": 103.0,
+     "targets": [
+      119.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "4991",
+     "name": "環宇-KY",
+     "strategy": "VWAP",
+     "entry_ref": 238.0,
+     "stop_ref": 222.5,
+     "targets": [
+      269.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "6456",
+     "name": "GIS-KY",
+     "strategy": "VWAP",
+     "entry_ref": 61.0,
+     "stop_ref": 59.1,
+     "targets": [
+      64.9
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "2105",
+     "name": "正新",
+     "strategy": "VWAP",
+     "entry_ref": 27.95,
+     "stop_ref": 27.6,
+     "targets": [
+      28.7
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "2801",
+     "name": "彰銀",
+     "strategy": "VWAP",
+     "entry_ref": 23.0,
+     "stop_ref": 22.55,
+     "targets": [
+      23.9
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "1402",
+     "name": "遠東新",
+     "strategy": "VWAP",
+     "entry_ref": 26.15,
+     "stop_ref": 25.95,
+     "targets": [
+      26.6
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "1101",
+     "name": "台泥",
+     "strategy": "VWAP",
+     "entry_ref": 24.15,
+     "stop_ref": 24.0,
+     "targets": [
+      24.45
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "3563",
+     "name": "牧德",
+     "strategy": "VWAP",
+     "entry_ref": 584.0,
+     "stop_ref": 560.0,
+     "targets": [
+      633.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "2912",
+     "name": "統一超",
+     "strategy": "VWAP",
+     "entry_ref": 203.0,
+     "stop_ref": 201.5,
+     "targets": [
+      206.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "4749",
+     "name": "新應材",
+     "strategy": "VWAP",
+     "entry_ref": 595.0,
+     "stop_ref": 579.0,
+     "targets": [
+      626.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "2002",
+     "name": "中鋼",
+     "strategy": "VWAP",
+     "entry_ref": 17.4,
+     "stop_ref": 17.2,
+     "targets": [
+      17.8
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "1605",
+     "name": "華新",
+     "strategy": "VWAP",
+     "entry_ref": 29.6,
+     "stop_ref": 28.7,
+     "targets": [
+      31.4
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "4931",
+     "name": "新盛力",
+     "strategy": "VWAP",
+     "entry_ref": 145.0,
+     "stop_ref": 137.0,
+     "targets": [
+      161.5
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "6691",
+     "name": "洋基工程",
+     "strategy": "VWAP",
+     "entry_ref": 567.0,
+     "stop_ref": 544.0,
+     "targets": [
+      612.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "5876",
+     "name": "上海商銀",
+     "strategy": "VWAP",
+     "entry_ref": 49.1,
+     "stop_ref": 48.6,
+     "targets": [
+      50.1
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "5880",
+     "name": "合庫金",
+     "strategy": "VWAP",
+     "entry_ref": 24.45,
+     "stop_ref": 24.1,
+     "targets": [
+      25.15
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "4927",
+     "name": "泰鼎-KY",
+     "strategy": "VWAP",
+     "entry_ref": 35.7,
+     "stop_ref": 34.2,
+     "targets": [
+      38.7
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "4915",
+     "name": "致伸",
+     "strategy": "VWAP",
+     "entry_ref": 46.2,
+     "stop_ref": 45.2,
+     "targets": [
+      48.2
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "1102",
+     "name": "亞泥",
+     "strategy": "VWAP",
+     "entry_ref": 31.75,
+     "stop_ref": 31.6,
+     "targets": [
+      32.0
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "4966",
+     "name": "譜瑞-KY",
+     "strategy": "VWAP",
+     "entry_ref": 388.0,
+     "stop_ref": 377.5,
+     "targets": [
+      408.5
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "6116",
+     "name": "彩晶",
+     "strategy": "VWAP",
+     "entry_ref": 10.75,
+     "stop_ref": 10.6,
+     "targets": [
+      11.05
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "2354",
+     "name": "鴻準",
+     "strategy": "VWAP",
+     "entry_ref": 47.6,
+     "stop_ref": 47.0,
+     "targets": [
+      48.75
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "6191",
+     "name": "精成科",
+     "strategy": "VWAP",
+     "entry_ref": 74.1,
+     "stop_ref": 71.3,
+     "targets": [
+      79.7
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "6548",
+     "name": "長科*",
+     "strategy": "VWAP",
+     "entry_ref": 54.8,
+     "stop_ref": 51.8,
+     "targets": [
+      60.8
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "1711",
+     "name": "永光",
+     "strategy": "VWAP",
+     "entry_ref": 29.9,
+     "stop_ref": 29.2,
+     "targets": [
+      31.3
+     ],
+     "score": 87.8,
+     "res_count": 1
+    },
+    {
+     "code": "5871",
+     "name": "中租-KY",
+     "strategy": "VWAP",
+     "entry_ref": 95.3,
+     "stop_ref": 94.5,
+     "targets": [
+      96.8
+     ],
+     "score": 87.7,
+     "res_count": 1
+    },
+    {
+     "code": "3624",
+     "name": "光頡",
+     "strategy": "VWAP",
+     "entry_ref": 86.7,
+     "stop_ref": 84.2,
+     "targets": [
+      91.7
+     ],
+     "score": 87.7,
+     "res_count": 1
+    },
+    {
+     "code": "6196",
+     "name": "帆宣",
+     "strategy": "VWAP",
+     "entry_ref": 311.5,
+     "stop_ref": 302.0,
+     "targets": [
+      330.5
+     ],
+     "score": 87.7,
+     "res_count": 1
+    },
+    {
+     "code": "4763",
+     "name": "材料*-KY",
+     "strategy": "VWAP",
+     "entry_ref": 34.15,
+     "stop_ref": 33.1,
+     "targets": [
+      36.3
+     ],
+     "score": 87.7,
+     "res_count": 1
+    },
+    {
+     "code": "9910",
+     "name": "豐泰",
+     "strategy": "VWAP",
+     "entry_ref": 56.2,
+     "stop_ref": 55.1,
+     "targets": [
+      58.5
+     ],
+     "score": 87.7,
+     "res_count": 1
+    },
+    {
+     "code": "3019",
+     "name": "亞光",
+     "strategy": "VWAP",
+     "entry_ref": 125.5,
+     "stop_ref": 122.0,
+     "targets": [
+      132.0
+     ],
+     "score": 87.6,
+     "res_count": 1
+    },
+    {
+     "code": "7734",
+     "name": "印能科技",
+     "strategy": "VWAP",
+     "entry_ref": 1545.0,
+     "stop_ref": 1490.0,
+     "targets": [
+      1660.0
+     ],
+     "score": 87.6,
+     "res_count": 1
+    },
+    {
+     "code": "3042",
+     "name": "晶技",
+     "strategy": "VWAP",
+     "entry_ref": 125.0,
+     "stop_ref": 120.5,
+     "targets": [
+      134.0
+     ],
+     "score": 87.6,
+     "res_count": 1
+    },
+    {
+     "code": "4967",
+     "name": "十銓",
+     "strategy": "VWAP",
+     "entry_ref": 209.5,
+     "stop_ref": 205.5,
+     "targets": [
+      217.0
+     ],
+     "score": 87.6,
+     "res_count": 1
+    },
+    {
+     "code": "2484",
+     "name": "希華",
+     "strategy": "VWAP",
+     "entry_ref": 49.4,
+     "stop_ref": 47.7,
+     "targets": [
+      52.8
+     ],
+     "score": 87.6,
+     "res_count": 1
+    },
+    {
+     "code": "6789",
+     "name": "采鈺",
+     "strategy": "VWAP",
+     "entry_ref": 302.0,
+     "stop_ref": 290.5,
+     "targets": [
+      324.5
+     ],
+     "score": 87.6,
+     "res_count": 1
+    },
+    {
+     "code": "8155",
+     "name": "博智",
+     "strategy": "VWAP",
+     "entry_ref": 159.0,
+     "stop_ref": 155.0,
+     "targets": [
+      167.0
+     ],
+     "score": 87.6,
+     "res_count": 1
+    },
+    {
+     "code": "1503",
+     "name": "士電",
+     "strategy": "VWAP",
+     "entry_ref": 177.5,
+     "stop_ref": 174.0,
+     "targets": [
+      184.0
+     ],
+     "score": 87.6,
+     "res_count": 1
+    },
+    {
+     "code": "4585",
+     "name": "達明",
+     "strategy": "VWAP",
+     "entry_ref": 247.0,
+     "stop_ref": 230.0,
+     "targets": [
+      281.0
+     ],
+     "score": 87.6,
+     "res_count": 1
+    },
+    {
+     "code": "1717",
+     "name": "長興",
+     "strategy": "VWAP",
+     "entry_ref": 47.4,
+     "stop_ref": 46.35,
+     "targets": [
+      49.45
+     ],
+     "score": 87.6,
+     "res_count": 1
+    },
+    {
+     "code": "6515",
+     "name": "穎崴",
+     "strategy": "VWAP",
+     "entry_ref": 2645.0,
+     "stop_ref": 2515.0,
+     "targets": [
+      2910.0
+     ],
+     "score": 87.5,
+     "res_count": 1
+    },
+    {
+     "code": "2441",
+     "name": "超豐",
+     "strategy": "VWAP",
+     "entry_ref": 93.7,
+     "stop_ref": 90.3,
+     "targets": [
+      100.5
+     ],
+     "score": 87.5,
+     "res_count": 1
+    },
+    {
+     "code": "3105",
+     "name": "穩懋",
+     "strategy": "VWAP",
+     "entry_ref": 566.0,
+     "stop_ref": 536.0,
+     "targets": [
+      626.0
+     ],
+     "score": 87.4,
+     "res_count": 1
+    },
+    {
+     "code": "6285",
+     "name": "啟碁",
+     "strategy": "VWAP",
+     "entry_ref": 271.5,
+     "stop_ref": 254.5,
+     "targets": [
+      306.0
+     ],
+     "score": 87.4,
+     "res_count": 1
+    },
+    {
+     "code": "2301",
+     "name": "光寶科",
+     "strategy": "VWAP",
+     "entry_ref": 226.0,
+     "stop_ref": 221.5,
+     "targets": [
+      235.5
+     ],
+     "score": 87.4,
+     "res_count": 1
+    },
+    {
+     "code": "3481",
+     "name": "群創",
+     "strategy": "VWAP",
+     "entry_ref": 30.9,
+     "stop_ref": 30.0,
+     "targets": [
+      32.65
+     ],
+     "score": 87.4,
+     "res_count": 1
+    },
+    {
+     "code": "2880",
+     "name": "華南金",
+     "strategy": "VWAP",
+     "entry_ref": 36.0,
+     "stop_ref": 35.35,
+     "targets": [
+      37.3
+     ],
+     "score": 87.4,
+     "res_count": 1
+    },
+    {
+     "code": "6805",
+     "name": "富世達",
+     "strategy": "VWAP",
+     "entry_ref": 1325.0,
+     "stop_ref": 1245.0,
+     "targets": [
+      1485.0
+     ],
+     "score": 87.4,
+     "res_count": 1
+    },
+    {
+     "code": "6187",
+     "name": "萬潤",
+     "strategy": "VWAP",
+     "entry_ref": 624.0,
+     "stop_ref": 590.0,
+     "targets": [
+      692.0
+     ],
+     "score": 87.4,
+     "res_count": 1
+    },
+    {
+     "code": "2883",
+     "name": "凱基金",
+     "strategy": "VWAP",
+     "entry_ref": 29.3,
+     "stop_ref": 28.45,
+     "targets": [
+      31.0
+     ],
+     "score": 87.4,
+     "res_count": 1
+    },
+    {
+     "code": "6257",
+     "name": "矽格",
+     "strategy": "VWAP",
+     "entry_ref": 131.0,
+     "stop_ref": 125.5,
+     "targets": [
+      141.5
+     ],
+     "score": 87.4,
+     "res_count": 1
+    },
+    {
+     "code": "3234",
+     "name": "光環",
+     "strategy": "VWAP",
+     "entry_ref": 120.0,
+     "stop_ref": 113.5,
+     "targets": [
+      133.5
+     ],
+     "score": 87.4,
+     "res_count": 1
+    },
+    {
+     "code": "2467",
+     "name": "志聖",
+     "strategy": "VWAP",
+     "entry_ref": 252.0,
+     "stop_ref": 242.0,
+     "targets": [
+      272.0
+     ],
+     "score": 87.4,
+     "res_count": 1
+    },
+    {
+     "code": "6197",
+     "name": "佳必琪",
+     "strategy": "VWAP",
+     "entry_ref": 200.0,
+     "stop_ref": 193.0,
+     "targets": [
+      213.5
+     ],
+     "score": 87.4,
+     "res_count": 1
+    },
+    {
+     "code": "2633",
+     "name": "台灣高鐵",
+     "strategy": "VWAP",
+     "entry_ref": 24.85,
+     "stop_ref": 24.8,
+     "targets": [
+      25.0
+     ],
+     "score": 87.4,
+     "res_count": 1
+    },
+    {
+     "code": "8227",
+     "name": "巨有科技",
+     "strategy": "VWAP",
+     "entry_ref": 170.0,
+     "stop_ref": 163.5,
+     "targets": [
+      183.5
+     ],
+     "score": 87.3,
+     "res_count": 1
+    },
+    {
+     "code": "2303",
+     "name": "聯電",
+     "strategy": "VWAP",
+     "entry_ref": 84.0,
+     "stop_ref": 82.0,
+     "targets": [
+      88.1
+     ],
+     "score": 87.0,
+     "res_count": 1
+    },
+    {
+     "code": "2492",
+     "name": "華新科",
+     "strategy": "VWAP",
+     "entry_ref": 221.5,
+     "stop_ref": 211.0,
+     "targets": [
+      243.0
+     ],
+     "score": 87.0,
+     "res_count": 1
+    },
+    {
+     "code": "2881",
+     "name": "富邦金",
+     "strategy": "VWAP",
+     "entry_ref": 128.0,
+     "stop_ref": 123.5,
+     "targets": [
+      137.0
+     ],
+     "score": 87.0,
+     "res_count": 1
+    },
+    {
+     "code": "2357",
+     "name": "華碩",
+     "strategy": "VWAP",
+     "entry_ref": 800.0,
+     "stop_ref": 782.0,
+     "targets": [
+      836.0
+     ],
+     "score": 87.0,
+     "res_count": 1
+    },
+    {
+     "code": "2409",
+     "name": "友達",
+     "strategy": "VWAP",
+     "entry_ref": 21.5,
+     "stop_ref": 20.6,
+     "targets": [
+      23.35
+     ],
+     "score": 87.0,
+     "res_count": 1
+    },
+    {
+     "code": "2359",
+     "name": "所羅門",
+     "strategy": "VWAP",
+     "entry_ref": 123.0,
+     "stop_ref": 117.5,
+     "targets": [
+      134.0
+     ],
+     "score": 87.0,
+     "res_count": 1
+    },
+    {
+     "code": "2892",
+     "name": "第一金",
+     "strategy": "VWAP",
+     "entry_ref": 32.35,
+     "stop_ref": 31.9,
+     "targets": [
+      33.3
+     ],
+     "score": 87.0,
+     "res_count": 1
+    },
+    {
+     "code": "5351",
+     "name": "鈺創",
+     "strategy": "VWAP",
+     "entry_ref": 84.8,
+     "stop_ref": 81.4,
+     "targets": [
+      91.5
+     ],
+     "score": 87.0,
+     "res_count": 1
+    },
+    {
+     "code": "1476",
+     "name": "儒鴻",
+     "strategy": "VWAP",
+     "entry_ref": 374.5,
+     "stop_ref": 370.5,
+     "targets": [
+      382.5
+     ],
+     "score": 87.0,
+     "res_count": 1
+    },
+    {
+     "code": "8150",
+     "name": "南茂",
+     "strategy": "VWAP",
+     "entry_ref": 61.8,
+     "stop_ref": 59.7,
+     "targets": [
+      66.1
+     ],
+     "score": 87.0,
+     "res_count": 1
+    },
+    {
+     "code": "2385",
+     "name": "群光",
+     "strategy": "VWAP",
+     "entry_ref": 103.0,
+     "stop_ref": 100.0,
+     "targets": [
+      109.0
+     ],
+     "score": 87.0,
+     "res_count": 1
+    },
+    {
+     "code": "5469",
+     "name": "瀚宇博",
+     "strategy": "VWAP",
+     "entry_ref": 70.0,
+     "stop_ref": 67.7,
+     "targets": [
+      74.7
+     ],
+     "score": 87.0,
+     "res_count": 1
+    },
+    {
+     "code": "3583",
+     "name": "辛耘",
+     "strategy": "VWAP",
+     "entry_ref": 360.5,
+     "stop_ref": 340.5,
+     "targets": [
+      400.5
+     ],
+     "score": 86.9,
+     "res_count": 1
+    },
+    {
+     "code": "6933",
+     "name": "AMAX-KY",
+     "strategy": "VWAP",
+     "entry_ref": 260.5,
+     "stop_ref": 248.5,
+     "targets": [
+      284.5
+     ],
+     "score": 86.8,
+     "res_count": 1
+    },
+    {
+     "code": "2383",
+     "name": "台光電",
+     "strategy": "VWAP",
+     "entry_ref": 3415.0,
+     "stop_ref": 3210.0,
+     "targets": [
+      3825.0
+     ],
+     "score": 86.7,
+     "res_count": 1
+    },
+    {
+     "code": "7711",
+     "name": "永擎",
+     "strategy": "VWAP",
+     "entry_ref": 358.5,
+     "stop_ref": 344.5,
+     "targets": [
+      386.0
+     ],
+     "score": 86.2,
+     "res_count": 1
+    },
+    {
+     "code": "8016",
+     "name": "矽創",
+     "strategy": "VWAP",
+     "entry_ref": 264.5,
+     "stop_ref": 255.5,
+     "targets": [
+      282.0
+     ],
+     "score": 86.1,
+     "res_count": 1
+    },
+    {
+     "code": "6269",
+     "name": "台郡",
+     "strategy": "VWAP",
+     "entry_ref": 52.8,
+     "stop_ref": 51.0,
+     "targets": [
+      56.4
+     ],
+     "score": 85.9,
+     "res_count": 1
+    },
+    {
+     "code": "6949",
+     "name": "沛爾*-創",
+     "strategy": "VWAP",
+     "entry_ref": 37.15,
+     "stop_ref": 35.6,
+     "targets": [
+      40.2
+     ],
+     "score": 85.0,
+     "res_count": 1
+    },
+    {
+     "code": "6290",
+     "name": "良維",
+     "strategy": "VWAP",
+     "entry_ref": 172.0,
+     "stop_ref": 165.0,
+     "targets": [
+      186.5
+     ],
+     "score": 84.6,
+     "res_count": 1
+    },
+    {
+     "code": "4583",
+     "name": "台灣精銳",
+     "strategy": "VWAP",
+     "entry_ref": 371.0,
+     "stop_ref": 348.0,
+     "targets": [
+      417.5
+     ],
+     "score": 84.6,
+     "res_count": 1
+    },
+    {
+     "code": "3693",
+     "name": "營邦",
+     "strategy": "VWAP",
+     "entry_ref": 501.0,
+     "stop_ref": 484.0,
+     "targets": [
+      535.0
+     ],
+     "score": 84.5,
+     "res_count": 1
+    },
+    {
+     "code": "3030",
+     "name": "德律",
+     "strategy": "VWAP",
+     "entry_ref": 216.5,
+     "stop_ref": 212.0,
+     "targets": [
+      226.0
+     ],
+     "score": 84.5,
+     "res_count": 1
+    },
+    {
+     "code": "3131",
+     "name": "弘塑",
+     "strategy": "VWAP",
+     "entry_ref": 1135.0,
+     "stop_ref": 1085.0,
+     "targets": [
+      1240.0
+     ],
+     "score": 84.0,
+     "res_count": 1
+    },
+    {
+     "code": "8210",
+     "name": "勤誠",
+     "strategy": "VWAP",
+     "entry_ref": 441.5,
+     "stop_ref": 428.0,
+     "targets": [
+      468.5
+     ],
+     "score": 84.0,
+     "res_count": 1
+    },
+    {
+     "code": "5439",
+     "name": "高技",
+     "strategy": "VWAP",
+     "entry_ref": 106.5,
+     "stop_ref": 102.5,
+     "targets": [
+      114.0
+     ],
+     "score": 84.0,
+     "res_count": 1
+    },
+    {
+     "code": "2345",
+     "name": "智邦",
+     "strategy": "VWAP",
+     "entry_ref": 1705.0,
+     "stop_ref": 1600.0,
+     "targets": [
+      1920.0
+     ],
+     "score": 83.7,
+     "res_count": 1
+    },
+    {
+     "code": "4958",
+     "name": "臻鼎-KY",
+     "strategy": "VWAP",
+     "entry_ref": 269.5,
+     "stop_ref": 254.0,
+     "targets": [
+      300.5
+     ],
+     "score": 83.7,
+     "res_count": 1
+    },
+    {
+     "code": "6223",
+     "name": "旺矽",
+     "strategy": "VWAP",
+     "entry_ref": 3060.0,
+     "stop_ref": 2835.0,
+     "targets": [
+      3515.0
+     ],
+     "score": 83.7,
+     "res_count": 1
+    },
+    {
+     "code": "3167",
+     "name": "大量",
+     "strategy": "VWAP",
+     "entry_ref": 495.5,
+     "stop_ref": 469.0,
+     "targets": [
+      548.0
+     ],
+     "score": 83.7,
+     "res_count": 1
+    },
+    {
+     "code": "3029",
+     "name": "零壹",
+     "strategy": "VWAP",
+     "entry_ref": 184.5,
+     "stop_ref": 170.5,
+     "targets": [
+      212.5
+     ],
+     "score": 83.7,
+     "res_count": 1
+    },
+    {
+     "code": "6139",
+     "name": "亞翔",
+     "strategy": "VWAP",
+     "entry_ref": 620.0,
+     "stop_ref": 598.0,
+     "targets": [
+      664.0
+     ],
+     "score": 83.7,
+     "res_count": 1
+    },
+    {
+     "code": "2351",
+     "name": "順德",
+     "strategy": "VWAP",
+     "entry_ref": 112.0,
+     "stop_ref": 106.5,
+     "targets": [
+      122.5
+     ],
+     "score": 83.3,
+     "res_count": 1
+    },
+    {
+     "code": "5347",
+     "name": "世界",
+     "strategy": "VWAP",
+     "entry_ref": 120.5,
+     "stop_ref": 116.0,
+     "targets": [
+      129.0
+     ],
+     "score": 83.0,
+     "res_count": 1
+    },
+    {
+     "code": "6472",
+     "name": "保瑞",
+     "strategy": "VWAP",
+     "entry_ref": 377.0,
+     "stop_ref": 349.0,
+     "targets": [
+      432.5
+     ],
+     "score": 82.6,
+     "res_count": 1
+    },
+    {
+     "code": "2474",
+     "name": "可成",
+     "strategy": "VWAP",
+     "entry_ref": 204.5,
+     "stop_ref": 198.0,
+     "targets": [
+      218.0
+     ],
+     "score": 81.5,
+     "res_count": 1
+    },
+    {
+     "code": "2890",
+     "name": "永豐金",
+     "strategy": "VWAP",
+     "entry_ref": 32.45,
+     "stop_ref": 31.65,
+     "targets": [
+      34.1
+     ],
+     "score": 81.1,
+     "res_count": 1
+    },
+    {
+     "code": "2347",
+     "name": "聯強",
+     "strategy": "VWAP",
+     "entry_ref": 75.1,
+     "stop_ref": 70.7,
+     "targets": [
+      83.8
+     ],
+     "score": 81.1,
+     "res_count": 1
+    },
+    {
+     "code": "2886",
+     "name": "兆豐金",
+     "strategy": "VWAP",
+     "entry_ref": 43.15,
+     "stop_ref": 42.05,
+     "targets": [
+      45.3
+     ],
+     "score": 80.7,
+     "res_count": 1
+    },
+    {
+     "code": "5258",
+     "name": "虹堡",
+     "strategy": "VWAP",
+     "entry_ref": 58.5,
+     "stop_ref": 55.3,
+     "targets": [
+      64.9
+     ],
+     "score": 80.7,
+     "res_count": 1
+    },
+    {
+     "code": "2884",
+     "name": "玉山金",
+     "strategy": "VWAP",
+     "entry_ref": 36.85,
+     "stop_ref": 35.85,
+     "targets": [
+      38.9
+     ],
+     "score": 79.6,
+     "res_count": 1
+    },
+    {
+     "code": "6213",
+     "name": "聯茂",
+     "strategy": "VWAP",
+     "entry_ref": 432.0,
+     "stop_ref": 396.5,
+     "targets": [
+      503.0
+     ],
+     "score": 79.3,
+     "res_count": 1
+    },
+    {
+     "code": "8996",
+     "name": "高力",
+     "strategy": "VWAP",
+     "entry_ref": 1265.0,
+     "stop_ref": 1170.0,
+     "targets": [
+      1455.0
+     ],
+     "score": 79.3,
+     "res_count": 1
+    },
+    {
+     "code": "2327",
+     "name": "國巨*",
+     "strategy": "VWAP",
+     "entry_ref": 338.5,
+     "stop_ref": 325.0,
+     "targets": [
+      366.0
+     ],
+     "score": 78.9,
+     "res_count": 1
+    },
+    {
+     "code": "6274",
+     "name": "台燿",
+     "strategy": "VWAP",
+     "entry_ref": 553.0,
+     "stop_ref": 515.0,
+     "targets": [
+      630.0
+     ],
+     "score": 78.9,
+     "res_count": 1
+    },
+    {
+     "code": "5475",
+     "name": "德宏",
+     "strategy": "VWAP",
+     "entry_ref": 137.0,
+     "stop_ref": 126.0,
+     "targets": [
+      159.0
+     ],
+     "score": 78.9,
+     "res_count": 1
+    },
+    {
+     "code": "2609",
+     "name": "陽明",
+     "strategy": "VWAP",
+     "entry_ref": 62.5,
+     "stop_ref": 60.3,
+     "targets": [
+      66.8
+     ],
+     "score": 78.9,
+     "res_count": 1
+    },
+    {
+     "code": "9904",
+     "name": "寶成",
+     "strategy": "VWAP",
+     "entry_ref": 24.3,
+     "stop_ref": 24.0,
+     "targets": [
+      24.9
+     ],
+     "score": 78.9,
+     "res_count": 1
+    },
+    {
+     "code": "6510",
+     "name": "精測",
+     "strategy": "VWAP",
+     "entry_ref": 1740.0,
+     "stop_ref": 1600.0,
+     "targets": [
+      2020.0
+     ],
+     "score": 78.8,
+     "res_count": 1
+    },
+    {
+     "code": "7828",
+     "name": "創新服務",
+     "strategy": "VWAP",
+     "entry_ref": 1150.0,
+     "stop_ref": 1110.0,
+     "targets": [
+      1230.0
+     ],
+     "score": 78.8,
+     "res_count": 1
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "strategy": "VWAP",
+     "entry_ref": 1650.0,
+     "stop_ref": 1550.0,
+     "targets": [
+      1850.0
+     ],
+     "score": 78.5,
+     "res_count": 1
+    },
+    {
+     "code": "3491",
+     "name": "昇達科",
+     "strategy": "VWAP",
+     "entry_ref": 1490.0,
+     "stop_ref": 1425.0,
+     "targets": [
+      1620.0
+     ],
+     "score": 78.5,
+     "res_count": 1
+    },
+    {
+     "code": "3665",
+     "name": "貿聯-KY",
+     "strategy": "VWAP",
+     "entry_ref": 1205.0,
+     "stop_ref": 1130.0,
+     "targets": [
+      1350.0
+     ],
+     "score": 78.5,
+     "res_count": 1
+    },
+    {
+     "code": "1477",
+     "name": "聚陽",
+     "strategy": "VWAP",
+     "entry_ref": 282.5,
+     "stop_ref": 272.0,
+     "targets": [
+      303.5
+     ],
+     "score": 78.3,
+     "res_count": 1
+    },
+    {
+     "code": "6683",
+     "name": "雍智科技",
+     "strategy": "VWAP",
+     "entry_ref": 668.0,
+     "stop_ref": 624.0,
+     "targets": [
+      755.0
+     ],
+     "score": 77.9,
+     "res_count": 1
+    },
+    {
+     "code": "2455",
+     "name": "全新",
+     "strategy": "VWAP",
+     "entry_ref": 283.0,
+     "stop_ref": 263.0,
+     "targets": [
+      323.5
+     ],
+     "score": 77.4,
+     "res_count": 1
+    },
+    {
+     "code": "2472",
+     "name": "立隆電",
+     "strategy": "VWAP",
+     "entry_ref": 138.5,
+     "stop_ref": 133.0,
+     "targets": [
+      149.0
+     ],
+     "score": 77.4,
+     "res_count": 1
+    },
+    {
+     "code": "6781",
+     "name": "AES-KY",
+     "strategy": "VWAP",
+     "entry_ref": 689.0,
+     "stop_ref": 672.0,
+     "targets": [
+      722.0
+     ],
+     "score": 77.3,
+     "res_count": 1
+    },
+    {
+     "code": "4904",
+     "name": "遠傳",
+     "strategy": "VWAP",
+     "entry_ref": 103.0,
+     "stop_ref": 99.5,
+     "targets": [
+      110.0
+     ],
+     "score": 77.0,
+     "res_count": 1
+    },
+    {
+     "code": "2355",
+     "name": "敬鵬",
+     "strategy": "VWAP",
+     "entry_ref": 57.6,
+     "stop_ref": 54.8,
+     "targets": [
+      63.3
+     ],
+     "score": 76.7,
+     "res_count": 1
+    },
+    {
+     "code": "6239",
+     "name": "力成",
+     "strategy": "VWAP",
+     "entry_ref": 195.0,
+     "stop_ref": 189.0,
+     "targets": [
+      206.5
+     ],
+     "score": 76.7,
+     "res_count": 1
+    },
+    {
+     "code": "3090",
+     "name": "日電貿",
+     "strategy": "VWAP",
+     "entry_ref": 122.0,
+     "stop_ref": 117.5,
+     "targets": [
+      131.0
+     ],
+     "score": 76.7,
+     "res_count": 1
+    },
+    {
+     "code": "7795",
+     "name": "長廣",
+     "strategy": "VWAP",
+     "entry_ref": 216.0,
+     "stop_ref": 206.5,
+     "targets": [
+      235.0
+     ],
+     "score": 76.7,
+     "res_count": 1
+    },
+    {
+     "code": "6217",
+     "name": "中探針",
+     "strategy": "VWAP",
+     "entry_ref": 81.8,
+     "stop_ref": 78.6,
+     "targets": [
+      88.2
+     ],
+     "score": 76.5,
+     "res_count": 1
+    },
+    {
+     "code": "1303",
+     "name": "南亞",
+     "strategy": "VWAP",
+     "entry_ref": 194.0,
+     "stop_ref": 181.5,
+     "targets": [
+      219.5
+     ],
+     "score": 76.3,
+     "res_count": 1
+    },
+    {
+     "code": "3081",
+     "name": "聯亞",
+     "strategy": "VWAP",
+     "entry_ref": 1400.0,
+     "stop_ref": 1290.0,
+     "targets": [
+      1615.0
+     ],
+     "score": 76.3,
+     "res_count": 1
+    },
+    {
+     "code": "1815",
+     "name": "富喬",
+     "strategy": "VWAP",
+     "entry_ref": 87.8,
+     "stop_ref": 83.5,
+     "targets": [
+      96.3
+     ],
+     "score": 76.3,
+     "res_count": 1
+    },
+    {
+     "code": "6672",
+     "name": "騰輝電子-KY",
+     "strategy": "VWAP",
+     "entry_ref": 323.5,
+     "stop_ref": 306.0,
+     "targets": [
+      358.5
+     ],
+     "score": 76.3,
+     "res_count": 1
+    },
+    {
+     "code": "2412",
+     "name": "中華電",
+     "strategy": "VWAP",
+     "entry_ref": 175.0,
+     "stop_ref": 171.0,
+     "targets": [
+      183.5
+     ],
+     "score": 76.3,
+     "res_count": 1
+    },
+    {
+     "code": "3363",
+     "name": "上詮",
+     "strategy": "VWAP",
+     "entry_ref": 268.0,
+     "stop_ref": 237.0,
+     "targets": [
+      329.5
+     ],
+     "score": 76.3,
+     "res_count": 1
+    },
+    {
+     "code": "1785",
+     "name": "光洋科",
+     "strategy": "VWAP",
+     "entry_ref": 81.0,
+     "stop_ref": 77.9,
+     "targets": [
+      87.2
+     ],
+     "score": 76.0,
+     "res_count": 1
+    },
+    {
+     "code": "3037",
+     "name": "欣興",
+     "strategy": "VWAP",
+     "entry_ref": 631.0,
+     "stop_ref": 585.0,
+     "targets": [
+      724.0
+     ],
+     "score": 75.9,
+     "res_count": 1
+    },
+    {
+     "code": "3715",
+     "name": "定穎投控",
+     "strategy": "VWAP",
+     "entry_ref": 157.5,
+     "stop_ref": 147.5,
+     "targets": [
+      177.5
+     ],
+     "score": 75.9,
+     "res_count": 1
+    },
+    {
+     "code": "8039",
+     "name": "台虹",
+     "strategy": "VWAP",
+     "entry_ref": 126.0,
+     "stop_ref": 117.0,
+     "targets": [
+      143.5
+     ],
+     "score": 75.9,
+     "res_count": 1
+    },
+    {
+     "code": "1216",
+     "name": "統一",
+     "strategy": "VWAP",
+     "entry_ref": 78.0,
+     "stop_ref": 76.7,
+     "targets": [
+      80.6
+     ],
+     "score": 75.2,
+     "res_count": 1
+    },
+    {
+     "code": "2618",
+     "name": "長榮航",
+     "strategy": "VWAP",
+     "entry_ref": 47.5,
+     "stop_ref": 45.55,
+     "targets": [
+      51.4
+     ],
+     "score": 74.4,
+     "res_count": 1
+    },
+    {
+     "code": "3533",
+     "name": "嘉澤",
+     "strategy": "VWAP",
+     "entry_ref": 1760.0,
+     "stop_ref": 1660.0,
+     "targets": [
+      1965.0
+     ],
+     "score": 74.4,
+     "res_count": 1
+    },
+    {
+     "code": "3443",
+     "name": "創意",
+     "strategy": "VWAP",
+     "entry_ref": 6855.0,
+     "stop_ref": 6320.0,
+     "targets": [
+      7925.0
+     ],
+     "score": 73.3,
+     "res_count": 1
+    },
+    {
+     "code": "3653",
+     "name": "健策",
+     "strategy": "VWAP",
+     "entry_ref": 5570.0,
+     "stop_ref": 5135.0,
+     "targets": [
+      6440.0
+     ],
+     "score": 73.3,
+     "res_count": 1
+    },
+    {
+     "code": "3661",
+     "name": "世芯-KY",
+     "strategy": "VWAP",
+     "entry_ref": 3920.0,
+     "stop_ref": 3665.0,
+     "targets": [
+      4430.0
+     ],
+     "score": 73.0,
+     "res_count": 1
+    },
+    {
+     "code": "2308",
+     "name": "台達電",
+     "strategy": "VWAP",
+     "entry_ref": 1090.0,
+     "stop_ref": 1045.0,
+     "targets": [
+      1180.0
+     ],
+     "score": 73.0,
+     "res_count": 1
+    },
+    {
+     "code": "3374",
+     "name": "精材",
+     "strategy": "VWAP",
+     "entry_ref": 276.0,
+     "stop_ref": 255.0,
+     "targets": [
+      318.0
+     ],
+     "score": 72.6,
+     "res_count": 1
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "strategy": "VWAP",
+     "entry_ref": 2175.0,
+     "stop_ref": 2115.0,
+     "targets": [
+      2290.0
+     ],
+     "score": 72.2,
+     "res_count": 1
+    },
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "strategy": "VWAP",
+     "entry_ref": 3720.0,
+     "stop_ref": 3575.0,
+     "targets": [
+      4005.0
+     ],
+     "score": 72.2,
+     "res_count": 1
+    },
+    {
+     "code": "6830",
+     "name": "汎銓",
+     "strategy": "VWAP",
+     "entry_ref": 328.0,
+     "stop_ref": 307.5,
+     "targets": [
+      369.0
+     ],
+     "score": 72.2,
+     "res_count": 1
+    },
+    {
+     "code": "2344",
+     "name": "華邦電",
+     "strategy": "VWAP",
+     "entry_ref": 101.5,
+     "stop_ref": 95.6,
+     "targets": [
+      113.0
+     ],
+     "score": 71.9,
+     "res_count": 1
+    },
+    {
+     "code": "6505",
+     "name": "台塑化",
+     "strategy": "VWAP",
+     "entry_ref": 82.1,
+     "stop_ref": 75.2,
+     "targets": [
+      95.9
+     ],
+     "score": 71.9,
+     "res_count": 1
+    },
+    {
+     "code": "8271",
+     "name": "宇瞻",
+     "strategy": "VWAP",
+     "entry_ref": 151.0,
+     "stop_ref": 142.5,
+     "targets": [
+      168.0
+     ],
+     "score": 71.2,
+     "res_count": 1
+    },
+    {
+     "code": "3045",
+     "name": "台灣大",
+     "strategy": "VWAP",
+     "entry_ref": 129.0,
+     "stop_ref": 125.0,
+     "targets": [
+      137.0
+     ],
+     "score": 71.1,
+     "res_count": 1
+    },
+    {
+     "code": "1326",
+     "name": "台化",
+     "strategy": "VWAP",
+     "entry_ref": 63.8,
+     "stop_ref": 60.9,
+     "targets": [
+      69.7
+     ],
+     "score": 71.1,
+     "res_count": 1
+    },
+    {
+     "code": "2408",
+     "name": "南亞科",
+     "strategy": "VWAP",
+     "entry_ref": 283.5,
+     "stop_ref": 265.5,
+     "targets": [
+      319.0
+     ],
+     "score": 70.4,
+     "res_count": 1
+    },
+    {
+     "code": "8299",
+     "name": "群聯",
+     "strategy": "VWAP",
+     "entry_ref": 1805.0,
+     "stop_ref": 1720.0,
+     "targets": [
+      1970.0
+     ],
+     "score": 70.4,
+     "res_count": 1
+    },
+    {
+     "code": "2610",
+     "name": "華航",
+     "strategy": "VWAP",
+     "entry_ref": 21.15,
+     "stop_ref": 20.5,
+     "targets": [
+      22.45
+     ],
+     "score": 70.4,
+     "res_count": 1
+    }
+   ],
    "recent_closed": [
     {
      "symbol": "2882",
@@ -4891,35 +7508,79 @@
     "avg_loss": -10619.0,
     "profit_factor": 0.83,
     "total_pnl": -628406.0,
-    "total_return_pct": -31.42,
+    "total_return_pct": -31.54,
     "max_drawdown_pct": 46.86,
     "avg_hold_bars": 4.3,
     "costs_total": 669185.0,
-    "open_positions": 0,
-    "open_unrealized": 0
+    "open_positions": 1,
+    "open_unrealized": -2280.0
    },
-   "open_positions": [],
+   "open_positions": [
+    {
+     "code": "5269",
+     "strategy": "SNR_B",
+     "entry_date": "2026-12-30",
+     "entry_price": 1195.0,
+     "last": 1180.0,
+     "shares": 152,
+     "units": 1,
+     "entries": [
+      {
+       "date": "2026-12-30",
+       "price": 1195.0,
+       "shares": 152
+      }
+     ],
+     "unrealized": -2280.0,
+     "name": "祥碩",
+     "pct": -1.26
+    }
+   ],
    "today_signals": [
     {
-     "code": "3702",
-     "name": "大聯大",
+     "code": "6533",
+     "name": "晶心科",
      "strategy": "SNR_B",
-     "entry_ref": 92.5,
-     "stop_ref": 91.2,
+     "entry_ref": 253.0,
+     "stop_ref": 243.0,
      "targets": [
-      116.5
+      293.5
      ],
      "score": 87.5,
      "res_count": 1
     },
     {
-     "code": "5269",
-     "name": "祥碩",
+     "code": "2312",
+     "name": "金寶",
      "strategy": "SNR_B",
-     "entry_ref": 1205.0,
-     "stop_ref": 1150.0,
+     "entry_ref": 25.15,
+     "stop_ref": 24.45,
      "targets": [
-      1375.0
+      28.5
+     ],
+     "score": 87.5,
+     "res_count": 1
+    },
+    {
+     "code": "4915",
+     "name": "致伸",
+     "strategy": "SNR_B",
+     "entry_ref": 46.2,
+     "stop_ref": 44.85,
+     "targets": [
+      62.9
+     ],
+     "score": 87.5,
+     "res_count": 1
+    },
+    {
+     "code": "3673",
+     "name": "TPK-KY",
+     "strategy": "SNR_B",
+     "entry_ref": 56.2,
+     "stop_ref": 54.4,
+     "targets": [
+      63.3
      ],
      "score": 87.5,
      "res_count": 1
@@ -5597,12 +8258,12 @@
     "avg_loss": -10698.0,
     "profit_factor": 0.98,
     "total_pnl": -194851.0,
-    "total_return_pct": -0.74,
+    "total_return_pct": 0.68,
     "max_drawdown_pct": 69.32,
     "avg_hold_bars": 22.9,
     "costs_total": 679689.0,
     "open_positions": 9,
-    "open_unrealized": 181547.0
+    "open_unrealized": 210044.0
    },
    "open_positions": [
     {
@@ -5610,7 +8271,7 @@
      "strategy": "TURTLE",
      "entry_date": "2026-11-02",
      "entry_price": 161.5,
-     "last": 172.0,
+     "last": 175.0,
      "shares": 1710,
      "units": 1,
      "entries": [
@@ -5620,16 +8281,16 @@
        "shares": 1710
       }
      ],
-     "unrealized": 17955.0,
+     "unrealized": 23085.0,
      "name": "中華電",
-     "pct": 6.5
+     "pct": 8.36
     },
     {
      "code": "1476",
      "strategy": "TURTLE",
      "entry_date": "2026-11-09",
      "entry_price": 350.35,
-     "last": 376.0,
+     "last": 374.5,
      "shares": 1575,
      "units": 3,
      "entries": [
@@ -5649,16 +8310,16 @@
        "shares": 525
       }
      ],
-     "unrealized": 40399.0,
+     "unrealized": 38036.0,
      "name": "儒鴻",
-     "pct": 7.32
+     "pct": 6.89
     },
     {
      "code": "2254",
      "strategy": "TURTLE",
      "entry_date": "2026-11-09",
      "entry_price": 110.5,
-     "last": 143.5,
+     "last": 144.5,
      "shares": 1280,
      "units": 1,
      "entries": [
@@ -5668,16 +8329,16 @@
        "shares": 1280
       }
      ],
-     "unrealized": 42240.0,
+     "unrealized": 43520.0,
      "name": "巨鎧精密-創",
-     "pct": 29.86
+     "pct": 30.77
     },
     {
      "code": "6416",
      "strategy": "TURTLE",
      "entry_date": "2026-12-17",
      "entry_price": 143.5,
-     "last": 206.5,
+     "last": 220.5,
      "shares": 529,
      "units": 1,
      "entries": [
@@ -5687,16 +8348,16 @@
        "shares": 529
       }
      ],
-     "unrealized": 33327.0,
+     "unrealized": 40733.0,
      "name": "瑞祺電通",
-     "pct": 43.9
+     "pct": 53.66
     },
     {
      "code": "7765",
      "strategy": "TURTLE",
      "entry_date": "2026-12-21",
      "entry_price": 575.38,
-     "last": 707.0,
+     "last": 777.0,
      "shares": 356,
      "units": 4,
      "entries": [
@@ -5721,16 +8382,16 @@
        "shares": 89
       }
      ],
-     "unrealized": 46855.0,
+     "unrealized": 71775.0,
      "name": "中華資安",
-     "pct": 22.88
+     "pct": 35.04
     },
     {
      "code": "2395",
      "strategy": "TURTLE",
      "entry_date": "2026-12-21",
      "entry_price": 843.87,
-     "last": 836.0,
+     "last": 805.0,
      "shares": 138,
      "units": 2,
      "entries": [
@@ -5745,16 +8406,16 @@
        "shares": 69
       }
      ],
-     "unrealized": -1085.0,
+     "unrealized": -5363.0,
      "name": "研華",
-     "pct": -0.93
+     "pct": -4.61
     },
     {
      "code": "2379",
      "strategy": "TURTLE",
      "entry_date": "2026-12-29",
      "entry_price": 874.0,
-     "last": 911.0,
+     "last": 917.0,
      "shares": 126,
      "units": 1,
      "entries": [
@@ -5764,16 +8425,16 @@
        "shares": 126
       }
      ],
-     "unrealized": 4662.0,
+     "unrealized": 5418.0,
      "name": "瑞昱",
-     "pct": 4.23
+     "pct": 4.92
     },
     {
      "code": "3036",
      "strategy": "TURTLE",
      "entry_date": "2026-12-29",
      "entry_price": 221.5,
-     "last": 216.0,
+     "last": 207.0,
      "shares": 628,
      "units": 1,
      "entries": [
@@ -5783,16 +8444,16 @@
        "shares": 628
       }
      ],
-     "unrealized": -3454.0,
+     "unrealized": -9106.0,
      "name": "文曄",
-     "pct": -2.48
+     "pct": -6.55
     },
     {
      "code": "5388",
      "strategy": "TURTLE",
      "entry_date": "2026-12-29",
      "entry_price": 111.0,
-     "last": 111.5,
+     "last": 112.5,
      "shares": 1297,
      "units": 1,
      "entries": [
@@ -5802,38 +8463,38 @@
        "shares": 1297
       }
      ],
-     "unrealized": 648.0,
+     "unrealized": 1946.0,
      "name": "中磊",
-     "pct": 0.45
+     "pct": 1.35
     }
    ],
    "today_signals": [
     {
-     "code": "2379",
-     "name": "瑞昱",
+     "code": "7765",
+     "name": "中華資安",
      "strategy": "TURTLE",
-     "entry_ref": 911.0,
-     "stop_ref": 816.0,
+     "entry_ref": 777.0,
+     "stop_ref": 669.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "6526",
-     "name": "達發",
+     "code": "2412",
+     "name": "中華電",
      "strategy": "TURTLE",
-     "entry_ref": 926.0,
-     "stop_ref": 804.0,
+     "entry_ref": 175.0,
+     "stop_ref": 168.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "6199",
-     "name": "天品",
+     "code": "3029",
+     "name": "零壹",
      "strategy": "TURTLE",
-     "entry_ref": 192.0,
-     "stop_ref": 188.0,
+     "entry_ref": 184.5,
+     "stop_ref": 159.5,
      "targets": [],
      "score": 100.0,
      "res_count": 1
@@ -5842,28 +8503,38 @@
      "code": "6416",
      "name": "瑞祺電通",
      "strategy": "TURTLE",
-     "entry_ref": 206.5,
-     "stop_ref": 176.5,
+     "entry_ref": 220.5,
+     "stop_ref": 189.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "4540",
-     "name": "全球傳動",
+     "code": "3704",
+     "name": "合勤控",
      "strategy": "TURTLE",
-     "entry_ref": 75.0,
-     "stop_ref": 64.9,
+     "entry_ref": 58.8,
+     "stop_ref": 51.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "8050",
-     "name": "廣積",
+     "code": "6811",
+     "name": "宏碁資訊",
      "strategy": "TURTLE",
-     "entry_ref": 78.6,
-     "stop_ref": 70.3,
+     "entry_ref": 316.0,
+     "stop_ref": 268.5,
+     "targets": [],
+     "score": 100.0,
+     "res_count": 1
+    },
+    {
+     "code": "2480",
+     "name": "敦陽科",
+     "strategy": "TURTLE",
+     "entry_ref": 232.5,
+     "stop_ref": 206.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
@@ -5872,138 +8543,128 @@
      "code": "2254",
      "name": "巨鎧精密-創",
      "strategy": "TURTLE",
-     "entry_ref": 143.5,
-     "stop_ref": 139.0,
+     "entry_ref": 144.5,
+     "stop_ref": 140.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "3022",
-     "name": "威強電",
+     "code": "8272",
+     "name": "全景軟體",
      "strategy": "TURTLE",
-     "entry_ref": 102.0,
-     "stop_ref": 91.7,
+     "entry_ref": 250.5,
+     "stop_ref": 217.0,
      "targets": [],
      "score": 100.0,
      "res_count": 1
     },
     {
-     "code": "6753",
-     "name": "龍德造船",
+     "code": "1229",
+     "name": "聯華",
      "strategy": "TURTLE",
-     "entry_ref": 136.0,
-     "stop_ref": 123.0,
+     "entry_ref": 43.5,
+     "stop_ref": 41.65,
      "targets": [],
      "score": 100.0,
-     "res_count": 1
-    },
-    {
-     "code": "1536",
-     "name": "和大",
-     "strategy": "TURTLE",
-     "entry_ref": 46.75,
-     "stop_ref": 41.75,
-     "targets": [],
-     "score": 100.0,
-     "res_count": 1
-    },
-    {
-     "code": "1519",
-     "name": "華城",
-     "strategy": "TURTLE",
-     "entry_ref": 671.0,
-     "stop_ref": 601.0,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
-     "code": "5483",
-     "name": "中美晶",
-     "strategy": "TURTLE",
-     "entry_ref": 163.0,
-     "stop_ref": 145.0,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
-     "code": "5536",
-     "name": "聖暉*",
-     "strategy": "TURTLE",
-     "entry_ref": 773.0,
-     "stop_ref": 678.0,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
-     "code": "6533",
-     "name": "晶心科",
-     "strategy": "TURTLE",
-     "entry_ref": 263.0,
-     "stop_ref": 224.0,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
-     "code": "3680",
-     "name": "家登",
-     "strategy": "TURTLE",
-     "entry_ref": 420.0,
-     "stop_ref": 370.0,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
-     "code": "2353",
-     "name": "宏碁",
-     "strategy": "TURTLE",
-     "entry_ref": 30.9,
-     "stop_ref": 29.2,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
-     "code": "1503",
-     "name": "士電",
-     "strategy": "TURTLE",
-     "entry_ref": 179.0,
-     "stop_ref": 166.0,
-     "targets": [],
-     "score": 80.0,
      "res_count": 1
     },
     {
      "code": "6902",
      "name": "GOGOLOOK",
      "strategy": "TURTLE",
-     "entry_ref": 161.0,
-     "stop_ref": 141.0,
+     "entry_ref": 177.0,
+     "stop_ref": 156.0,
+     "targets": [],
+     "score": 100.0,
+     "res_count": 1
+    },
+    {
+     "code": "8374",
+     "name": "羅昇",
+     "strategy": "TURTLE",
+     "entry_ref": 79.8,
+     "stop_ref": 68.6,
+     "targets": [],
+     "score": 100.0,
+     "res_count": 1
+    },
+    {
+     "code": "4953",
+     "name": "緯致",
+     "strategy": "TURTLE",
+     "entry_ref": 134.0,
+     "stop_ref": 123.0,
+     "targets": [],
+     "score": 100.0,
+     "res_count": 1
+    },
+    {
+     "code": "2615",
+     "name": "萬海",
+     "strategy": "TURTLE",
+     "entry_ref": 108.5,
+     "stop_ref": 100.0,
      "targets": [],
      "score": 80.0,
      "res_count": 1
     },
     {
-     "code": "9945",
-     "name": "潤泰新",
+     "code": "2609",
+     "name": "陽明",
      "strategy": "TURTLE",
-     "entry_ref": 26.65,
-     "stop_ref": 25.25,
+     "entry_ref": 62.5,
+     "stop_ref": 59.2,
      "targets": [],
      "score": 80.0,
      "res_count": 1
     },
     {
-     "code": "6176",
-     "name": "瑞儀",
+     "code": "2474",
+     "name": "可成",
      "strategy": "TURTLE",
-     "entry_ref": 80.7,
-     "stop_ref": 76.1,
+     "entry_ref": 204.5,
+     "stop_ref": 194.0,
+     "targets": [],
+     "score": 80.0,
+     "res_count": 1
+    },
+    {
+     "code": "3691",
+     "name": "碩禾",
+     "strategy": "TURTLE",
+     "entry_ref": 140.5,
+     "stop_ref": 119.5,
+     "targets": [],
+     "score": 80.0,
+     "res_count": 1
+    },
+    {
+     "code": "2606",
+     "name": "裕民",
+     "strategy": "TURTLE",
+     "entry_ref": 71.0,
+     "stop_ref": 66.4,
+     "targets": [],
+     "score": 80.0,
+     "res_count": 1
+    },
+    {
+     "code": "3014",
+     "name": "聯陽",
+     "strategy": "TURTLE",
+     "entry_ref": 148.5,
+     "stop_ref": 138.5,
+     "targets": [],
+     "score": 80.0,
+     "res_count": 1
+    },
+    {
+     "code": "6706",
+     "name": "惠特",
+     "strategy": "TURTLE",
+     "entry_ref": 112.0,
+     "stop_ref": 96.6,
      "targets": [],
      "score": 80.0,
      "res_count": 1
