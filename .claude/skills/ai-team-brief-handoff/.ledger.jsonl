@@ -1,0 +1,1 @@
+{"action": "create", "reason": "建立 ai-team/Muse 檔案交接的專案規則：當本機腳本需要常駐 Muse agent 採取動作時，應以原子寫入方式把帶時間戳的 Markdown brief 寫入 /Users/steven/ai-team/briefs/，並保留既有 Telegram 通知；測試時要把 briefs 目錄導到暫存目錄，避免污染真實交接資料夾。", "evidence": "references/evidence-2d408501f1e461fad93a9b0e6ecc878d2acd66789f1b7d15ca055aea373985c3.md"}
