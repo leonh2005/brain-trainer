@@ -227,6 +227,29 @@ tr.highlight td{background:rgba(217,119,87,.07); font-weight:700}
     <button id="reset-order" type="button" title="還原預設卡片排列" style="display:none">↺ 重設排列</button>
   </header>
 
+  <div class="card" data-card="live">
+    <h3>盤中即時追蹤 <span style="font-weight:400;color:var(--faint);font-size:11px">(每15秒自動刷新)</span>
+      <button id="live-refresh" title="立即刷新最新報價 (F5)" style="margin-left:8px;font-size:11px;padding:2px 9px;border:1px solid var(--border-soft);background:var(--bg-soft);border-radius:6px;cursor:pointer;color:var(--muted)">🔄 手動刷新</button>
+    </h3>
+    <div class="live-head">
+      <div>大盤 <span class="idx-price" id="live-idx-price">--</span></div>
+      <div class="idx-pct" id="live-idx-pct">--</div>
+      <span class="reg-item" id="live-oil" style="margin-left:10px"></span>
+      <span class="vol-sig" id="live-idx-vol"></span>
+      <div class="updated" id="live-updated">尚無資料</div>
+    </div>
+    <div class="regional-row" id="live-regional"></div>
+    <div class="live-grid" id="live-stocks"><div class="empty">暫無即時資料</div></div>
+    <div class="intraday-wrap">
+      <div class="note" style="margin:14px 0 6px"><span style="color:var(--fg)">大盤日波圖</span><span id="chart-pt-index" class="mono"></span> <span style="color:var(--faint)">(每 1 分鐘更新 · 三圖同尺度)</span></div>
+      <div id="intraday-chart"><div class="empty">載入中...</div></div>
+      <div class="note" style="margin:14px 0 6px"><span style="color:var(--fg)">日經225日波圖</span><span id="chart-pt-n225" class="mono"></span></div>
+      <div id="intraday-chart-n225"><div class="empty">載入中...</div></div>
+      <div class="note" style="margin:14px 0 6px"><span style="color:var(--fg)">韓股KOSPI日波圖</span><span id="chart-pt-kospi" class="mono"></span></div>
+      <div id="intraday-chart-kospi"><div class="empty">載入中...</div></div>
+    </div>
+
+
   <!-- 區塊① -->
   <div class="sec-label">① 大盤日內走勢十大類型</div>
   <div class="card" data-card="type">
@@ -274,28 +297,6 @@ tr.highlight td{background:rgba(217,119,87,.07); font-weight:700}
       <thead><tr><th>股票</th><th>corr 全期</th><th>beta 全期</th><th>corr 近2年</th><th>beta 近2年</th></tr></thead>
       <tbody></tbody>
     </table>
-  </div>
-  <div class="card" data-card="live">
-    <h3>盤中即時追蹤 <span style="font-weight:400;color:var(--faint);font-size:11px">(每15秒自動刷新)</span>
-      <button id="live-refresh" title="立即刷新最新報價 (F5)" style="margin-left:8px;font-size:11px;padding:2px 9px;border:1px solid var(--border-soft);background:var(--bg-soft);border-radius:6px;cursor:pointer;color:var(--muted)">🔄 手動刷新</button>
-    </h3>
-    <div class="live-head">
-      <div>大盤 <span class="idx-price" id="live-idx-price">--</span></div>
-      <div class="idx-pct" id="live-idx-pct">--</div>
-      <span class="reg-item" id="live-oil" style="margin-left:10px"></span>
-      <span class="vol-sig" id="live-idx-vol"></span>
-      <div class="updated" id="live-updated">尚無資料</div>
-    </div>
-    <div class="regional-row" id="live-regional"></div>
-    <div class="live-grid" id="live-stocks"><div class="empty">暫無即時資料</div></div>
-    <div class="intraday-wrap">
-      <div class="note" style="margin:14px 0 6px"><span style="color:var(--fg)">大盤日波圖</span><span id="chart-pt-index" class="mono"></span> <span style="color:var(--faint)">(每 1 分鐘更新 · 三圖同尺度)</span></div>
-      <div id="intraday-chart"><div class="empty">載入中...</div></div>
-      <div class="note" style="margin:14px 0 6px"><span style="color:var(--fg)">日經225日波圖</span><span id="chart-pt-n225" class="mono"></span></div>
-      <div id="intraday-chart-n225"><div class="empty">載入中...</div></div>
-      <div class="note" style="margin:14px 0 6px"><span style="color:var(--fg)">韓股KOSPI日波圖</span><span id="chart-pt-kospi" class="mono"></span></div>
-      <div id="intraday-chart-kospi"><div class="empty">載入中...</div></div>
-    </div>
   </div>
 
   <!-- 區塊④ 近月經濟總覽 -->
