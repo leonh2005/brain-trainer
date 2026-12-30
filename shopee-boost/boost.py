@@ -86,6 +86,9 @@ def save_failed(failed: set):
         json.dump(sorted(failed), f)
 
 
+AI_TEAM_BRIEFS = '/Users/steven/ai-team/briefs'
+
+
 def notify(msg: str):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         logger.warning('未設定 Telegram，略過通知')
@@ -98,6 +101,30 @@ def notify(msg: str):
         )
     except Exception as e:
         logger.error(f'Telegram 通知失敗：{e}')
+
+
+def notify_ai_team_brief(title: str, body: str) -> str | None:
+    """寫一份通知到 ai-team/briefs/，讓常駐的 Muse 即時讀取。失敗不拋例外。"""
+    try:
+        os.makedirs(AI_TEAM_BRIEFS, exist_ok=True)
+        ts = datetime.now()
+        slug = re.sub(r'[^a-zA-Z0-9_-]+', '-', title).strip('-').lower()[:60] or 'brief'
+        path = os.path.join(AI_TEAM_BRIEFS, f"{ts.strftime('%Y%m%d-%H%M%S')}-{slug}.md")
+        content = (
+            f"# {title}\n\n"
+            f"- time: {ts.strftime('%Y-%m-%d %H:%M:%S')}\n"
+            f"- source: shopee-boost/boost.py\n\n"
+            f"{body}\n"
+        )
+        tmp = path + '.tmp'
+        with open(tmp, 'w', encoding='utf-8') as f:
+            f.write(content)
+        os.replace(tmp, path)
+        logger.info(f'已寫入 ai-team brief：{path}')
+        return path
+    except Exception as e:
+        logger.error(f'寫入 ai-team brief 失敗：{e}')
+        return None
 
 
 def load_shopee_cookies() -> list:
@@ -233,7 +260,13 @@ def run():
 
     cookies = load_shopee_cookies()
     if not any(c['name'] == 'SPC_ST' for c in cookies):
-        notify('⚠️ 蝦皮置頂推廣：Firefox 找不到有效登入 session（SPC_ST cookie 不存在），請重新登入蝦皮賣家中心')
+        msg = '⚠️ 蝦皮置頂推廣：Firefox 找不到有效登入 session（SPC_ST cookie 不存在），請重新登入蝦皮賣家中心'
+        notify(msg)
+        notify_ai_team_brief(
+            '蝦皮登入已過期',
+            '蝦皮賣家中心登入已過期（Firefox 找不到 SPC_ST cookie）。\n'
+            '請幫我重新登入蝦皮賣家中心（seller.shopee.tw）。',
+        )
         logger.error('無 SPC_ST cookie，中止')
         return
 
@@ -246,7 +279,13 @@ def run():
         page.wait_for_timeout(3000)
 
         if '登入' in page.title() or 'login' in page.url:
-            notify('⚠️ 蝦皮置頂推廣：cookie 已失效，被導回登入頁，請重新用 Firefox 登入蝦皮賣家中心')
+            msg = '⚠️ 蝦皮置頂推廣：cookie 已失效，被導回登入頁，請重新用 Firefox 登入蝦皮賣家中心'
+            notify(msg)
+            notify_ai_team_brief(
+                '蝦皮登入已過期',
+                '蝦皮賣家中心登入已過期（cookie 失效、被導回登入頁）。\n'
+                '請幫我重新登入蝦皮賣家中心（seller.shopee.tw）。',
+            )
             logger.error('cookie 失效，被導回登入頁')
             browser.close()
             return
