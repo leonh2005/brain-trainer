@@ -1,6 +1,6 @@
 {
-  "scanned_at": "2026-12-31 03:00:36",
-  "since": "2026-12-30 03:00:00",
+  "scanned_at": "2027-01-01 03:00:35",
+  "since": "2026-12-31 03:00:00",
   "results": {
     "市場儀表板": {
       "exists": true,
@@ -28,9 +28,9 @@
     },
     "財經新聞分析": {
       "exists": true,
-      "errors": 0,
-      "last_error": null,
-      "fix": null
+      "errors": 13,
+      "last_error": "2026-12-31 04:30:13,252 [WARNING] fetcher.ptt_fetcher: PTT index fetch failed: HTTPSConnectionPool(host='www.ptt.cc', port=443): Read timed out. (read timeout=10)",
+      "fix": "網路逾時 → 確認目標服務可達，或增加 timeout 設定"
     },
     "川普監測": {
       "exists": true,
@@ -88,9 +88,9 @@
     },
     "盤中監控": {
       "exists": true,
-      "errors": 3,
-      "last_error": "[vshape] 1815 long C 推播失敗（已暫存，下一輪補送）",
-      "fix": "尚無對應建議，需人工判斷"
+      "errors": 0,
+      "last_error": null,
+      "fix": null
     },
     "蝦皮軟纖監測": {
       "exists": true,
