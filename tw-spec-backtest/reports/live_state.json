@@ -1,10 +1,10 @@
 {
  "latest_date": "2026-12-31",
- "generated_at": "2026-12-31 17:01:19",
+ "generated_at": "2027-01-01 18:15:32",
  "data_update": {
   "status": "complete",
   "codes_total": 1965,
-  "codes_with_rows": 1635,
+  "codes_with_rows": 1145,
   "codes_with_latest_day": 1965,
   "failed_batches": 0
  },
@@ -2292,21 +2292,21 @@
      "res_count": 1
     },
     {
-     "code": "5536",
-     "name": "聖暉*",
-     "strategy": "TURTLE",
-     "entry_ref": 807.0,
-     "stop_ref": 710.0,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
      "code": "2609",
      "name": "陽明",
      "strategy": "TURTLE",
      "entry_ref": 62.7,
      "stop_ref": 59.4,
+     "targets": [],
+     "score": 80.0,
+     "res_count": 1
+    },
+    {
+     "code": "5536",
+     "name": "聖暉*",
+     "strategy": "TURTLE",
+     "entry_ref": 807.0,
+     "stop_ref": 710.0,
      "targets": [],
      "score": 80.0,
      "res_count": 1
@@ -8140,21 +8140,21 @@
      "res_count": 1
     },
     {
-     "code": "5536",
-     "name": "聖暉*",
-     "strategy": "TURTLE",
-     "entry_ref": 807.0,
-     "stop_ref": 710.0,
-     "targets": [],
-     "score": 80.0,
-     "res_count": 1
-    },
-    {
      "code": "2609",
      "name": "陽明",
      "strategy": "TURTLE",
      "entry_ref": 62.7,
      "stop_ref": 59.4,
+     "targets": [],
+     "score": 80.0,
+     "res_count": 1
+    },
+    {
+     "code": "5536",
+     "name": "聖暉*",
+     "strategy": "TURTLE",
+     "entry_ref": 807.0,
+     "stop_ref": 710.0,
      "targets": [],
      "score": 80.0,
      "res_count": 1

@@ -1,32 +1,25 @@
 {
- "updated_at": "2026-12-31T17:00:06",
+ "updated_at": "2027-01-01T17:00:02",
  "hits": [],
  "hit_count": 0,
  "results": {
   "futures": {
    "ok": false,
-   "latest_net": -102910,
-   "latest_date": "2026-12-31",
-   "recent_changes": [
-    -3362,
-    -2558,
-    1642
-   ],
-   "detail": "近 3 日淨空單變化 [-3362, -2558, 1642]（減碼為正）"
+   "detail": "資料不足（0 筆，需 4 筆）；抓取失敗 22 天：2027-01-01：403 Client Error: Forbidden for url: https://www.taifex.com.tw/cht/3/futContract；2026-12-31：403 Client Error: Forbidden for url: https://www.taifex.com.tw/cht/3/futContract 等 22 天"
   },
   "volume": {
    "ok": false,
    "latest_date": "2026-12-31",
-   "latest_amount": 548446276852.0,
+   "latest_amount": 550059660600.0,
    "ma20": 708192177456.4,
    "detail": "2026-12-31 成交 0.55 兆 vs 20日均量 0.71 兆"
   },
   "fx": {
    "ok": false,
-   "latest_date": "2026-12-30",
-   "latest_rate": 33.05,
-   "total_appreciation": -0.007,
-   "detail": "2026-12-24~2026-12-30 USD/NTD 33.043→33.05（台幣貶值 0.007 元）"
+   "latest_date": "2026-12-31",
+   "latest_rate": 33.088,
+   "total_appreciation": -0.057,
+   "detail": "2026-12-28~2026-12-31 USD/NTD 33.031→33.088（台幣貶值 0.057 元）"
   }
  }
 }
